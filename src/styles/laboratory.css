@@ -1,0 +1,633 @@
+/* =========================================================
+   Laboratory — workspace
+   ========================================================= */
+
+.laboratory {
+    width: 100%;
+    max-width: 1600px;
+    min-width: 0;
+    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+}
+
+/* Page heading */
+
+.laboratory-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+}
+
+.laboratory-header h1 {
+    margin: 0 0 var(--space-2);
+    font-size: clamp(1.5rem, 2vw, 1.875rem);
+    letter-spacing: -0.035em;
+}
+
+.laboratory-header p {
+    max-width: 680px;
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-md);
+}
+
+/* Shared panel language */
+
+.point-cloud-controls,
+.geometry-panel,
+.step-inspector,
+.playback-controls,
+.experiment-summary {
+    min-width: 0;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+}
+
+.point-cloud-controls,
+.geometry-panel,
+.step-inspector,
+.experiment-summary {
+    padding: var(--space-4);
+}
+
+.panel-heading,
+.playback-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+}
+
+.panel-heading h2,
+.playback-header h2,
+.experiment-summary h2 {
+    margin: 0;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: -0.015em;
+}
+
+.panel-heading .section-eyebrow,
+.playback-header .section-eyebrow,
+.experiment-summary .section-eyebrow {
+    margin-bottom: var(--space-1);
+}
+
+.step-counter {
+    flex-shrink: 0;
+    color: var(--color-text-secondary);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   Point cloud configuration
+   ========================================================= */
+
+.point-cloud-controls {
+    background: var(--color-surface);
+}
+
+.point-cloud-controls .panel-heading {
+    margin-bottom: var(--space-4);
+}
+
+.configuration-fields {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) minmax(160px, 0.65fr);
+    gap: var(--space-6);
+    align-items: end;
+}
+
+.configuration-field {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+}
+
+.configuration-field output {
+    color: var(--color-text-primary);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-md);
+    font-variant-numeric: tabular-nums;
+}
+
+.configuration-field input[type='number'] {
+    width: 100%;
+    height: 38px;
+    padding: 0 var(--space-3);
+
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    outline: none;
+
+    background: var(--color-surface-secondary);
+    color: var(--color-text-primary);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    font-variant-numeric: tabular-nums;
+
+    transition:
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+.configuration-field input[type='number']:focus {
+    border-color: var(--color-interactive);
+    box-shadow: 0 0 0 3px var(--color-focus-ring);
+}
+
+/* Range controls */
+
+.configuration-field input[type='range'],
+.playback-progress input[type='range'] {
+    width: 100%;
+    height: 5px;
+    margin: var(--space-2) 0;
+
+    appearance: none;
+    border: 0;
+    border-radius: var(--radius-full);
+    outline: none;
+
+    background: var(--color-surface-secondary);
+    cursor: pointer;
+    accent-color: var(--color-interactive);
+}
+
+.configuration-field input[type='range']::-webkit-slider-thumb,
+.playback-progress input[type='range']::-webkit-slider-thumb {
+    width: 15px;
+    height: 15px;
+
+    appearance: none;
+    border: 2px solid var(--color-surface);
+    border-radius: 50%;
+
+    background: var(--color-interactive);
+    box-shadow: 0 0 0 1px var(--color-interactive);
+}
+
+.configuration-field input[type='range']::-moz-range-thumb,
+.playback-progress input[type='range']::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+
+    border: 2px solid var(--color-surface);
+    border-radius: 50%;
+
+    background: var(--color-interactive);
+    box-shadow: 0 0 0 1px var(--color-interactive);
+}
+
+/* Buttons */
+
+.secondary-button {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: 0 var(--space-3);
+
+    border: var(--border-width) solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+
+    background: var(--color-surface-raised);
+    color: var(--color-text-secondary);
+
+    font: inherit;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+
+    cursor: pointer;
+
+    transition:
+        color var(--transition-fast),
+        background-color var(--transition-fast),
+        border-color var(--transition-fast);
+}
+
+.secondary-button:hover {
+    border-color: var(--color-primary);
+    background: var(--color-surface-hover);
+    color: var(--color-text-primary);
+}
+
+/* =========================================================
+   Main workspace
+   ========================================================= */
+
+.laboratory-workspace {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 310px);
+    align-items: stretch;
+    gap: var(--space-4);
+}
+
+.geometry-panel {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-4);
+}
+
+.geometry-panel .panel-heading {
+    flex-shrink: 0;
+}
+
+.geometry-scene {
+    position: relative;
+    min-width: 0;
+    min-height: 480px;
+    flex: 1;
+    overflow: hidden;
+
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    background: var(--color-scene-background);
+}
+
+.hull-viewer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.hull-viewer-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    outline: none;
+}
+
+/* =========================================================
+   Iteration inspector
+   ========================================================= */
+
+.step-inspector {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    background: var(--color-surface);
+}
+
+.inspector-section {
+    padding-top: var(--space-3);
+    border-top: var(--border-width) solid var(--color-border);
+}
+
+.inspector-section h3 {
+    margin: 0 0 var(--space-3);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+}
+
+.inspector-section p {
+    margin: 0 0 var(--space-2);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+.inspector-section strong {
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-semibold);
+}
+
+.inspector-point-id {
+    color: var(--color-primary) !important;
+    font-family: var(--font-mono);
+    font-size: var(--font-size-md) !important;
+    font-weight: var(--font-weight-semibold);
+}
+
+.inspector-coordinates {
+    color: var(--color-text-primary) !important;
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs) !important;
+    font-variant-numeric: tabular-nums;
+}
+
+.geometry-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3) var(--space-2);
+    margin: 0;
+}
+
+.geometry-metrics>div {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.geometry-metrics dt,
+.experiment-metrics dt {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+}
+
+.geometry-metrics dd {
+    margin: 0;
+    color: var(--color-text-primary);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+}
+
+.horizon-list {
+    max-height: 180px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.horizon-list li {
+    padding: var(--space-2) var(--space-3);
+    border-left: 2px solid var(--color-geometry-horizon);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    background: var(--color-surface-secondary);
+}
+
+.horizon-list code {
+    color: var(--color-text-primary);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+}
+
+/* =========================================================
+   Playback controls
+   ========================================================= */
+
+.playback-controls {
+    position: sticky;
+    bottom: var(--space-3);
+    z-index: var(--z-sticky);
+
+    display: grid;
+    grid-template-columns: minmax(170px, 0.7fr) auto minmax(180px, 1fr);
+    align-items: center;
+    gap: var(--space-5);
+
+    padding: var(--space-3) var(--space-4);
+
+    background: var(--color-surface-raised);
+    box-shadow: var(--shadow-panel);
+}
+
+.playback-header {
+    justify-content: flex-start;
+}
+
+.playback-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+}
+
+.playback-button {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+
+    display: inline-grid;
+    place-items: center;
+
+    border: var(--border-width) solid transparent;
+    border-radius: var(--radius-md);
+
+    background: transparent;
+    color: var(--color-text-secondary);
+
+    cursor: pointer;
+
+    transition:
+        color var(--transition-fast),
+        background-color var(--transition-fast),
+        border-color var(--transition-fast),
+        opacity var(--transition-fast);
+}
+
+.playback-button:hover:not(:disabled) {
+    border-color: var(--color-border);
+    background: var(--color-surface-hover);
+    color: var(--color-text-primary);
+}
+
+.playback-button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.playback-button.playback-primary {
+    width: 42px;
+    height: 42px;
+
+    border-color: var(--color-interactive);
+    background: var(--color-interactive);
+    color: var(--color-text-inverse);
+}
+
+.playback-button.playback-primary:hover:not(:disabled) {
+    border-color: var(--color-interactive-hover);
+    background: var(--color-interactive-hover);
+    color: var(--color-text-inverse);
+}
+
+.playback-progress {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.playback-progress input[type='range'] {
+    margin: var(--space-2) 0;
+}
+
+.progress-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+.progress-labels span:nth-child(2) {
+    color: var(--color-interactive);
+    font-family: var(--font-mono);
+}
+
+/* =========================================================
+   Experiment summary
+   ========================================================= */
+
+.experiment-summary {
+    background: var(--color-surface);
+}
+
+.experiment-summary h2 {
+    margin-bottom: var(--space-4);
+}
+
+.experiment-metrics {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--space-4);
+    margin: 0;
+}
+
+.experiment-metrics>div {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.experiment-metrics dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+
+    color: var(--color-text-primary);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   Responsive workspace
+   ========================================================= */
+
+@media (max-width: 1100px) {
+    .laboratory-workspace {
+        grid-template-columns: minmax(0, 1fr) minmax(240px, 270px);
+        gap: var(--space-3);
+    }
+
+    .geometry-scene {
+        min-height: 420px;
+    }
+
+    .playback-controls {
+        grid-template-columns: 1fr auto;
+        gap: var(--space-3);
+    }
+
+    .playback-progress {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .experiment-metrics {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .laboratory {
+        gap: var(--space-4);
+    }
+
+    .laboratory-header h1 {
+        font-size: var(--font-size-2xl);
+    }
+
+    .configuration-fields {
+        grid-template-columns: 1fr;
+        gap: var(--space-4);
+    }
+
+    .laboratory-workspace {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .geometry-panel,
+    .step-inspector,
+    .point-cloud-controls,
+    .experiment-summary {
+        padding: var(--space-3);
+    }
+
+    .geometry-scene {
+        min-height: 380px;
+    }
+
+    .step-inspector {
+        gap: var(--space-3);
+    }
+
+    .playback-controls {
+        position: sticky;
+        bottom: 0;
+
+        grid-template-columns: 1fr;
+        gap: var(--space-2);
+
+        margin-inline: calc(-1 * var(--space-4));
+        padding: var(--space-3) var(--space-4);
+
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+
+    .playback-header {
+        justify-content: space-between;
+    }
+
+    .playback-actions {
+        justify-content: space-between;
+    }
+
+    .playback-button {
+        width: 42px;
+        height: 42px;
+    }
+
+    .playback-progress {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .experiment-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .laboratory *,
+    .laboratory *::before,
+    .laboratory *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}

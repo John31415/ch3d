@@ -8,10 +8,14 @@ import {
 import { useHullPlayback } from '../hooks/useHullPlayback.js'
 import HullViewer from '../components/visualization/HullViewer.jsx'
 import StepInspector from '../components/visualization/StepInspector.jsx'
+import PointCloudControls from '../components/visualization/PointCloudControls.jsx'
+import PlaybackControls from '../components/visualization/PlaybackControls.jsx'
+import ConflictGraphViewer from '../components/visualization/ConflictGraphViewer.jsx'
 
 export default function Laboratory() {
   const [pointCount, setPointCount] = useState(30)
   const [seed, setSeed] = useState(42)
+  const [selectedElement, setSelectedElement] = useState(null)
 
   const result = useMemo(() => {
     const points = generateRandomPointCloud(pointCount, {
@@ -26,126 +30,98 @@ export default function Laboratory() {
   const playback = useHullPlayback(result.snapshots, 1000)
 
   return (
-    <main>
-      <h1>3D Convex Hull Laboratory</h1>
-
-      <p>
-        Explore the randomized incremental construction
-        of a three-dimensional convex hull.
-      </p>
-
-      <section>
-        <h2>Point cloud configuration</h2>
-
-        <label>
-          Number of points: {pointCount}
-          <input
-            type="range"
-            min="4"
-            max="100"
-            value={pointCount}
-            onChange={(event) => setPointCount(Number(event.target.value))}
-          />
-        </label>
-
-        <label>
-          Random seed:
-          <input
-            type="number"
-            value={seed}
-            onChange={(event) => {
-              const value = Number(event.target.value)
-              if (Number.isInteger(value)) setSeed(value)
-            }}
-          />
-        </label>
-
-        <button onClick={() => setSeed((current) => current + 1)}>
-          Generate new point cloud
-        </button>
-      </section>
-
-      <section>
-        <div style={{ height: '500px', width: '100%' }}>
-          <HullViewer snapshot={playback.currentSnapshot} />
-        </div>
-
+    <div className="laboratory">
+      <header className="laboratory-header">
         <div>
-          <button onClick={playback.first} disabled={playback.isFirst}>
-            First
-          </button>
+          <span className="section-eyebrow">
+            INTERACTIVE ENVIRONMENT
+          </span>
 
-          <button onClick={playback.previous} disabled={playback.isFirst}>
-            Previous
-          </button>
+          <h1>3D Convex Hull Laboratory</h1>
 
-          <button onClick={playback.togglePlay}>
-            {playback.isPlaying ? 'Pause' : 'Play'}
-          </button>
-
-          <button onClick={playback.next} disabled={playback.isLast}>
-            Next
-          </button>
-
-          <button onClick={playback.last} disabled={playback.isLast}>
-            Last
-          </button>
+          <p>
+            Explore randomized incremental construction
+            through an interactive geometric simulation.
+          </p>
         </div>
+      </header>
 
-        <p>
-          Step: {playback.currentIndex + 1} / {playback.totalSnapshots}
-        </p>
+      <PointCloudControls
+        pointCount={pointCount}
+        setPointCount={setPointCount}
+        seed={seed}
+        setSeed={setSeed}
+      />
 
-        <input
-          type="range"
-          min={0}
-          max={playback.totalSnapshots - 1}
-          value={playback.currentIndex}
-          onChange={(event) => playback.goTo(Number(event.target.value))}
-        />
+      <div className="laboratory-workspace">
+        <section className="geometry-panel">
+          <div className="panel-heading">
+            <div>
+              <span className="section-eyebrow">GEOMETRY</span>
+              <h2>Convex hull visualization</h2>
+            </div>
+          </div>
 
-        <p>Progress: {Math.round(playback.progress * 100)}%</p>
-      </section>
+          <div className="geometry-scene">
+            <HullViewer
+              snapshot={playback.currentSnapshot}
+              selectedElement={selectedElement}
+              onSelect={setSelectedElement}
+            />
+          </div>
+        </section>
 
-      <section>
         <StepInspector
           snapshot={playback.currentSnapshot}
           totalSnapshots={playback.totalSnapshots}
+          selectedElement={selectedElement}
         />
+      </div>
 
-        {playback.currentSnapshot.insertedPoint ? (
-          <>
-            <p>Point: {playback.currentSnapshot.insertedPoint.id}</p>
-            <p>
-              Inserted into hull: {
-                playback.currentSnapshot.inserted ? 'Yes' : 'No'
-              }
-            </p>
-            <p>
-              Visible faces: {
-                playback.currentSnapshot.visibleFaceIds.length
-              }
-            </p>
-            <p>
-              Horizon edges: {
-                playback.currentSnapshot.horizon.length
-              }
-            </p>
-          </>
-        ) : (
-          <p>Initial tetrahedron.</p>
-        )}
-      </section>
+      <ConflictGraphViewer
+        graph={playback.currentSnapshot?.conflictGraph}
+        selectedElement={selectedElement}
+        onSelect={setSelectedElement}
+      />
 
-      <section>
-        <h2>Experiment information</h2>
-        <p>Input points: {pointCount}</p>
-        <p>Seed: {seed}</p>
-        <p>Insertion steps: {result.steps.length}</p>
-        <p>Final hull vertices: {result.hull.vertices.length}</p>
-        <p>Final hull faces: {result.hull.faces.length}</p>
-        <p>Conflict graph edges: {result.graph.edgeCount}</p>
+      <PlaybackControls playback={playback} />
+
+      <section className="experiment-summary">
+        <span className="section-eyebrow">EXPERIMENT</span>
+        <h2>Execution summary</h2>
+
+        <dl className="experiment-metrics">
+          <div>
+            <dt>Input points</dt>
+            <dd>{pointCount}</dd>
+          </div>
+
+          <div>
+            <dt>Random seed</dt>
+            <dd>{seed}</dd>
+          </div>
+
+          <div>
+            <dt>Insertion steps</dt>
+            <dd>{result.steps.length}</dd>
+          </div>
+
+          <div>
+            <dt>Final hull vertices</dt>
+            <dd>{result.hull.vertices.length}</dd>
+          </div>
+
+          <div>
+            <dt>Final hull faces</dt>
+            <dd>{result.hull.faces.length}</dd>
+          </div>
+
+          <div>
+            <dt>Conflict graph edges</dt>
+            <dd>{result.graph.edgeCount}</dd>
+          </div>
+        </dl>
       </section>
-    </main>
+    </div>
   )
 }

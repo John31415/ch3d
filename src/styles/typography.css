@@ -1,0 +1,120 @@
+/* Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin: 0;
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-tight);
+    letter-spacing: -0.025em;
+}
+
+h1 {
+    font-size: clamp(1.75rem, 2.5vw, 2rem);
+}
+
+h2 {
+    font-size: var(--font-size-xl);
+}
+
+h3 {
+    font-size: var(--font-size-lg);
+}
+
+h4,
+h5,
+h6 {
+    font-size: var(--font-size-md);
+}
+
+/* Body text */
+p {
+    margin: 0;
+    color: var(--color-text-primary);
+    font-size: var(--font-size-md);
+    line-height: var(--line-height-relaxed);
+}
+
+/* Secondary text */
+small {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-normal);
+}
+
+/* Strong emphasis */
+strong,
+b {
+    font-weight: var(--font-weight-semibold);
+}
+
+/* Technical content */
+code,
+pre,
+kbd,
+samp {
+    font-family: var(--font-mono);
+}
+
+code {
+    font-size: 0.875em;
+}
+
+pre {
+    overflow-x: auto;
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+    tab-size: 2;
+}
+
+/* Lists */
+ul,
+ol {
+    padding-inline-start: 1.5rem;
+}
+
+li {
+    line-height: var(--line-height-relaxed);
+}
+
+/* Tables */
+table {
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Reusable typography utilities */
+.font-mono {
+    font-family: var(--font-mono);
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+.text-secondary {
+    color: var(--color-text-secondary);
+}
+
+.text-muted {
+    color: var(--color-text-muted);
+}
+
+.text-xs {
+    font-size: var(--font-size-xs);
+}
+
+.text-sm {
+    font-size: var(--font-size-sm);
+}
+
+.text-base {
+    font-size: var(--font-size-md);
+}
+
+.text-lg {
+    font-size: var(--font-size-lg);
+}

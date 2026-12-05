@@ -7,6 +7,7 @@ import {
     ChartNoAxesCombined,
     Library,
 } from 'lucide-react'
+import ThemeToggle from './ThemeToggle'
 
 const navigation = [
     { label: 'Overview', path: '/', icon: Home, end: true },
@@ -21,43 +22,40 @@ const navigation = [
 function AppLayout() {
     return (
         <div className="app-shell">
-            <aside className="sidebar">
-                <div className="brand">
-                    <span className="brand-mark">CH</span>
-                    <div>
-                        <strong>CH3D</strong>
-                        <span>Computational Geometry</span>
-                    </div>
-                </div>
-
-                <nav className="navigation">
-                    <span className="nav-heading">LEARNING PATH</span>
-
-                    {navigation.map(({ label, path, icon: Icon, end }) => (
-                        <NavLink
-                            key={path}
-                            to={path}
-                            end={end}
-                            className={({ isActive }) =>
-                                `nav-link ${isActive ? 'active' : ''}`
-                            }
-                        >
-                            <Icon size={18} strokeWidth={1.8} />
-                            <span>{label}</span>
-                        </NavLink>
-                    ))}
-                </nav>
-
-                <div className="sidebar-footer">
-                    <span>Interactive learning platform</span>
-                    <span>3D Convex Hulls</span>
-                </div>
-            </aside>
-
             <div className="main-area">
                 <header className="topbar">
-                    <span>Randomized Incremental Construction</span>
-                    <span className="version-label">EDUCATIONAL PROJECT</span>
+                    <NavLink to="/" className="brand">
+                        <span className="brand-mark">CH</span>
+
+                        <span className="brand-copy">
+                            <strong>CH3D</strong>
+                            <span>Computational Geometry</span>
+                        </span>
+                    </NavLink>
+
+                    <nav className="navigation" aria-label="Main navigation">
+                        {navigation.map(({ label, path, icon: Icon, end }) => (
+                            <NavLink
+                                key={path}
+                                to={path}
+                                end={end}
+                                className={({ isActive }) =>
+                                    `nav-link ${isActive ? 'active' : ''}`
+                                }
+                            >
+                                <Icon size={16} strokeWidth={1.8} />
+                                <span>{label}</span>
+                            </NavLink>
+                        ))}
+                    </nav>
+
+                    <div className="topbar-actions">
+                        <span className="topbar-context">
+                            RANDOMIZED INCREMENTAL CONSTRUCTION
+                        </span>
+
+                        <ThemeToggle />
+                    </div>
                 </header>
 
                 <main className="page-content">

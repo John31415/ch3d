@@ -1,0 +1,239 @@
+.conflict-graph-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0;
+    padding: var(--space-5);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.conflict-graph-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-5);
+    flex-wrap: wrap;
+}
+
+.conflict-graph-heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.conflict-graph-heading h2 {
+    margin: 0;
+    color: var(--color-text-primary);
+    font-size: var(--font-size-lg);
+    font-weight: 650;
+}
+
+.conflict-graph-heading p {
+    max-width: 520px;
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: 1.5;
+}
+
+.conflict-graph-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+}
+
+.conflict-graph-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 64px;
+}
+
+.conflict-graph-metric-label {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+}
+
+.conflict-graph-metric-value {
+    color: var(--color-text-primary);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.conflict-graph-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-xs);
+}
+
+.conflict-graph-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.conflict-graph-legend i {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+}
+
+.conflict-graph-legend-point {
+    border-radius: 50%;
+    background: var(--color-geometry-hull);
+}
+
+.conflict-graph-legend-face {
+    border-radius: 2px;
+    background: var(--color-geometry-horizon);
+}
+
+.conflict-graph-legend-edge {
+    width: 16px !important;
+    height: 2px !important;
+    background: var(--color-border-strong);
+}
+
+.conflict-graph-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0 12%;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+}
+
+.conflict-graph-columns span:last-child {
+    text-align: right;
+}
+
+.conflict-graph-canvas {
+    width: 100%;
+    max-height: 520px;
+    overflow: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-secondary);
+}
+
+.conflict-graph-svg {
+    display: block;
+    width: 100%;
+    min-width: 520px;
+    height: auto;
+}
+
+.conflict-graph-edges line {
+    stroke: var(--color-border-strong);
+    stroke-width: 1.5;
+    opacity: 0.65;
+}
+
+.conflict-graph-point-node circle {
+    fill: var(--color-geometry-hull);
+    stroke: var(--color-surface);
+    stroke-width: 2;
+}
+
+.conflict-graph-face-node rect {
+    fill: var(--color-geometry-horizon);
+    stroke: var(--color-surface);
+    stroke-width: 2;
+}
+
+.conflict-graph-node-label {
+    fill: var(--color-text-primary);
+    font-family: var(--font-mono);
+    font-size: 12px;
+}
+
+.conflict-graph-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 120px;
+    padding: var(--space-5);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    text-align: center;
+}
+
+@media (max-width: 760px) {
+    .conflict-graph-panel {
+        padding: var(--space-4);
+    }
+
+    .conflict-graph-header {
+        flex-direction: column;
+    }
+
+    .conflict-graph-metrics {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .conflict-graph-columns {
+        padding: 0 8%;
+    }
+}
+
+/* Interactive graph selection */
+
+.conflict-graph-point-node,
+.conflict-graph-face-node {
+    cursor: pointer;
+    outline: none;
+}
+
+.conflict-graph-point-node circle,
+.conflict-graph-face-node rect {
+    transition:
+        fill 150ms ease,
+        stroke 150ms ease,
+        stroke-width 150ms ease;
+}
+
+.conflict-graph-point-node:hover circle,
+.conflict-graph-face-node:hover rect {
+    stroke: var(--color-interactive);
+    stroke-width: 3;
+}
+
+.conflict-graph-point-node.is-selected circle,
+.conflict-graph-face-node.is-selected rect {
+    fill: var(--color-interactive);
+    stroke: var(--color-text-primary);
+    stroke-width: 3;
+}
+
+.conflict-graph-point-node.is-selected .conflict-graph-node-label,
+.conflict-graph-face-node.is-selected .conflict-graph-node-label {
+    fill: var(--color-interactive);
+    font-weight: 700;
+}
+
+.conflict-graph-point-node:focus-visible circle,
+.conflict-graph-face-node:focus-visible rect {
+    stroke: var(--color-focus-ring);
+    stroke-width: 3;
+}
+
+.conflict-graph-edges line {
+    transition:
+        stroke 150ms ease,
+        stroke-width 150ms ease,
+        opacity 150ms ease;
+}
+
+.conflict-graph-edges line.is-selected {
+    stroke: var(--color-interactive);
+    stroke-width: 2.8;
+    opacity: 1;
+}
