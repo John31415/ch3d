@@ -118,6 +118,8 @@ export function computeConvexHull3D(
     snapshots.push(
         createHullSnapshot({
             hull,
+            graph,
+            remainingPoints,
             step: 0,
         }),
     )
@@ -151,6 +153,7 @@ export function computeConvexHull3D(
             index: i,
             pointId: point.id,
             inserted: visibleFaces.length > 0,
+            remainingPoints: remainingPoints.slice(i + 1),
             visibleFaceIds: visibleFaces.map((face) => face.id),
             horizon: horizon.map((edge) => ({
                 from: edge.origin.id,
@@ -165,6 +168,8 @@ export function computeConvexHull3D(
         // Snapshot i + 1: hull after processing this point.
         snapshots.push(createHullSnapshot({
             hull,
+            graph,
+            remainingPoints: remainingPoints.slice(i + 1),
             step: i + 1,
             insertedPoint: point,
             inserted: step.inserted,
