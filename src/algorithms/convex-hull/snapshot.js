@@ -1,4 +1,3 @@
-
 function serializePosition(position) {
     return {
         x: position.x,
@@ -59,9 +58,30 @@ function serializeHorizon(horizon) {
     })
 }
 
+function serializeConflictGraph(graph) {
+    if (!graph) return null
+
+    const points = [...graph.pointToFaces].map(([point, faces]) => ({
+        id: point.id,
+        faceIds: [...faces].map((face) => face.id),
+    }))
+
+    const faces = [...graph.faceToPoints].map(([face, points]) => ({
+        id: face.id,
+        pointIds: [...points].map((point) => point.id),
+    }))
+
+    return {
+        points,
+        faces,
+        edgeCount: graph.edgeCount,
+    }
+}
 
 export function createHullSnapshot({
     hull,
+    graph = null,
+    remainingPoints = [],
     step = null,
     insertedPoint = null,
     inserted = null,
@@ -76,8 +96,13 @@ export function createHullSnapshot({
             id: vertex.id,
             position: serializePosition(vertex.position),
         })),
+        remainingPoints: remainingPoints.map((point) => ({
+            id: point.id,
+            position: serializePosition(point.position),
+        })),
         edges: serializeEdges(hull.halfEdges),
         faces: hull.faces.map(serializeFace),
+
 
         // Faces removed during this insertion.
         visibleFaces: visibleFaces.map(serializeFace),
@@ -93,5 +118,6 @@ export function createHullSnapshot({
         visibleFaceIds: [...visibleFaceIds],
         horizon: serializeHorizon(horizon),
         createdFaceIds: [...createdFaceIds],
+        conflictGraph: serializeConflictGraph(graph),
     }
 }
