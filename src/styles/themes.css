@@ -1,0 +1,114 @@
+/* Dark theme — Profundidad */
+:root,
+:root[data-theme='depth'] {
+    color-scheme: dark;
+
+    /* Main surfaces */
+    --color-background: #252A30;
+    --color-surface: #303840;
+    --color-surface-raised: #3B4650;
+    --color-surface-secondary: #35404A;
+    --color-surface-hover: #46535F;
+
+    /* Text */
+    --color-text-primary: #F0E6D2;
+    --color-text-secondary: #D8CEBB;
+    --color-text-muted: #A9A397;
+    --color-text-inverse: #252A30;
+
+    /* Borders and separators */
+    --color-border: rgba(215, 168, 62, 0.16);
+    --color-border-strong: rgba(215, 168, 62, 0.32);
+
+    /* Brand and interaction */
+    --color-primary: #B83A32;
+    --color-primary-hover: #D14B3E;
+    --color-interactive: #D7A83E;
+    --color-interactive-hover: #E7BD5D;
+    --color-highlight: #354E68;
+
+    /* Supporting colors */
+    --color-auxiliary: #A86A4B;
+    --color-olive: #819078;
+    --color-ochre: #D7A83E;
+
+    /* Feedback */
+    --color-danger: #D65C50;
+    --color-success: #91A681;
+    --color-warning: #D7A83E;
+    --color-info: #88A6BE;
+
+    /* Geometry semantics */
+    --color-geometry-hull: #B83A32;
+    --color-geometry-visible: #D7A83E;
+    --color-geometry-horizon: #A86A4B;
+    --color-geometry-inserted: #91A681;
+    --color-geometry-interior: #354E68;
+    --color-geometry-pending: #A9A397;
+    --color-geometry-selected: #E7BD5D;
+    --color-geometry-inactive: #66717B;
+
+    /* Focus */
+    --color-focus-ring: rgba(215, 168, 62, 0.65);
+
+    /* Scene */
+    --color-scene-background: #252A30;
+    --color-scene-grid: rgba(215, 168, 62, 0.13);
+}
+
+/* Light theme — Mineral */
+:root[data-theme='mineral'] {
+    color-scheme: light;
+
+    /* Main surfaces */
+    --color-background: #F0E6D2;
+    --color-surface: #E5D8C0;
+    --color-surface-raised: #F8F1E4;
+    --color-surface-secondary: #DCCDB2;
+    --color-surface-hover: #D4C2A1;
+
+    /* Text */
+    --color-text-primary: #37332F;
+    --color-text-secondary: #514D48;
+    --color-text-muted: #827B70;
+    --color-text-inverse: #F0E6D2;
+
+    /* Borders and separators */
+    --color-border: rgba(53, 78, 104, 0.18);
+    --color-border-strong: rgba(53, 78, 104, 0.34);
+
+    /* Brand and interaction */
+    --color-primary: #B83A32;
+    --color-primary-hover: #982E29;
+    --color-interactive: #354E68;
+    --color-interactive-hover: #263D55;
+    --color-highlight: #D7A83E;
+
+    /* Supporting colors */
+    --color-auxiliary: #A65E43;
+    --color-olive: #78866D;
+    --color-ochre: #B58A32;
+
+    /* Feedback */
+    --color-danger: #B83A32;
+    --color-success: #526F55;
+    --color-warning: #A77A25;
+    --color-info: #456985;
+
+    /* Geometry semantics */
+    --color-geometry-hull: #B83A32;
+    --color-geometry-visible: #354E68;
+    --color-geometry-horizon: #A65E43;
+    --color-geometry-inserted: #788D68;
+    --color-geometry-interior: #D7A83E;
+    --color-geometry-pending: #A69A83;
+    --color-geometry-selected: #982E29;
+    --color-geometry-inactive: #B8AD99;
+
+    /* Focus */
+    --color-focus-ring: rgba(184, 58, 50, 0.48);
+
+    /* Scene */
+    --color-scene-background: #F0E6D2;
+    --color-scene-grid: rgba(53, 78, 104, 0.16);
+}
