@@ -8,7 +8,7 @@ function createFace(name, positions) {
 
     const vertices = positions.map((position) => ({ position }))
 
-    const edges = vertices.map((origin, i) => ({
+    const edges = vertices.map((origin) => ({
         origin,
         face,
         next: null,

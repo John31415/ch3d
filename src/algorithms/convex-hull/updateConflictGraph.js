@@ -1,4 +1,3 @@
-
 import { isVisibleFrom } from '../geometry/orientation.js'
 
 export function updateConflictGraph({
