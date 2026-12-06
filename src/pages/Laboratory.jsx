@@ -113,19 +113,19 @@ export default function Laboratory() {
           </div>
         </section>
 
-        <StepInspector
-          snapshot={currentSnapshot}
-          previousSnapshot={previousSnapshot}
-          phase={currentPhase}
-          totalSnapshots={playback.totalSnapshots}
+        <ConflictGraphViewer
+          graph={graphSnapshot}
           selectedElement={selectedElement}
+          onSelect={setSelectedElement}
         />
       </div>
 
-      <ConflictGraphViewer
-        graph={graphSnapshot}
+      <StepInspector
+        snapshot={currentSnapshot}
+        previousSnapshot={previousSnapshot}
+        phase={currentPhase}
+        totalSnapshots={playback.totalSnapshots}
         selectedElement={selectedElement}
-        onSelect={setSelectedElement}
       />
 
       <PlaybackControls playback={playback} />
