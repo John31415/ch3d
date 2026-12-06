@@ -1,3 +1,4 @@
+
 import {
     createVertex,
     createFace,
@@ -14,7 +15,8 @@ export function insertPoint(
     graph = null,
     stats = null,
     precomputedVisibleFaces = null,
-    precomputedHorizon = null
+    precomputedHorizon = null,
+    onStage = null,
 ) {
     if (hull.vertices.some((vertex) => vertex.id === point.id)) {
         throw new Error(`Duplicate vertex ID: ${point.id}`)
@@ -25,7 +27,8 @@ export function insertPoint(
 
     // The point is inside or on the boundary of the current hull.
     if (visibleFaces.length === 0) {
-        graph?.removePoint(point)
+        graph?.removePoint(point, stats)
+        onStage?.('conflicts-removed')
         return hull
     }
 
@@ -110,6 +113,7 @@ export function insertPoint(
             visibleFaces,
             horizon,
             stats,
+            onStage,
         })
     }
 

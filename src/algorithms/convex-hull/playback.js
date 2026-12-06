@@ -1,4 +1,3 @@
-
 export class HullPlayback {
     constructor(snapshots) {
         if (!Array.isArray(snapshots) || snapshots.length === 0) {

@@ -6,6 +6,13 @@ function serializePosition(position) {
     }
 }
 
+function serializeVertex(vertex) {
+    return {
+        id: vertex.id,
+        position: serializePosition(vertex.position),
+    }
+}
+
 function serializeFace(face) {
     const edge = face.edge
 
@@ -58,7 +65,7 @@ function serializeHorizon(horizon) {
     })
 }
 
-function serializeConflictGraph(graph) {
+export function serializeConflictGraph(graph) {
     if (!graph) return null
 
     const points = [...graph.pointToFaces].map(([point, faces]) => ({
@@ -82,6 +89,7 @@ export function createHullSnapshot({
     hull,
     graph = null,
     remainingPoints = [],
+    processedPoints = [],
     step = null,
     insertedPoint = null,
     inserted = null,
@@ -90,12 +98,43 @@ export function createHullSnapshot({
     horizon = [],
     createdFaceIds = [],
 }) {
+
+    // Preserve vertices referenced by faces removed during this insertion.
+    // They may no longer belong to the current hull.
+    const historicalVertices = new Map()
+
+    for (const face of visibleFaces) {
+        let edge = face.edge
+
+        for (let i = 0; i < 3; i++) {
+            const vertex = edge.origin
+
+            if (!hull.vertices.some((active) => active.id === vertex.id)) {
+                historicalVertices.set(vertex.id, vertex)
+            }
+
+            edge = edge.next
+        }
+    }
+
+    const hullVertexIds = new Set(
+        hull.vertices.map((vertex) => vertex.id),
+    )
+
+    const nonHullPoints = processedPoints
+        .filter((point) => !hullVertexIds.has(point.id))
+        .map((point) => ({
+            id: point.id,
+            position: serializePosition(point.position),
+        }))
+
     return {
         step,
         vertices: hull.vertices.map((vertex) => ({
             id: vertex.id,
             position: serializePosition(vertex.position),
         })),
+        historicalVertices: [...historicalVertices.values()].map(serializeVertex),
         remainingPoints: remainingPoints.map((point) => ({
             id: point.id,
             position: serializePosition(point.position),
@@ -103,7 +142,7 @@ export function createHullSnapshot({
         edges: serializeEdges(hull.halfEdges),
         faces: hull.faces.map(serializeFace),
 
-
+        nonHullPoints,
         // Faces removed during this insertion.
         visibleFaces: visibleFaces.map(serializeFace),
 

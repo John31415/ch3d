@@ -182,6 +182,79 @@ describe('computeConvexHull3D', () => {
       assert.deepEqual(snapshot.visibleFaceIds, step.visibleFaceIds)
       assert.deepEqual(snapshot.horizon, step.horizon)
       assert.deepEqual(snapshot.createdFaceIds, step.createdFaceIds)
+
+      const stages = snapshot.conflictGraphStages
+
+      assertSerializedGraphIntegrity(
+        stages['conflicts-removed'],
+        `Step ${i + 1}: conflicts-removed`,
+      )
+
+      if (stages['faces-added']) {
+        assertSerializedGraphIntegrity(
+          stages['faces-added'],
+          `Step ${i + 1}: faces-added`,
+        )
+      }
+
+      if (stages['conflicts-updated']) {
+        assertSerializedGraphIntegrity(
+          stages['conflicts-updated'],
+          `Step ${i + 1}: conflicts-updated`,
+        )
+      }
+
+      // Every insertion must capture the graph after removing
+      // the inserted point and its disappearing faces.
+      assert.ok(stages['conflicts-removed'])
+
+      if (step.inserted) {
+        // Exterior insertion: all three graph stages must exist.
+        assert.ok(stages['faces-added'])
+        assert.ok(stages['conflicts-updated'])
+
+        // Newly created faces exist before their conflicts are computed.
+        const addedGraph = stages['faces-added']
+        const updatedGraph = stages['conflicts-updated']
+
+        const addedFaceIds = new Set(
+          addedGraph.faces.map(face => face.id),
+        )
+
+        const updatedFaceIds = new Set(
+          updatedGraph.faces.map(face => face.id),
+        )
+
+        for (const faceId of step.createdFaceIds) {
+          assert.ok(addedFaceIds.has(faceId))
+          assert.ok(updatedFaceIds.has(faceId))
+
+          const face = addedGraph.faces.find(
+            face => face.id === faceId,
+          )
+
+          assert.equal(
+            face.pointIds.length,
+            0,
+            `Face ${faceId} already has conflicts in faces-added`,
+          )
+        }
+
+        // The last stage must match the final graph snapshot.
+        assert.deepEqual(
+          updatedGraph,
+          snapshot.conflictGraph,
+        )
+      } else {
+        // Interior insertion: no new faces are created.
+        assert.equal(stages['faces-added'], undefined)
+        assert.equal(stages['conflicts-updated'], undefined)
+
+        assert.deepEqual(
+          stages['conflicts-removed'],
+          snapshot.conflictGraph,
+        )
+      }
     }
 
     // The final snapshot must represent the final hull.
@@ -192,5 +265,86 @@ describe('computeConvexHull3D', () => {
 
     // All snapshots must be serializable.
     assert.doesNotThrow(() => JSON.stringify(result.snapshots))
+
+    // Snapshots must not share mutable data structures.
+    for (let i = 0; i < result.snapshots.length - 1; i++) {
+      const current = result.snapshots[i]
+      const next = result.snapshots[i + 1]
+
+      assert.notStrictEqual(current.vertices, next.vertices)
+      assert.notStrictEqual(current.faces, next.faces)
+      assert.notStrictEqual(current.edges, next.edges)
+      assert.notStrictEqual(current.remainingPoints, next.remainingPoints)
+      assert.notStrictEqual(current.conflictGraph, next.conflictGraph)
+
+      if (current.conflictGraph && next.conflictGraph) {
+        assert.notStrictEqual(
+          current.conflictGraph.points,
+          next.conflictGraph.points,
+        )
+
+        assert.notStrictEqual(
+          current.conflictGraph.faces,
+          next.conflictGraph.faces,
+        )
+
+        if (current.conflictGraph.points.length > 0 &&
+          next.conflictGraph.points.length > 0) {
+          assert.notStrictEqual(
+            current.conflictGraph.points[0].faceIds,
+            next.conflictGraph.points[0].faceIds,
+          )
+        }
+      }
+    }
   })
 })
+
+function assertSerializedGraphIntegrity(graph, label) {
+  assert.ok(graph, `${label}: graph is missing`)
+
+  const pointIds = new Set(graph.points.map(point => point.id))
+  const faceIds = new Set(graph.faces.map(face => face.id))
+
+  let edgeCount = 0
+
+  for (const point of graph.points) {
+    for (const faceId of point.faceIds) {
+      assert.ok(
+        faceIds.has(faceId),
+        `${label}: point ${point.id} references missing face ${faceId}`,
+      )
+
+      const face = graph.faces.find(face => face.id === faceId)
+
+      assert.ok(
+        face.pointIds.includes(point.id),
+        `${label}: conflict (${point.id}, ${faceId}) is not symmetric`,
+      )
+
+      edgeCount++
+    }
+  }
+
+  for (const face of graph.faces) {
+    for (const pointId of face.pointIds) {
+      assert.ok(
+        pointIds.has(pointId),
+        `${label}: face ${face.id} references missing point ${pointId}`,
+      )
+
+      const point = graph.points.find(point => point.id === pointId)
+
+      assert.ok(
+        point.faceIds.includes(face.id),
+        `${label}: conflict (${pointId}, ${face.id}) is not symmetric`,
+      )
+    }
+  }
+
+  assert.equal(
+    graph.edgeCount,
+    edgeCount,
+    `${label}: incorrect edge count`,
+  )
+}

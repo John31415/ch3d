@@ -100,6 +100,10 @@ export function initializeConflictGraph(
 ) {
     const graph = new ConflictGraph()
 
+    for (const face of hull.faces) {
+        graph.addFace(face)
+    }
+
     for (const point of remainingPoints) {
         graph.addPoint(point)
 

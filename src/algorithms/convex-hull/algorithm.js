@@ -6,7 +6,10 @@ import { initializeConflictGraph } from './conflictGraph.js'
 import { findVisibleFaces } from './visibility.js'
 import { findHorizonEdges } from './horizon.js'
 import { insertPoint } from './insertion.js'
-import { createHullSnapshot } from './snapshot.js'
+import {
+    createHullSnapshot,
+    serializeConflictGraph,
+} from './snapshot.js'
 
 function shuffle(items, random) {
     const result = [...items]
@@ -27,10 +30,10 @@ function findInitialTetrahedron(points, stats = null) {
     const a = points[0]
 
     const b = points.find(
-        (point) =>
+        point =>
             point.position.x !== a.position.x ||
             point.position.y !== a.position.y ||
-            point.position.z !== a.position.z,
+            point.position.z !== a.position.z
     )
 
     if (!b) {
@@ -39,7 +42,7 @@ function findInitialTetrahedron(points, stats = null) {
 
     const ab = subtract(b.position, a.position)
 
-    const c = points.find((point) => {
+    const c = points.find(point => {
         const ap = subtract(point.position, a.position)
         const normal = cross(ab, ap)
 
@@ -51,7 +54,7 @@ function findInitialTetrahedron(points, stats = null) {
     }
 
     const d = points.find(
-        (point) =>
+        point =>
             point !== a &&
             point !== b &&
             point !== c &&
@@ -61,7 +64,7 @@ function findInitialTetrahedron(points, stats = null) {
                 c.position,
                 point.position,
                 stats,
-            ) !== 0,
+            ) !== 0
     )
 
     if (!d) {
@@ -89,7 +92,9 @@ export function computeConvexHull3D(
             !Number.isFinite(point.position.y) ||
             !Number.isFinite(point.position.z)
         ) {
-            throw new Error('Every point must have an ID and finite coordinates')
+            throw new Error(
+                'Every point must have an ID and finite coordinates'
+            )
         }
 
         if (ids.has(point.id)) {
@@ -104,37 +109,55 @@ export function computeConvexHull3D(
     const initialSet = new Set(initialPoints)
 
     const remainingPoints = permutation.filter(
-        (point) => !initialSet.has(point),
+        point => !initialSet.has(point)
     )
 
     let hull = createTetrahedron(initialPoints)
 
-    const graph = initializeConflictGraph(hull, remainingPoints, stats)
+    const graph = initializeConflictGraph(
+        hull,
+        remainingPoints,
+        stats,
+    )
 
+    const processedPoints = [...initialPoints]
     const steps = []
     const snapshots = []
 
-    // Snapshot 0: initial tetrahedron.
     snapshots.push(
         createHullSnapshot({
             hull,
             graph,
             remainingPoints,
+            processedPoints,
             step: 0,
-        }),
+        })
     )
 
     for (let i = 0; i < remainingPoints.length; i++) {
         const point = remainingPoints[i]
-        const visibleFaces = findVisibleFaces(hull, point, stats)
+
+        const visibleFaces = findVisibleFaces(
+            hull,
+            point,
+            stats,
+        )
 
         const horizon = visibleFaces.length > 0
             ? findHorizonEdges(visibleFaces, stats)
             : []
 
         const previousFaceIds = new Set(
-            hull.faces.map((face) => face.id),
+            hull.faces.map(face => face.id)
         )
+
+        // Capture independent graph states during the update.
+        const conflictGraphStages = {}
+
+        const onGraphStage = stage => {
+            conflictGraphStages[stage] =
+                serializeConflictGraph(graph)
+        }
 
         hull = insertPoint(
             hull,
@@ -142,11 +165,14 @@ export function computeConvexHull3D(
             graph,
             stats,
             visibleFaces,
-            horizon
+            horizon,
+            onGraphStage,
         )
 
+        processedPoints.push(point)
+
         const createdFaces = hull.faces.filter(
-            (face) => !previousFaceIds.has(face.id),
+            face => !previousFaceIds.has(face.id)
         )
 
         const step = {
@@ -154,22 +180,23 @@ export function computeConvexHull3D(
             pointId: point.id,
             inserted: visibleFaces.length > 0,
             remainingPoints: remainingPoints.slice(i + 1),
-            visibleFaceIds: visibleFaces.map((face) => face.id),
-            horizon: horizon.map((edge) => ({
+            visibleFaceIds: visibleFaces.map(face => face.id),
+            horizon: horizon.map(edge => ({
                 from: edge.origin.id,
                 to: edge.next.origin.id,
             })),
-            createdFaceIds: createdFaces.map((face) => face.id),
-            activeFaceIds: hull.faces.map((face) => face.id),
+            createdFaceIds: createdFaces.map(face => face.id),
+            activeFaceIds: hull.faces.map(face => face.id),
+            conflictGraphStages,
         }
 
         steps.push(step)
 
-        // Snapshot i + 1: hull after processing this point.
-        snapshots.push(createHullSnapshot({
+        const snapshot = createHullSnapshot({
             hull,
             graph,
             remainingPoints: remainingPoints.slice(i + 1),
+            processedPoints,
             step: i + 1,
             insertedPoint: point,
             inserted: step.inserted,
@@ -177,14 +204,18 @@ export function computeConvexHull3D(
             visibleFaces,
             horizon: step.horizon,
             createdFaceIds: step.createdFaceIds,
-        }))
+        })
+
+        snapshot.conflictGraphStages = conflictGraphStages
+
+        snapshots.push(snapshot)
     }
 
     return {
         hull,
         graph,
-        initialTetrahedronIds: initialPoints.map((point) => point.id),
-        insertionOrder: remainingPoints.map((point) => point.id),
+        initialTetrahedronIds: initialPoints.map(point => point.id),
+        insertionOrder: remainingPoints.map(point => point.id),
         steps,
         snapshots,
     }

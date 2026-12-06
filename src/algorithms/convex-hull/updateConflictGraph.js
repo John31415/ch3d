@@ -9,8 +9,18 @@ export function updateConflictGraph({
     visibleFaces,
     horizon,
     stats = null,
+    onStage = null,
 }) {
     const oldFaceSet = new Set(oldHull.faces)
+
+    // Identify and validate the faces created by this insertion.
+    const newFaces = newHull.faces.filter(
+        (face) => !oldFaceSet.has(face),
+    )
+
+    if (newFaces.length !== horizon.length) {
+        throw new Error('New faces do not match horizon edges')
+    }
 
     // Collect candidates before deleting the old faces.
     const candidatesByHorizonEdge = horizon.map((edge) => {
@@ -31,21 +41,19 @@ export function updateConflictGraph({
         graph.removeFace(face, stats)
     }
 
-    // Identify the faces created by this insertion.
-    const newFaces = newHull.faces.filter(
-        (face) => !oldFaceSet.has(face),
-    )
+    onStage?.('conflicts-removed')
 
-    if (newFaces.length !== horizon.length) {
-        throw new Error('New faces do not match horizon edges')
+    // Add all new face nodes before computing their conflicts.
+    for (const face of newFaces) {
+        graph.addFace(face)
     }
+
+    onStage?.('faces-added')
 
     // Compute conflicts only for the new faces.
     for (let i = 0; i < newFaces.length; i++) {
         const face = newFaces[i]
         const candidates = candidatesByHorizonEdge[i]
-
-        graph.addFace(face)
 
         const edge = face.edge
         const a = edge.origin.position
@@ -62,6 +70,8 @@ export function updateConflictGraph({
             }
         }
     }
+
+    onStage?.('conflicts-updated')
 
     return graph
 }
