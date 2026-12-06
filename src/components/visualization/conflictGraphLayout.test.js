@@ -1,6 +1,5 @@
-
 import assert from 'node:assert/strict'
-import { describe, it } from 'vitest'
+import { describe, it, expect } from 'vitest'
 
 import { buildGraphLayout } from './conflictGraphLayout.js'
 
@@ -115,5 +114,11 @@ describe('buildGraphLayout', () => {
         })
 
         assert.equal(layout.height, 6 * 56 + 48)
+    })
+
+    it('returns an empty layout for a null graph', () => {
+        expect(buildGraphLayout(null)).toEqual(
+            buildGraphLayout({})
+        )
     })
 })
