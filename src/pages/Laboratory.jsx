@@ -29,6 +29,46 @@ export default function Laboratory() {
 
   const playback = useHullPlayback(result.snapshots, 1000)
 
+  const currentSnapshot = playback.currentSnapshot
+  const previousSnapshot =
+    playback.currentIndex > 0
+      ? result.snapshots[playback.currentIndex - 1]
+      : null
+
+  const currentPhase = playback.currentPhase
+
+  const graphSnapshot = (() => {
+    if (!currentPhase || !previousSnapshot) {
+      return currentSnapshot?.conflictGraph
+    }
+
+    const stages = currentSnapshot.conflictGraphStages
+
+    switch (currentPhase.id) {
+      case 'select-point':
+      case 'detect-visible-faces':
+        return previousSnapshot.conflictGraph
+
+      case 'remove-visible-faces':
+      case 'identify-horizon':
+        return (
+          stages?.['conflicts-removed'] ??
+          previousSnapshot.conflictGraph
+        )
+
+      case 'create-new-faces':
+        return (
+          stages?.['faces-added'] ??
+          previousSnapshot.conflictGraph
+        )
+
+      case 'update-structures':
+      case 'process-interior-point':
+      default:
+        return currentSnapshot.conflictGraph
+    }
+  })()
+
   return (
     <div className="laboratory">
       <header className="laboratory-header">
@@ -64,7 +104,9 @@ export default function Laboratory() {
 
           <div className="geometry-scene">
             <HullViewer
-              snapshot={playback.currentSnapshot}
+              snapshot={currentSnapshot}
+              previousSnapshot={previousSnapshot}
+              phase={currentPhase}
               selectedElement={selectedElement}
               onSelect={setSelectedElement}
             />
@@ -72,14 +114,16 @@ export default function Laboratory() {
         </section>
 
         <StepInspector
-          snapshot={playback.currentSnapshot}
+          snapshot={currentSnapshot}
+          previousSnapshot={previousSnapshot}
+          phase={currentPhase}
           totalSnapshots={playback.totalSnapshots}
           selectedElement={selectedElement}
         />
       </div>
 
       <ConflictGraphViewer
-        graph={playback.currentSnapshot?.conflictGraph}
+        graph={graphSnapshot}
         selectedElement={selectedElement}
         onSelect={setSelectedElement}
       />

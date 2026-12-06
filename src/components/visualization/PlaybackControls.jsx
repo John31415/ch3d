@@ -16,6 +16,10 @@ export default function PlaybackControls({ playback }) {
         isPlaying,
         isFirst,
         isLast,
+        currentPhase,
+        phaseIndex,
+        totalPhases,
+        phaseProgress,
         first,
         previous,
         togglePlay,
@@ -37,14 +41,55 @@ export default function PlaybackControls({ playback }) {
                 </span>
             </div>
 
+            <div className="playback-phase">
+                <div className="playback-phase-header">
+                    <span className="section-eyebrow">
+                        {currentPhase ? 'CURRENT OPERATION' : 'ALGORITHM STATE'}
+                    </span>
+
+                    {currentPhase && (
+                        <span className="playback-phase-counter">
+                            Phase {phaseIndex + 1} / {totalPhases}
+                        </span>
+                    )}
+                </div>
+
+                <h3 className="playback-phase-title">
+                    {currentPhase?.label ?? 'Initial hull'}
+                </h3>
+
+                <p className="playback-phase-description">
+                    {currentPhase?.description ??
+                        'The initial tetrahedron has been constructed. The algorithm is ready to process the remaining points.'}
+                </p>
+
+                {currentPhase && (
+                    <div
+                        className="playback-phase-progress"
+                        role="progressbar"
+                        aria-label="Phase progress"
+                        aria-valuenow={Math.round(phaseProgress * 100)}
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                    >
+                        <div
+                            className="playback-phase-progress-fill"
+                            style={{
+                                width: `${phaseProgress * 100}%`,
+                            }}
+                        />
+                    </div>
+                )}
+            </div>
+
             <div className="playback-actions">
                 <button
                     type="button"
                     className="playback-button"
                     onClick={first}
                     disabled={isFirst}
-                    aria-label="First step"
-                    title="First step"
+                    aria-label="Initial state"
+                    title="Initial state"
                 >
                     <SkipBack size={17} />
                 </button>
@@ -54,8 +99,8 @@ export default function PlaybackControls({ playback }) {
                     className="playback-button"
                     onClick={previous}
                     disabled={isFirst}
-                    aria-label="Previous step"
-                    title="Previous step"
+                    aria-label="Previous phase"
+                    title="Previous phase"
                 >
                     <ChevronLeft size={19} />
                 </button>
@@ -80,8 +125,8 @@ export default function PlaybackControls({ playback }) {
                     className="playback-button"
                     onClick={next}
                     disabled={isLast}
-                    aria-label="Next step"
-                    title="Next step"
+                    aria-label="Next phase"
+                    title="Next phase"
                 >
                     <ChevronRight size={19} />
                 </button>
@@ -91,8 +136,8 @@ export default function PlaybackControls({ playback }) {
                     className="playback-button"
                     onClick={last}
                     disabled={isLast}
-                    aria-label="Last step"
-                    title="Last step"
+                    aria-label="Final state"
+                    title="Final state"
                 >
                     <SkipForward size={17} />
                 </button>
