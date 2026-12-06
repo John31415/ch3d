@@ -32,12 +32,12 @@ describe('buildGraphLayout', () => {
 
         assert.deepEqual(layout.pointPositions.get('p1'), {
             x: 170,
-            y: 92,
+            y: 24,
         })
 
         assert.deepEqual(layout.pointPositions.get('p2'), {
             x: 170,
-            y: 148,
+            y: 216,
         })
 
         assert.deepEqual(layout.facePositions.get('f1'), {
@@ -113,7 +113,7 @@ describe('buildGraphLayout', () => {
             edgeCount: 0,
         })
 
-        assert.equal(layout.height, 6 * 56 + 48)
+        assert.equal(layout.height, 240)
     })
 
     it('returns an empty layout for a null graph', () => {

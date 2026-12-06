@@ -148,10 +148,22 @@ function getMetrics(container) {
 }
 
 describe('StepInspector', () => {
-    it('renders the initial tetrahedron', () => {
+
+    it('renders the initial tetrahedron construction phase', () => {
+        const tetrahedronSnapshot = {
+            ...previousSnapshot,
+            initializationPhase: {
+                id: 'construct-tetrahedron',
+                label: 'Construct initial tetrahedron',
+                description:
+                    'Create the four triangular faces and establish the closed half-edge structure.',
+                selectedPointIds: [],
+            },
+        }
+
         const { container } = render(
             <StepInspector
-                snapshot={previousSnapshot}
+                snapshot={tetrahedronSnapshot}
                 previousSnapshot={null}
                 phase={null}
                 totalSnapshots={4}
@@ -165,9 +177,16 @@ describe('StepInspector', () => {
         )
 
         assert.ok(
-            screen.getByText('Initial tetrahedron constructed.'),
+            screen.getByText('Construct initial tetrahedron'),
+        )
+
+        assert.ok(
+            screen.getByText(
+                'Create the four triangular faces and establish the closed half-edge structure.',
+            ),
         )
     })
+
 
     it('shows the previous hull while identifying the inserted point', () => {
         const { container } = renderInspector(phases.select)

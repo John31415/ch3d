@@ -36,6 +36,13 @@ export function HullScene({
         [snapshot.horizon],
     )
 
+    const initialSelectedPointIds = useMemo(
+        () => new Set(
+            snapshot.initializationPhase?.selectedPointIds ?? [],
+        ),
+        [snapshot.initializationPhase],
+    )
+
     const cameraPoints = useMemo(
         () => [
             ...snapshot.vertices,
@@ -109,18 +116,32 @@ export function HullScene({
                 />
             ))}
 
-            {(snapshot.nonHullPoints ?? []).map((point) => (
-                <NonHullPoint
-                    key={point.id}
-                    point={point}
-                    colors={colors}
-                    selected={
-                        selectedElement?.type === 'point' &&
-                        selectedElement.id === point.id
-                    }
-                    onSelect={onSelect}
-                />
-            ))}
+            {(snapshot.nonHullPoints ?? []).map((point) => {
+                const initiallySelected = initialSelectedPointIds.has(point.id)
+
+                if (initiallySelected) {
+                    return (
+                        <InsertedPoint
+                            key={point.id}
+                            point={point}
+                            colors={colors}
+                        />
+                    )
+                }
+
+                return (
+                    <NonHullPoint
+                        key={point.id}
+                        point={point}
+                        colors={colors}
+                        selected={
+                            selectedElement?.type === 'point' &&
+                            selectedElement.id === point.id
+                        }
+                        onSelect={onSelect}
+                    />
+                )
+            })}
 
             {(snapshot.remainingPoints ?? []).map((point) => (
                 <PendingPoint
@@ -135,10 +156,18 @@ export function HullScene({
                 />
             ))}
 
-            <InsertedPoint
-                point={snapshot.insertedPoint}
-                colors={colors}
-            />
+            {!(
+                snapshot.insertedPoint &&
+                (snapshot.remainingPoints ?? []).length === 0 &&
+                (snapshot.nonHullPoints ?? []).some(
+                    point => point.id === snapshot.insertedPoint.id
+                )
+            ) && (
+                    <InsertedPoint
+                        point={snapshot.insertedPoint}
+                        colors={colors}
+                    />
+                )}
 
             <CameraController
                 points={cameraPoints}

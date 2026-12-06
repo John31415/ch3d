@@ -1,6 +1,7 @@
 
-const NODE_SPACING = 56
 const MIN_HEIGHT = 240
+const MAX_HEIGHT = 420
+const NODE_MARGIN = 24
 
 export function buildGraphLayout(graph) {
     const points = graph?.points ?? []
@@ -9,13 +10,20 @@ export function buildGraphLayout(graph) {
     const pointPositions = new Map()
     const facePositions = new Map()
 
-    const height = Math.max(
-        MIN_HEIGHT,
-        Math.max(points.length, faces.length) * NODE_SPACING + 48,
+    const maxNodes = Math.max(points.length, faces.length)
+
+    const height = Math.min(
+        MAX_HEIGHT,
+        Math.max(MIN_HEIGHT, maxNodes * 28 + NODE_MARGIN * 2),
     )
 
-    const getY = (index, count) =>
-        height / 2 + (index - (count - 1) / 2) * NODE_SPACING
+    const getY = (index, count) => {
+        if (count <= 1) return height / 2
+
+        const availableHeight = height - NODE_MARGIN * 2
+
+        return NODE_MARGIN + (index / (count - 1)) * availableHeight
+    }
 
     points.forEach((point, index) => {
         pointPositions.set(point.id, {

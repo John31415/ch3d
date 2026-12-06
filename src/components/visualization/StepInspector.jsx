@@ -239,7 +239,7 @@ function SelectedElementInspector({
         else if (isVertex) status = 'Hull vertex'
 
         return (
-            <section className="inspector-section">
+            <section className="inspector-section inspector-selected">
                 <h3>Selected point</h3>
 
                 <p className="inspector-point-id">{point.id}</p>
@@ -285,7 +285,7 @@ function SelectedElementInspector({
         )
 
         return (
-            <section className="inspector-section">
+            <section className="inspector-section inspector-selected">
                 <h3>Selected vertex</h3>
 
                 <p className="inspector-point-id">{vertex.id}</p>
@@ -353,7 +353,7 @@ function SelectedElementInspector({
         const horizon = isHorizonEdge(edge)
 
         return (
-            <section className="inspector-section">
+            <section className="inspector-section inspector-selected">
                 <h3>Selected edge</h3>
 
                 <p className="inspector-point-id">{edge.id}</p>
@@ -424,7 +424,7 @@ function SelectedElementInspector({
         else if (isDisplayedFace(face.id)) status = 'Part of current hull'
 
         return (
-            <section className="inspector-section">
+            <section className="inspector-section inspector-selected">
                 <h3>Selected face</h3>
 
                 <p className="inspector-point-id">{face.id}</p>
@@ -477,7 +477,8 @@ export default function StepInspector({
 }) {
     if (!snapshot) return null
 
-    const isInitial = snapshot.step === 0
+    const initializationPhase = snapshot.initializationPhase
+    const isInitial = snapshot.step === 0 && !initializationPhase
 
     const geometry = getPhaseGeometry(
         snapshot,
@@ -517,13 +518,55 @@ export default function StepInspector({
                 selectedElement={selectedElement}
             />
 
-            <section className="inspector-section">
-                <h3>Processed point</h3>
 
-                {isInitial ? (
-                    <p>Initial tetrahedron constructed.</p>
+            <section className="inspector-section inspector-processed">
+                {initializationPhase ? (
+                    <>
+                        <h3>Initialization</h3>
+
+                        <p>
+                            <strong>{initializationPhase.label}</strong>
+                        </p>
+
+                        <p>{initializationPhase.description}</p>
+
+                        {initializationPhase.selectedPointId && (
+                            <p>
+                                Selected point:{' '}
+                                <strong>
+                                    {initializationPhase.selectedPointId}
+                                </strong>
+                            </p>
+                        )}
+
+                        {initializationPhase.selectedPointIds?.length > 0 && (
+                            <>
+                                <p>Selected initial vertices:</p>
+
+                                <ul className="horizon-list">
+                                    {initializationPhase.selectedPointIds.map(
+                                        (pointId) => (
+                                            <li key={pointId}>
+                                                <code>{pointId}</code>
+                                            </li>
+                                        ),
+                                    )}
+                                </ul>
+                            </>
+                        )}
+                    </>
+                ) : isInitial ? (
+                    <>
+                        <h3>Initial state</h3>
+                        <p>
+                            All input points are available. The initial
+                            tetrahedron has not been constructed yet.
+                        </p>
+                    </>
                 ) : (
                     <>
+                        <h3>Processed point</h3>
+
                         <p className="inspector-point-id">
                             {point?.id ?? 'Unknown point'}
                         </p>
@@ -551,7 +594,8 @@ export default function StepInspector({
                 )}
             </section>
 
-            <section className="inspector-section">
+
+            <section className="inspector-section inspector-metrics">
                 <h3>Geometric state</h3>
 
                 <dl className="geometry-metrics">
@@ -564,8 +608,8 @@ export default function StepInspector({
                 </dl>
             </section>
 
-            {!isInitial && (
-                <section className="inspector-section">
+            {!isInitial && !initializationPhase && (
+                <section className="inspector-section inspector-horizon">
                     <h3>Horizon</h3>
 
                     {geometry.horizon.length === 0 ? (
