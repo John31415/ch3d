@@ -162,18 +162,75 @@ describe('computeConvexHull3D', () => {
       assertConflictGraphMatches(hull, graph, remainingPoints)
     }
 
-    // There must be one initial snapshot and one per processed point.
-    assert.equal(result.snapshots.length, result.steps.length + 1)
 
-    // The first snapshot represents the initial tetrahedron.
-    assert.equal(result.snapshots[0].step, 0)
-    assert.equal(result.snapshots[0].vertices.length, 4)
-    assert.equal(result.snapshots[0].faces.length, 4)
+    // Seven initialization snapshots:
+    // 0: initial state
+    // 1-4: selection of the initial tetrahedron vertices
+    // 5: tetrahedron construction
+    // 6: conflict graph initialization
+    assert.equal(result.snapshots.length, result.steps.length + 7)
 
-    // Every subsequent snapshot corresponds to one algorithm step.
+    // Initial state: all points are available, no hull exists.
+    const initialSnapshot = result.snapshots[0]
+
+    assert.equal(initialSnapshot.step, 0)
+    assert.equal(initialSnapshot.vertices.length, 0)
+    assert.equal(initialSnapshot.faces.length, 0)
+    assert.equal(initialSnapshot.edges.length, 0)
+    assert.equal(
+      initialSnapshot.remainingPoints.length,
+      points.length,
+    )
+
+    // Four snapshots select the vertices of the initial tetrahedron.
+    const selectionPhaseIds = [
+      'select-first-point',
+      'select-second-point',
+      'select-third-point',
+      'select-fourth-point',
+    ]
+
+    for (let i = 0; i < 4; i++) {
+      const snapshot = result.snapshots[i + 1]
+
+      assert.equal(snapshot.step, 0)
+      assert.equal(
+        snapshot.initializationPhase.id,
+        selectionPhaseIds[i],
+      )
+      assert.equal(
+        snapshot.initializationPhase.selectedPointIds.length,
+        i + 1,
+      )
+      assert.equal(snapshot.vertices.length, 0)
+      assert.equal(snapshot.faces.length, 0)
+    }
+
+    // The initial tetrahedron is constructed after selecting four points.
+    const tetrahedronSnapshot = result.snapshots[5]
+
+    assert.equal(tetrahedronSnapshot.step, 0)
+    assert.equal(
+      tetrahedronSnapshot.initializationPhase.id,
+      'construct-tetrahedron',
+    )
+    assert.equal(tetrahedronSnapshot.vertices.length, 4)
+    assert.equal(tetrahedronSnapshot.faces.length, 4)
+
+    // The conflict graph is initialized in the following snapshot.
+    const graphSnapshot = result.snapshots[6]
+
+    assert.equal(graphSnapshot.step, 0)
+    assert.equal(
+      graphSnapshot.initializationPhase.id,
+      'initialize-conflict-graph',
+    )
+    assert.ok(graphSnapshot.conflictGraph)
+
+    // Every subsequent snapshot corresponds to one incremental step.
     for (let i = 0; i < result.steps.length; i++) {
       const step = result.steps[i]
-      const snapshot = result.snapshots[i + 1]
+      const snapshot = result.snapshots[i + 7]
 
       assert.equal(snapshot.step, i + 1)
       assert.equal(snapshot.insertedPoint.id, step.pointId)
@@ -275,7 +332,14 @@ describe('computeConvexHull3D', () => {
       assert.notStrictEqual(current.faces, next.faces)
       assert.notStrictEqual(current.edges, next.edges)
       assert.notStrictEqual(current.remainingPoints, next.remainingPoints)
-      assert.notStrictEqual(current.conflictGraph, next.conflictGraph)
+
+      // The conflict graph is absent before its initialization.
+      if (current.conflictGraph !== null || next.conflictGraph !== null) {
+        assert.notStrictEqual(
+          current.conflictGraph,
+          next.conflictGraph,
+        )
+      }
 
       if (current.conflictGraph && next.conflictGraph) {
         assert.notStrictEqual(

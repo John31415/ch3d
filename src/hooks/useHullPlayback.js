@@ -53,13 +53,23 @@ const INTERIOR_PHASES = [
     },
 ]
 
+
 function getPhases(snapshot) {
-    if (!snapshot || snapshot.step === 0) return []
+    if (!snapshot) return []
+
+    // Initialization snapshots have their own single playback phase.
+    if (snapshot.initializationPhase) {
+        return [snapshot.initializationPhase]
+    }
+
+    // The initial state has no playback phase.
+    if (snapshot.step === 0) return []
 
     return snapshot.inserted
         ? EXTERIOR_PHASES
         : INTERIOR_PHASES
 }
+
 
 export function useHullPlayback(snapshots, intervalMs = 800) {
     const playback = useMemo(

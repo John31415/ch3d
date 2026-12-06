@@ -112,17 +112,88 @@ export function computeConvexHull3D(
         point => !initialSet.has(point)
     )
 
+    const steps = []
+    const snapshots = []
+    const processedPoints = []
+
+    // Initial state: all points are available, no hull exists yet.
+    snapshots.push(
+        createHullSnapshot({
+            remainingPoints: permutation,
+            step: 0,
+        })
+    )
+
+    // Select the four points that define the initial tetrahedron.
+    const selectionPhases = [
+        {
+            id: 'select-first-point',
+            label: 'Select first point',
+            description: 'Choose an initial point.',
+        },
+        {
+            id: 'select-second-point',
+            label: 'Select second point',
+            description: 'Choose a point distinct from the first.',
+        },
+        {
+            id: 'select-third-point',
+            label: 'Select third point',
+            description: 'Choose a point that does not lie on the line defined by the first two.',
+        },
+        {
+            id: 'select-fourth-point',
+            label: 'Select fourth point',
+            description: 'Choose a point that does not lie on the plane defined by the first three.',
+        },
+    ]
+
+    for (let i = 0; i < initialPoints.length; i++) {
+        const point = initialPoints[i]
+        processedPoints.push(point)
+
+        snapshots.push(
+            createHullSnapshot({
+                remainingPoints: permutation.filter(
+                    candidate => !processedPoints.includes(candidate),
+                ),
+                processedPoints,
+                step: 0,
+                initializationPhase: {
+                    ...selectionPhases[i],
+                    selectedPointId: point.id,
+                    selectedPointIds: initialPoints
+                        .slice(0, i + 1)
+                        .map(selected => selected.id),
+                },
+            })
+        )
+    }
+
+    // Construct the initial tetrahedron.
     let hull = createTetrahedron(initialPoints)
 
+    snapshots.push(
+        createHullSnapshot({
+            hull,
+            remainingPoints,
+            processedPoints,
+            step: 0,
+            initializationPhase: {
+                id: 'construct-tetrahedron',
+                label: 'Construct initial tetrahedron',
+                description: 'Create the four triangular faces and establish the closed half-edge structure.',
+                selectedPointIds: initialPoints.map(point => point.id),
+            },
+        })
+    )
+
+    // Initialize the conflict graph for the remaining points.
     const graph = initializeConflictGraph(
         hull,
         remainingPoints,
         stats,
     )
-
-    const processedPoints = [...initialPoints]
-    const steps = []
-    const snapshots = []
 
     snapshots.push(
         createHullSnapshot({
@@ -131,6 +202,12 @@ export function computeConvexHull3D(
             remainingPoints,
             processedPoints,
             step: 0,
+            initializationPhase: {
+                id: 'initialize-conflict-graph',
+                label: 'Initialize conflict graph',
+                description: 'Classify the remaining points against the four faces of the initial tetrahedron.',
+                selectedPointIds: initialPoints.map(point => point.id),
+            },
         })
     )
 

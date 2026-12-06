@@ -1,3 +1,4 @@
+
 function serializePosition(position) {
     return {
         x: position.x,
@@ -86,8 +87,9 @@ export function serializeConflictGraph(graph) {
 }
 
 export function createHullSnapshot({
-    hull,
+    hull = null,
     graph = null,
+    initializationPhase = null,
     remainingPoints = [],
     processedPoints = [],
     step = null,
@@ -98,10 +100,13 @@ export function createHullSnapshot({
     horizon = [],
     createdFaceIds = [],
 }) {
-
     // Preserve vertices referenced by faces removed during this insertion.
     // They may no longer belong to the current hull.
     const historicalVertices = new Map()
+
+    const hullVertices = hull?.vertices ?? []
+    const hullFaces = hull?.faces ?? []
+    const hullHalfEdges = hull?.halfEdges ?? []
 
     for (const face of visibleFaces) {
         let edge = face.edge
@@ -109,7 +114,9 @@ export function createHullSnapshot({
         for (let i = 0; i < 3; i++) {
             const vertex = edge.origin
 
-            if (!hull.vertices.some((active) => active.id === vertex.id)) {
+            if (!hullVertices.some(
+                active => active.id === vertex.id
+            )) {
                 historicalVertices.set(vertex.id, vertex)
             }
 
@@ -118,31 +125,38 @@ export function createHullSnapshot({
     }
 
     const hullVertexIds = new Set(
-        hull.vertices.map((vertex) => vertex.id),
+        hullVertices.map(vertex => vertex.id)
     )
 
     const nonHullPoints = processedPoints
-        .filter((point) => !hullVertexIds.has(point.id))
-        .map((point) => ({
+        .filter(point => !hullVertexIds.has(point.id))
+        .map(point => ({
             id: point.id,
             position: serializePosition(point.position),
         }))
 
     return {
         step,
-        vertices: hull.vertices.map((vertex) => ({
+        initializationPhase,
+
+        vertices: hullVertices.map(vertex => ({
             id: vertex.id,
             position: serializePosition(vertex.position),
         })),
-        historicalVertices: [...historicalVertices.values()].map(serializeVertex),
-        remainingPoints: remainingPoints.map((point) => ({
+
+        historicalVertices: [...historicalVertices.values()]
+            .map(serializeVertex),
+
+        remainingPoints: remainingPoints.map(point => ({
             id: point.id,
             position: serializePosition(point.position),
         })),
-        edges: serializeEdges(hull.halfEdges),
-        faces: hull.faces.map(serializeFace),
+
+        edges: serializeEdges(hullHalfEdges),
+        faces: hullFaces.map(serializeFace),
 
         nonHullPoints,
+
         // Faces removed during this insertion.
         visibleFaces: visibleFaces.map(serializeFace),
 
