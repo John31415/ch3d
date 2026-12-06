@@ -1,4 +1,3 @@
-
 import {
     SkipBack,
     ChevronLeft,
@@ -55,12 +54,12 @@ export default function PlaybackControls({ playback }) {
                 </div>
 
                 <h3 className="playback-phase-title">
-                    {currentPhase?.label ?? 'Initial hull'}
+                    {currentPhase?.label ?? 'Initial state'}
                 </h3>
 
                 <p className="playback-phase-description">
                     {currentPhase?.description ??
-                        'The initial tetrahedron has been constructed. The algorithm is ready to process the remaining points.'}
+                        'All input points are available. The algorithm will select four points to construct the initial tetrahedron.'}
                 </p>
 
                 {currentPhase && (
@@ -154,7 +153,7 @@ export default function PlaybackControls({ playback }) {
                 />
 
                 <div className="progress-labels">
-                    <span>Initial hull</span>
+                    <span>Initial state</span>
                     <span>{Math.round(progress * 100)}%</span>
                     <span>Final hull</span>
                 </div>

@@ -46,14 +46,14 @@ describe('PlaybackControls', () => {
         assert.ok(screen.getByText('ALGORITHM STATE'))
         assert.ok(
             screen.getByRole('heading', {
-                name: 'Initial hull',
+                name: 'Initial state',
                 level: 3,
             }),
         )
 
         assert.ok(
             screen.getByText(
-                'The initial tetrahedron has been constructed. The algorithm is ready to process the remaining points.',
+                'All input points are available. The algorithm will select four points to construct the initial tetrahedron.',
             ),
         )
 
