@@ -1,25 +1,14 @@
-import { NavLink, Outlet } from 'react-router-dom'
-import {
-    Home,
-    Box,
-    Workflow,
-    FlaskConical,
-    ChartNoAxesCombined,
-    Library,
-} from 'lucide-react'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import ThemeToggle from './ThemeToggle'
-
-const navigation = [
-    { label: 'Overview', path: '/', icon: Home, end: true },
-    { label: 'Foundations', path: '/foundations', icon: Box },
-    { label: 'Algorithm', path: '/algorithm', icon: Workflow },
-    { label: 'Laboratory', path: '/laboratory', icon: FlaskConical },
-    { label: 'Analysis', path: '/analysis', icon: ChartNoAxesCombined },
-    { label: 'Experiments', path: '/experiments', icon: ChartNoAxesCombined },
-    { label: 'Bibliography', path: '/bibliography', icon: Library },
-]
+import usePageTitle from '../../hooks/usePageTitle'
+import { routes } from '../../routes'
 
 function AppLayout() {
+    const { pathname } = useLocation()
+    const currentRoute = routes.find((route) => route.path === pathname)
+
+    usePageTitle(currentRoute?.title)
+
     return (
         <div className="app-shell">
             <div className="main-area">
@@ -34,7 +23,7 @@ function AppLayout() {
                     </NavLink>
 
                     <nav className="navigation" aria-label="Main navigation">
-                        {navigation.map(({ label, path, icon: Icon, end }) => (
+                        {routes.map(({ label, path, icon: Icon, end }) => (
                             <NavLink
                                 key={path}
                                 to={path}
