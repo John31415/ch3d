@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import ThemeToggle from './ThemeToggle'
 import usePageTitle from '../../hooks/usePageTitle'
@@ -48,7 +49,11 @@ function AppLayout() {
                 </header>
 
                 <main className="page-content">
-                    <Outlet />
+                    <Suspense
+                        fallback={<div className="route-fallback" role="status">Loading…</div>}
+                    >
+                        <Outlet />
+                    </Suspense>
                 </main>
             </div>
         </div>

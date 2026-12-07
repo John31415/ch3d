@@ -1,14 +1,16 @@
+import { lazy } from 'react'
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 
 import AppLayout from './components/layout/AppLayout'
-
 import Home from './pages/Home'
-import Foundations from './pages/Foundations'
-import Algorithm from './pages/Algorithm'
-import Laboratory from './pages/Laboratory'
-import Analysis from './pages/Analysis'
-import Experiments from './pages/Experiments'
-import Bibliography from './pages/Bibliography'
+
+// Route-level code splitting: three.js is only pulled in by Laboratory.
+const Foundations = lazy(() => import('./pages/Foundations'))
+const Algorithm = lazy(() => import('./pages/Algorithm'))
+const Laboratory = lazy(() => import('./pages/Laboratory'))
+const Analysis = lazy(() => import('./pages/Analysis'))
+const Experiments = lazy(() => import('./pages/Experiments'))
+const Bibliography = lazy(() => import('./pages/Bibliography'))
 
 function App() {
   return (
