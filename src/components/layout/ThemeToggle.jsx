@@ -1,16 +1,21 @@
-
 import { useEffect, useState } from 'react'
 import { Moon, Sun } from 'lucide-react'
 
+const STORAGE_KEY = 'ch3d-theme'
+
 const THEMES = {
-    depth: 'Profundidad',
+    depth: 'Depth',
     mineral: 'Mineral',
 }
 
 function getInitialTheme() {
-    const savedTheme = localStorage.getItem('ch3d-theme')
+    try {
+        const savedTheme = localStorage.getItem(STORAGE_KEY)
 
-    return savedTheme in THEMES ? savedTheme : 'depth'
+        return savedTheme in THEMES ? savedTheme : 'depth'
+    } catch {
+        return 'depth'
+    }
 }
 
 function ThemeToggle() {
@@ -18,7 +23,12 @@ function ThemeToggle() {
 
     useEffect(() => {
         document.documentElement.dataset.theme = theme
-        localStorage.setItem('ch3d-theme', theme)
+
+        try {
+            localStorage.setItem(STORAGE_KEY, theme)
+        } catch {
+            // Storage unavailable: the theme still applies for this session.
+        }
     }, [theme])
 
     const nextTheme = theme === 'depth' ? 'mineral' : 'depth'
@@ -29,8 +39,8 @@ function ThemeToggle() {
             type="button"
             className="theme-toggle"
             onClick={() => setTheme(nextTheme)}
-            aria-label={`Cambiar al tema ${THEMES[nextTheme]}`}
-            title={`Cambiar al tema ${THEMES[nextTheme]}`}
+            aria-label={`Switch to the ${THEMES[nextTheme]} theme`}
+            title={`Switch to the ${THEMES[nextTheme]} theme`}
         >
             <ThemeIcon size={17} strokeWidth={1.8} />
             <span>{THEMES[theme]}</span>
