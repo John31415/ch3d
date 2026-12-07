@@ -108,3 +108,5 @@ export function projectHull(snapshot, { yaw = 0.6, pitch = 0.35 } = {}) {
 
     return { faces, edges, vertices }
 }
+
+export const HERO_VIEW = { yaw: 0.6, pitch: 0.35 }
