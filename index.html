@@ -4,7 +4,21 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ch3d</title>
+    <meta
+      name="description"
+      content="CH3D: an interactive study of randomized incremental construction of 3D convex hulls with a conflict graph."
+    />
+    <title>CH3D · Randomized 3D Convex Hull</title>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('ch3d-theme');
+          if (t === 'depth' || t === 'mineral') {
+            document.documentElement.dataset.theme = t;
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
