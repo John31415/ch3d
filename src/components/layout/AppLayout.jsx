@@ -1,5 +1,6 @@
-import { Suspense } from 'react'
+import { Suspense, useRef, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { Menu, X } from 'lucide-react'
 import ThemeToggle from './ThemeToggle'
 import usePageTitle from '../../hooks/usePageTitle'
 import { routes } from '../../routes'
@@ -8,12 +9,26 @@ function AppLayout() {
     const { pathname } = useLocation()
     const currentRoute = routes.find((route) => route.path === pathname)
 
+    // The menu is open only for the route where it was opened, so
+    // navigating closes it without an effect.
+    const [openPath, setOpenPath] = useState(null)
+    const menuButtonRef = useRef(null)
+    const menuOpen = openPath === pathname
+    const MenuIcon = menuOpen ? X : Menu
+
     usePageTitle(currentRoute?.title)
+
+    function handleKeyDown(event) {
+        if (event.key === 'Escape' && menuOpen) {
+            setOpenPath(null)
+            menuButtonRef.current?.focus()
+        }
+    }
 
     return (
         <div className="app-shell">
             <div className="main-area">
-                <header className="topbar">
+                <header className="topbar" onKeyDown={handleKeyDown}>
                     <NavLink to="/" className="brand">
                         <span className="brand-mark">CH</span>
 
@@ -23,7 +38,11 @@ function AppLayout() {
                         </span>
                     </NavLink>
 
-                    <nav className="navigation" aria-label="Main navigation">
+                    <nav
+                        id="main-navigation"
+                        className={`navigation${menuOpen ? ' is-open' : ''}`}
+                        aria-label="Main navigation"
+                    >
                         {routes.map(({ label, path, icon: Icon, end }) => (
                             <NavLink
                                 key={path}
@@ -44,13 +63,29 @@ function AppLayout() {
                             RANDOMIZED INCREMENTAL CONSTRUCTION
                         </span>
 
+                        <button
+                            ref={menuButtonRef}
+                            type="button"
+                            className="menu-toggle"
+                            aria-label="Navigation menu"
+                            aria-expanded={menuOpen}
+                            aria-controls="main-navigation"
+                            onClick={() => setOpenPath(menuOpen ? null : pathname)}
+                        >
+                            <MenuIcon size={18} strokeWidth={1.8} />
+                        </button>
+
                         <ThemeToggle />
                     </div>
                 </header>
 
                 <main className="page-content">
                     <Suspense
-                        fallback={<div className="route-fallback" role="status">Loading…</div>}
+                        fallback={
+                            <div className="route-fallback" role="status">
+                                Loading…
+                            </div>
+                        }
                     >
                         <Outlet />
                     </Suspense>
