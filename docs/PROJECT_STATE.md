@@ -1,6 +1,6 @@
 # CH3D — Estado del proyecto (PROJECT_STATE)
 
-Última actualización: 2026-12-06 (cierre de la Fase 0).
+Última actualización: 2026-12-07 (cierre de la Fase 1).
 Se actualiza al final de cada fase con las líneas que entrega el HANDOFF. Plan completo en `docs/ROADMAP.md`.
 
 ## 1. Identidad
@@ -82,7 +82,7 @@ Q1 idioma de la UI · Q2 alcance de edición de puntos · Q3 profundidad de la d
 | Fase | Estado | Fecha | Resumen |
 |---|---|---|---|
 | F0 | Hecha | 2026-12-06 | Diagnóstico, cobertura de prompt.md, arquitectura de información, backlog F1–F8 (+F2.5, F3.5) |
-| F1 | Pendiente | — | — |
+| F1 | Hecha | 2026-12-07 | Repo/CI, shell, code splitting, Home (hero SVG B) |
 
 
 ## Decisiones resueltas (2026-12-06, tras la Fase 0) — prevalecen sobre el resto del documento
@@ -91,3 +91,19 @@ Q1 idioma de la UI · Q2 alcance de edición de puntos · Q3 profundidad de la d
 - Q3: la demostración de Σ|P(e)| irá en un componente Proof plegable en Analysis. Se necesitan las páginas del cap. 9 de de Berg (configuration spaces, Teorema 9.15) y/o ric3d.pdf de Mulzer; el usuario las subirá al Project antes de F4.
 - Q4: se describen las degeneraciones pero se evitan: hipótesis de posición general documentada, detección con mensaje claro, sin fusión de caras coplanares.
 - Q5: repo público. Quitar todos los PDFs del índice, añadirlos a .gitignore y purgar el historial (git filter-repo + force push, con copia de seguridad previa).
+
+
+## Cierre de F1 (2026-12-07)
+
+- Estado: F1 hecha. Salvo revisión visual manual pendiente de confirmar.
+- Tests: 48 archivos, 409 tests en verde. CI: `verify` (lint + test:ci + build) → `deploy`.
+- Historial reescrito (PDFs purgados, hashes nuevos). Copias fuera del repo: ../ch3d-pre-purge.bundle, ../ch3d-origin-mirror.git, ../ch3d-ideas-backup (contienen los PDFs; no subir). No se pidió purga de caché a GitHub Support.
+- JS inicial 293 kB (94 kB gzip); three.js solo en el chunk de Laboratory (989 kB / 262 kB gzip).
+- Nuevo: src/routes.js (fuente única de menú y títulos), hooks usePageTitle / useSectionScroll (+ sectionPath) / useReducedMotion, src/features/home/* (homeData, heroProjection, HeroHull, ResultsTable, strings), src/styles/home.css.
+- Convención: deep links = `sectionPath(path, id)` → `#/ruta?s=id`. Nunca `href="#id"`.
+- Los snapshots son datos planos ({id, vertexIds}, {id, position}); `result.hull.faces` es half-edge con referencias circulares (no JSON.stringify).
+- Métrica "caras creadas" = 4 + Σ createdFaceIds (convención del Lema 11.3).
+- Home: n=30, semilla 42 → h=16, 28 caras, 42 aristas, 95 creadas (cota 160). Faces y edges cumplen 2h−4 y 3h−6 con igualdad (simplicial). Tabla de una sola semilla, etiquetada [Experimental] / [Cited].
+- Riesgos corregidos: #1 (lockfile) era falso, #2, #3, #4, #5, #6, #7 resueltos. #8 UI en inglés: ThemeToggle y Home hechos; revisar el resto en F2.
+- Deuda nueva: (a) Foundations y Algorithm usan clases sin CSS (page-header, section-index, foundations-page, concept-content, section-number) → F2; (b) la insignia "Cited: de Berg et al., ch. 11" de Home no usa clave de references.js → migrar a Cite en F2; (c) al navegar sin ?s= se conserva el scroll de la página anterior; (d) chunk obsoleto tras un despliegue falla al navegar a una ruta lazy → error boundary en F8; (e) cabecera doble th colSpan/scope=colgroup en la tabla de Home → auditoría de accesibilidad en F8; (f) `.home-table td:nth-child(5)` asume 8 columnas; (g) el Laboratory no lee la semilla de la URL (el botón "View in 3D" asume los valores por defecto 30/42); (h) README sigue siendo la plantilla de Vite (F6).
+- Historial de fases: F1 | Hecha | 2026-12-07 | Repo/CI, shell, code splitting, Home (hero SVG B).

@@ -1,6 +1,6 @@
 # CH3D — Hoja de ruta (ROADMAP)
 
-Última actualización: 2026-12-06 (cierre de la Fase 0).
+Última actualización: 2026-12-07 (cierre de la Fase 1).
 Fuente de verdad del plan. Se revisa al cerrar cada fase. El estado real vive en `docs/PROJECT_STATE.md`.
 
 ## 0. Cómo se usa
@@ -353,3 +353,6 @@ npm run build 2>&1 | tail -30
 - Q3: la demostración de Σ|P(e)| irá en un componente Proof plegable en Analysis. Se necesitan las páginas del cap. 9 de de Berg (configuration spaces, Teorema 9.15) y/o ric3d.pdf de Mulzer; el usuario las subirá al Project antes de F4.
 - Q4: se describen las degeneraciones pero se evitan: hipótesis de posición general documentada, detección con mensaje claro, sin fusión de caras coplanares.
 - Q5: repo público. Quitar todos los PDFs del índice, añadirlos a .gitignore y purgar el historial (git filter-repo + force push, con copia de seguridad previa).
+
+
+F1 → Hecha
