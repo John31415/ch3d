@@ -1,6 +1,8 @@
+import useSectionScroll from '../hooks/useSectionScroll'
 import ConceptSection from '../features/foundations/components/ConceptSection'
 
 function Foundations() {
+  useSectionScroll()
   return (
     <article className="foundations-page">
       <header className="page-header">

@@ -1,4 +1,6 @@
+import useSectionScroll from '../hooks/useSectionScroll'
 function Algorithm() {
+  useSectionScroll()
   return (
     <article className="algorithm-page">
       <header className="page-header">

@@ -371,3 +371,9 @@
         justify-content: flex-start;
     }
 }
+
+/* Deep-link target offset under the sticky top bar */
+
+.concept-section {
+    scroll-margin-top: calc(var(--topbar-height) + var(--space-4));
+}
