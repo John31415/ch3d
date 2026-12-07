@@ -1,4 +1,5 @@
-import useSectionScroll from '../hooks/useSectionScroll'
+import { Link } from 'react-router-dom'
+import useSectionScroll, { sectionPath } from '../hooks/useSectionScroll'
 function Algorithm() {
   useSectionScroll()
   return (
@@ -13,12 +14,12 @@ function Algorithm() {
       </header>
 
       <nav className="section-index" aria-label="Algorithm sections">
-        <a href="#overview">01. Overview</a>
-        <a href="#initialization">02. Initialization</a>
-        <a href="#insertion">03. Point insertion</a>
-        <a href="#conflict-graph">04. Conflict graph</a>
-        <a href="#update">05. Conflict update</a>
-        <a href="#pseudocode">06. Pseudocode</a>
+        <Link to={sectionPath('/algorithm', 'overview')}>01. Overview</Link>
+        <Link to={sectionPath('/algorithm', 'initialization')}>02. Initialization</Link>
+        <Link to={sectionPath('/algorithm', 'insertion')}>03. Point insertion</Link>
+        <Link to={sectionPath('/algorithm', 'conflict-graph')}>04. Conflict graph</Link>
+        <Link to={sectionPath('/algorithm', 'update')}>05. Conflict update</Link>
+        <Link to={sectionPath('/algorithm', 'pseudocode')}>06. Pseudocode</Link>
       </nav>
 
       <section id="overview" className="concept-section">

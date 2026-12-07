@@ -1,4 +1,5 @@
-import useSectionScroll from '../hooks/useSectionScroll'
+import { Link } from 'react-router-dom'
+import useSectionScroll, { sectionPath } from '../hooks/useSectionScroll'
 import ConceptSection from '../features/foundations/components/ConceptSection'
 
 function Foundations() {
@@ -15,11 +16,11 @@ function Foundations() {
       </header>
 
       <nav className="section-index" aria-label="Foundations sections">
-        <a href="#convex-hull">01. Convex Hull</a>
-        <a href="#representation">02. 3D Representation</a>
-        <a href="#visibility">03. Visibility</a>
-        <a href="#horizon">04. Horizon</a>
-        <a href="#data-structures">05. Data Structures</a>
+        <Link to={sectionPath('/foundations', 'convex-hull')}>01. Convex Hull</Link>
+        <Link to={sectionPath('/foundations', 'representation')}>02. 3D Representation</Link>
+        <Link to={sectionPath('/foundations', 'visibility')}>03. Visibility</Link>
+        <Link to={sectionPath('/foundations', 'horizon')}>04. Horizon</Link>
+        <Link to={sectionPath('/foundations', 'data-structures')}>05. Data Structures</Link>
       </nav>
 
       <ConceptSection
