@@ -28,3 +28,6 @@ ideas/
 
 # Test coverage reports
 coverage/
+
+# Never version PDFs (third-party material)
+*.pdf
