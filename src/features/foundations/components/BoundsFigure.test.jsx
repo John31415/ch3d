@@ -66,4 +66,12 @@ describe('BoundsFigure (Fig. 7.1)', () => {
         fireEvent.click(zoom)
         assert.ok(!document.body.textContent.includes('are above this range'))
     })
+
+    it('gives long slider labels a wider column and keeps short ones as they were', () => {
+        render(<BoundsFigure />)
+        const cls = (name) => screen.getByRole('slider', { name }).closest('label').className
+        assert.ok(cls('Seed').includes('is-wide-label'))
+        assert.ok(cls('Groups counted').includes('is-wide-label'))
+        assert.ok(!cls('Number of points n').includes('is-wide-label'))
+    })
 })

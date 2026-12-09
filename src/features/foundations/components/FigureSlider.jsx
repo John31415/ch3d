@@ -1,6 +1,6 @@
 function FigureSlider({ label, aria, value, min, max, step = 1, text, valueText, onChange }) {
     return (
-        <label className="fig3d-slider">
+        <label className={`fig3d-slider${label.length > 3 ? ' is-wide-label' : ''}`}>
             <span>{label}</span>
             <input
                 type="range"

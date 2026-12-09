@@ -827,3 +827,7 @@
     font-size: var(--font-size-xs);
     font-weight: var(--font-weight-medium);
 }
+
+.fig3d-slider.is-wide-label {
+    grid-template-columns: 3.6rem minmax(0, 1fr) 3.4rem;
+}
