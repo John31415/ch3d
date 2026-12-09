@@ -166,8 +166,8 @@ function Foundations() {
             that edge. In 3D the analogous situation is a point coplanar with a
             face: de Berg et al. merge the coplanar facets{' '}
             <Cite id="deBerg2008" locator="§11.2, lines 12–13" />, whereas this
-            site’s 3D construction does not merge faces and treats such inputs as
-            degenerate (see the robustness section).
+            site’s 3D construction does not merge faces: the new triangles stay
+            coplanar with the old one (see the robustness section).
           </p>
         }
       >
@@ -464,8 +464,8 @@ function Foundations() {
         <p>
           If <Tex>q</Tex> lies in the plane of a face next to the horizon, that face is
           not visible and the new triangle through it is coplanar with it. This site does
-          not merge such faces; the robustness section explains how the case is
-          detected.
+          not merge such faces, so the new triangle stays coplanar with its neighbour;
+          the robustness section reports what the code does with such inputs.
         </p>
       </ConceptSection>
 
@@ -631,9 +631,10 @@ function Foundations() {
           are inequalities. A cube has <Tex>{String.raw`h=8`}</Tex>,{' '}
           <Tex>{String.raw`E=12`}</Tex> and <Tex>{String.raw`F=6`}</Tex>: it satisfies
           Euler (<Tex>{String.raw`8-12+6=2`}</Tex>) and is far from both bounds (18 and 12),
-          because its facets are quadrilaterals. That is a hand example, not a run of this
-          site: the construction here does not merge coplanar faces and treats such inputs
-          as degenerate, as described in the robustness section.
+          because its facets are quadrilaterals. The counts for the cube are a hand count.
+          A run of this site on its eight vertices returns 8 vertices and 12 faces:
+          each square is split into two triangles, a triangulation of the surface rather
+          than the six facets of the book. The robustness section reports this.
         </p>
 
         <p>
