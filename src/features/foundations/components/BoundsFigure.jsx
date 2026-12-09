@@ -15,10 +15,7 @@ const MR = 44
 const MT = 12
 const MB = 28
 const XMAX = 200
-const YMAX = 600
 const cx = (n) => ML + (n / XMAX) * (CW - ML - MR)
-const cy = (v) => MT + (1 - v / YMAX) * (CH - MT - MB)
-const line = (rows, key) => rows.map((r) => `${cx(r.n)},${cy(r[key])}`).join(' ')
 
 function BoundsFigure() {
     const [n, setN] = useState(30)
@@ -28,6 +25,11 @@ function BoundsFigure() {
     const row = useMemo(() => boundsRow(dn, dseed), [dn, dseed])
 
     const [series, setSeries] = useState(null)
+    const [zoom, setZoom] = useState(false)
+    const maxE = series ? Math.max(...series.rows.map((r) => r.edges)) : 0
+    const ymax = zoom && series ? Math.max(30, Math.ceil((maxE * 1.15) / 30) * 30) : 600
+    const cy = (v) => MT + (1 - v / ymax) * (CH - MT - MB)
+    const line = (rows, key) => rows.map((r) => `${cx(r.n)},${cy(r[key])}`).join(' ')
 
     const mesh = useMemo(() => buildMesh(), [])
     const groupSets = useMemo(
@@ -88,6 +90,7 @@ function BoundsFigure() {
         >
             <div className="fig-bd">
                 <div className="fig-bd-panel">
+                    <h4 className="fig-bd-title">{s.panelA(row.n, row.seed)}</h4>
                     <table className="fig-table fig-table--cycle" aria-label={s.tableLabel}>
                         <thead>
                             <tr><th>quantity</th><th>measured</th><th>bound in h</th><th>bound in n</th></tr>
@@ -100,38 +103,45 @@ function BoundsFigure() {
                             ))}
                         </tbody>
                     </table>
-                    <div
-                        className="fig-bd-grid"
-                        role="img"
-                        aria-label={s.gridLabel(mode, k, mesh.halfEdges.length)}
-                    >
-                        {mesh.halfEdges.map((e) => (
-                            <span key={e.id} aria-hidden="true"
-                                className={`fig-bd-cell${counted.has(e.id) ? ' is-counted' : ''}`} />
-                        ))}
-                    </div>
                 </div>
 
                 <div className="fig-bd-panel">
+                    <h4 className="fig-bd-title">{s.panelB(series ? series.seed : null)}</h4>
                     {series ? (
                         <svg className="fig-ring" viewBox={`0 0 ${CW} ${CH}`} role="img"
                             aria-label={s.chartLabel(series.seed)}>
-                            {[0, 200, 400, 600].map((v) => (
-                                <g key={v}>
-                                    <line className="fig-bd-grid-line" x1={ML} x2={CW - MR} y1={cy(v)} y2={cy(v)} />
-                                    <text className="fig-vis-note" x={ML - 6} y={cy(v) + 4} textAnchor="end">{v}</text>
-                                </g>
-                            ))}
+                            <defs>
+                                <clipPath id="fig-7-clip">
+                                    <rect x={ML} y={MT} width={CW - ML - MR} height={CH - MT - MB} />
+                                </clipPath>
+                            </defs>
+                            {[0, 1, 2, 3].map((i) => {
+                                const v = (i * ymax) / 3
+                                return (
+                                    <g key={i}>
+                                        <line className="fig-bd-grid-line" x1={ML} x2={CW - MR} y1={cy(v)} y2={cy(v)} />
+                                        <text className="fig-vis-note" x={ML - 6} y={cy(v) + 4} textAnchor="end">{Math.round(v)}</text>
+                                    </g>
+                                )
+                            })}
                             {[0, 50, 100, 150, 200].map((v) => (
                                 <text key={v} className="fig-vis-note" x={cx(v)} y={CH - 10} textAnchor="middle">{v}</text>
                             ))}
-                            <line className="fig-bd-ref is-dotted" x1={cx(4)} y1={cy(6)} x2={cx(200)} y2={cy(594)} />
-                            <line className="fig-bd-ref is-dashed" x1={cx(4)} y1={cy(4)} x2={cx(200)} y2={cy(396)} />
-                            <text className="fig-vis-note" x={cx(200) + 4} y={cy(594) + 4}>{'3n\u22126'}</text>
-                            <text className="fig-vis-note" x={cx(200) + 4} y={cy(396) + 4}>{'2n\u22124'}</text>
-                            <polyline className="fig-bd-series is-e" points={line(series.rows, 'edges')} />
-                            <polyline className="fig-bd-series is-f" points={line(series.rows, 'faces')} />
-                            <polyline className="fig-bd-series is-h" points={line(series.rows, 'h')} />
+                            <g clipPath="url(#fig-7-clip)">
+                                <line className="fig-bd-ref is-dotted" x1={cx(4)} y1={cy(6)} x2={cx(200)} y2={cy(594)} />
+                                <line className="fig-bd-ref is-dashed" x1={cx(4)} y1={cy(4)} x2={cx(200)} y2={cy(396)} />
+                                <polyline className="fig-bd-series is-e" points={line(series.rows, 'edges')} />
+                                <polyline className="fig-bd-series is-f" points={line(series.rows, 'faces')} />
+                                <polyline className="fig-bd-series is-h" points={line(series.rows, 'h')} />
+                            </g>
+                            {!zoom ? (
+                                <>
+                                    <text className="fig-vis-note" x={cx(200) + 4} y={cy(594) + 4}>{'3n\u22126'}</text>
+                                    <text className="fig-vis-note" x={cx(200) + 4} y={cy(396) + 4}>{'2n\u22124'}</text>
+                                </>
+                            ) : (
+                                <text className="fig-vis-note" x={ML + 6} y={MT + 12}>{s.zoomHint}</text>
+                            )}
                             {[['edges', 'E'], ['faces', 'F'], ['h', 'h']].map(([key, name]) => {
                                 const last = series.rows[series.rows.length - 1]
                                 return (
@@ -142,10 +152,30 @@ function BoundsFigure() {
                     ) : (
                         <p className="fig3d-hint">{s.measureHint}</p>
                     )}
-                    <button type="button" className="figure-button"
-                        onClick={() => setSeries({ seed: dseed, rows: boundsSeries(SIZES, dseed) })}>
-                        {s.measure}
-                    </button>
+                    <div className="fig3d-actions">
+                        <button type="button" className="figure-button"
+                            onClick={() => setSeries({ seed: dseed, rows: boundsSeries(SIZES, dseed) })}>
+                            {s.measure}
+                        </button>
+                        {series ? (
+                            <button type="button" className="figure-button" aria-pressed={zoom}
+                                onClick={() => setZoom((z) => !z)}>{s.zoom}</button>
+                        ) : null}
+                    </div>
+                </div>
+
+                <div className="fig-bd-panel">
+                    <h4 className="fig-bd-title">{s.panelC}</h4>
+                    <div
+                        className="fig-bd-grid"
+                        role="img"
+                        aria-label={s.gridLabel(mode, k, mesh.halfEdges.length)}
+                    >
+                        {mesh.halfEdges.map((e) => (
+                            <span key={e.id} aria-hidden="true"
+                                className={`fig-bd-cell${counted.has(e.id) ? ' is-counted' : ''}`} />
+                        ))}
+                    </div>
                 </div>
             </div>
         </Figure>

@@ -154,4 +154,12 @@ export const boundsStrings = {
     gridLabel: (mode, k, total) =>
         `${total} half-edges in a grid. ${k} ${mode === 'faces' ? 'faces' : 'edges'} counted, ` +
         `${k * (mode === 'faces' ? 3 : 2)} half-edges highlighted.`,
+    panelA: (n, seed) => `A \u00b7 Measured against the bounds \u00b7 n = ${n}, seed ${seed}`,
+    panelB: (seed) =>
+        seed == null
+            ? 'B \u00b7 One run for each of eleven sizes'
+            : `B \u00b7 One run for each of eleven sizes \u00b7 seed ${seed}`,
+    panelC: 'C \u00b7 Double count on the reference hull of Figs. 4.1\u20136.1 (28 faces, 42 edges)',
+    zoom: 'Zoom to measured values',
+    zoomHint: '2n\u22124 and 3n\u22126 are above this range.',
 }

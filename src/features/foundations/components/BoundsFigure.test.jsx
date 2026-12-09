@@ -47,4 +47,23 @@ describe('BoundsFigure (Fig. 7.1)', () => {
         assert.ok(status().includes('count42 \u00d7 2 = 84'))
         assert.ok(screen.getByRole('img', { name: /84 half-edges.*42 edges counted, 84 half-edges highlighted/ }) !== null)
     })
+
+    it('labels the three panels named in the caption', () => {
+        render(<BoundsFigure />)
+        assert.ok(screen.getByRole('heading', { name: /^A \u00b7 Measured against the bounds \u00b7 n = 30, seed 42/ }) !== null)
+        assert.ok(screen.getByRole('heading', { name: /^B \u00b7/ }) !== null)
+        assert.ok(screen.getByRole('heading', { name: /^C \u00b7 Double count on the reference hull/ }) !== null)
+    })
+
+    it('zooms the chart to the measured values and back', () => {
+        render(<BoundsFigure />)
+        assert.equal(screen.queryAllByRole('button', { name: 'Zoom to measured values' }).length, 0)
+        fireEvent.click(screen.getByRole('button', { name: 'Measure sizes 4 to 200' }))
+        const zoom = screen.getByRole('button', { name: 'Zoom to measured values' })
+        fireEvent.click(zoom)
+        assert.equal(zoom.getAttribute('aria-pressed'), 'true')
+        assert.ok(document.body.textContent.includes('are above this range'))
+        fireEvent.click(zoom)
+        assert.ok(!document.body.textContent.includes('are above this range'))
+    })
 })
