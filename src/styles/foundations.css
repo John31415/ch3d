@@ -1,0 +1,133 @@
+.foundations-page {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.foundations-page .concept-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-3);
+}
+
+.foundations-page .concept-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+}
+
+.foundations-page .concept-description {
+    color: var(--color-text-secondary);
+}
+
+/* Reading measure applies to prose only; figures and equations use the
+   full column. */
+.foundations-page .page-header p,
+.foundations-page .concept-description,
+.foundations-page .concept-content>p,
+.foundations-page .callout-body {
+    max-width: 76ch;
+}
+
+@media (min-width: 1100px) {
+    .foundations-page {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 220px;
+        column-gap: var(--space-10);
+    }
+
+    .foundations-page .page-header,
+    .foundations-page .concept-section {
+        grid-column: 1;
+    }
+
+    .foundations-page .concept-section {
+        grid-template-columns: 3rem minmax(0, 1fr);
+        column-gap: var(--space-4);
+    }
+
+    .foundations-page .concept-section> :not(.section-number) {
+        grid-column: 2;
+    }
+
+    .foundations-page .section-number {
+        grid-column: 1;
+        grid-row: 1;
+        padding-top: 0.35em;
+        text-align: right;
+    }
+
+    .foundations-page .section-index {
+        grid-column: 2;
+        grid-row: 1 / span 20;
+        align-self: start;
+        position: sticky;
+        top: calc(var(--topbar-height) + var(--space-6));
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: var(--space-2);
+        margin: 0;
+        padding: 0 0 0 var(--space-4);
+        border-bottom: 0;
+        border-left: var(--border-width) solid var(--color-border);
+    }
+}
+
+.foundations-page .concept-text {
+    display: grid;
+    row-gap: var(--space-3);
+    min-width: 0;
+}
+
+.foundations-page .concept-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-4);
+}
+
+.foundations-page .concept-wide>*+* {
+    margin-top: var(--space-4);
+}
+
+.foundations-page .concept-wide>p {
+    max-width: 76ch;
+}
+
+.foundations-page .concept-aside .figure {
+    margin: 0;
+}
+
+@media (min-width: 1280px) {
+    .foundations-page .concept-main.has-aside {
+        grid-template-columns: minmax(0, 1fr) 340px;
+        column-gap: var(--space-8);
+        align-items: start;
+    }
+
+    .foundations-page .concept-aside {
+        position: sticky;
+        top: calc(var(--topbar-height) + var(--space-4));
+    }
+
+    .foundations-page .concept-aside .fig-label {
+        font-size: 17px;
+    }
+
+    .foundations-page .concept-aside .fig-value {
+        font-size: 16px;
+    }
+
+    .foundations-page .concept-aside .fig-horizon {
+        r: 18px;
+    }
+
+    .foundations-page .concept-aside .fig-point-hit,
+    .foundations-page .concept-aside .fig-point-ring {
+        r: 24px;
+    }
+
+    .foundations-page .concept-aside .fig-point-dot {
+        r: 8px;
+    }
+}

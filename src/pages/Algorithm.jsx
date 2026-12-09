@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
 import useSectionScroll, { sectionPath } from '../hooks/useSectionScroll'
+import '../styles/content.css'
+
 function Algorithm() {
   useSectionScroll()
   return (

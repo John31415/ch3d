@@ -1,3 +1,5 @@
+import { formatCitation } from '../../content/references.js'
+
 // UI text for the Home page (English interface).
 
 export const heroStrings = {
@@ -29,7 +31,7 @@ export const homeStrings = {
         'orders, so a single run only has to be consistent with it.',
     tableCaption: (seed) => `Hull of n random points, seed ${seed}`,
     experimental: 'Experimental',
-    cited: 'Cited: de Berg et al., ch. 11',
+    cited: `Cited: ${formatCitation('deBerg2008', 'ch. 11')}`,
     columns: {
         n: 'n',
         h: 'h',

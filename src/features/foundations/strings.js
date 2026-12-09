@@ -1,0 +1,38 @@
+export const figureStrings = {
+    group:
+        'Seven points and a test point q on an integer grid. ' +
+        'Drag a point or focus it and use the arrow keys.',
+    reset: 'Reset',
+    showFan: 'Show fan triangulation',
+    label: 'Fig. 1.1',
+    caption:
+        'Convex hull of seven points and a test point q. Inside, the weights of the fan ' +
+        'triangle containing q certify that q is a convex combination of hull vertices. ' +
+        'Outside, an edge whose line strictly separates q certifies that it is not. ' +
+        'The fan is a visualization choice: weights are not unique in general.',
+    inside: 'inside (closed hull)',
+    outside: 'outside',
+    degenerate: 'hull has fewer than 3 vertices',
+    keysHint: 'Arrow keys move it.',
+}
+
+export const incrementalStrings = {
+    group:
+        'Convex polygon on an integer grid and a candidate point q. ' +
+        'Drag q or focus it and use the arrow keys.',
+    insert: 'Insert q',
+    undo: 'Undo',
+    random: 'Random q',
+    reset: 'Reset',
+    label: 'Fig. 2.1',
+    caption:
+        'Counter-clockwise polygon and a candidate point q. Each edge carries a visibility ' +
+        'value: positive means q lies strictly on its outer side. The positive edges form the ' +
+        'visible chain, and its two end vertices a1 and ak are the horizon. Inserting q ' +
+        'replaces the chain by the edges a1 → q and q → ak. After an insertion q moves to a ' +
+        'new random grid point.',
+    inside: 'inside or on the boundary: nothing changes',
+    sees: (k) => `sees ${k} edge${k === 1 ? '' : 's'}`,
+    tableLabel: 'Visibility value of each polygon edge with respect to q',
+    keysHint: 'Arrow keys move it.',
+}

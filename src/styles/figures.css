@@ -1,0 +1,228 @@
+/* 2D figures (SVG) and figure controls */
+
+.fig-grid circle {
+    fill: var(--color-scene-grid);
+}
+
+.fig-hull-area {
+    fill: var(--color-geometry-hull);
+    fill-opacity: 0.12;
+    stroke: var(--color-geometry-hull);
+    stroke-width: 2px;
+    stroke-linejoin: round;
+}
+
+.fig-fan line {
+    stroke: var(--color-geometry-inactive);
+    stroke-width: 1px;
+    stroke-dasharray: 3 4;
+}
+
+.fig-triangle {
+    fill: var(--color-geometry-visible);
+    fill-opacity: 0.28;
+    stroke: var(--color-geometry-visible);
+    stroke-width: 1.5px;
+}
+
+.fig-violated {
+    stroke: var(--color-danger);
+    stroke-width: 4px;
+    stroke-linecap: round;
+}
+
+.fig-point {
+    cursor: grab;
+    outline: none;
+}
+
+.fig-point:active {
+    cursor: grabbing;
+}
+
+.fig-point-hit {
+    fill: transparent;
+}
+
+.fig-point-dot.is-vertex {
+    fill: var(--color-geometry-selected);
+    stroke: var(--color-background);
+    stroke-width: 1.5px;
+}
+
+.fig-point-dot.is-interior {
+    fill: var(--color-surface);
+    stroke: var(--color-geometry-pending);
+    stroke-width: 2px;
+}
+
+.fig-point-ring {
+    fill: none;
+    stroke: var(--color-focus-ring);
+    stroke-width: 3px;
+    opacity: 0;
+}
+
+.fig-point:focus-visible .fig-point-ring {
+    opacity: 1;
+}
+
+.fig-query {
+    fill: var(--color-geometry-inserted);
+    stroke: var(--color-background);
+    stroke-width: 1.5px;
+    stroke-linejoin: round;
+}
+
+.fig-query.is-outside {
+    fill: var(--color-danger);
+}
+
+.fig-label {
+    fill: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    pointer-events: none;
+    user-select: none;
+}
+
+.figure-button {
+    height: 34px;
+    padding: 0 var(--space-4);
+    border: var(--border-width) solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-raised);
+    color: var(--color-text-primary);
+    font: inherit;
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+}
+
+.figure-button:hover {
+    background: var(--color-surface-hover);
+}
+
+.figure-button:focus-visible,
+.figure-check input:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+}
+
+.figure-check {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+/* Collapsible proof */
+
+.proof {
+    border-top: var(--border-width) solid var(--color-border);
+    border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.proof summary {
+    padding: var(--space-3) 0;
+    color: var(--color-interactive);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+}
+
+.proof summary:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+}
+
+.proof-body {
+    padding-bottom: var(--space-4);
+}
+
+.proof-body>*+* {
+    margin-top: var(--space-3);
+}
+
+.proof-body>p {
+    max-width: 76ch;
+}
+
+.fig-visible {
+    stroke: var(--color-geometry-visible);
+    stroke-width: 5px;
+    stroke-linecap: round;
+}
+
+.fig-new {
+    stroke: var(--color-geometry-inserted);
+    stroke-width: 2.5px;
+    stroke-dasharray: 7 5;
+}
+
+.fig-horizon {
+    fill: none;
+    stroke: var(--color-geometry-horizon);
+    stroke-width: 3px;
+}
+
+.fig-removed line {
+    stroke: var(--color-danger);
+    stroke-width: 2.5px;
+    stroke-linecap: round;
+}
+
+.fig-value {
+    fill: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    pointer-events: none;
+    user-select: none;
+}
+
+.fig-value.is-visible {
+    fill: var(--color-text-primary);
+    font-weight: var(--font-weight-semibold);
+}
+
+.figure-button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.fig-table {
+    width: 100%;
+    margin-top: var(--space-3);
+    border-collapse: collapse;
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    font-variant-numeric: tabular-nums;
+}
+
+.fig-table th,
+.fig-table td {
+    padding: 2px var(--space-2);
+    border-bottom: var(--border-width) solid var(--color-border);
+    text-align: left;
+}
+
+.fig-table th {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+}
+
+.fig-table td {
+    color: var(--color-text-secondary);
+}
+
+.fig-table td:nth-child(2),
+.fig-table th:nth-child(2) {
+    text-align: right;
+}
+
+.fig-table tr.is-visible td {
+    background: var(--color-surface-secondary);
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-semibold);
+}
