@@ -130,3 +130,28 @@ export const halfEdgeStrings = {
     go: (id) => `Go to ${id}`,
     legend: 'Stroke: thick = e (the cursor) · solid = next · dashed = prev · dotted = twin.',
 }
+
+export const boundsStrings = {
+    label: 'Fig. 7.1',
+    caption:
+        'Theorem 11.1 on real runs. Panel A runs the algorithm on n random points of the ' +
+        'Laboratory generator (the slider runs from 4 to 200 points) and compares F and E with ' +
+        'the bounds. Panel B measures one run for each of eleven sizes: experimental evidence on ' +
+        'this generator, not a proof, and no statement about other distributions. Panel C counts ' +
+        'the 84 half-edges of the hull of Figs. 4.1 to 6.1 in groups of three (one per face) and ' +
+        'in groups of two (one per edge).',
+    sliderN: 'Number of points n',
+    sliderSeed: 'Seed',
+    tableLabel: 'Measured values against the bounds',
+    measure: 'Measure sizes 4 to 200',
+    measureHint: 'Runs the algorithm eleven times (about a second) with the current seed.',
+    chartLabel: (seed) =>
+        `Measured h, F and E for eleven sizes of n from 4 to 200, seed ${seed}, against the lines ` +
+        `2n minus 4 and 3n minus 6. The measured curves stay far below both lines.`,
+    byFaces: 'Count by faces (3 each)',
+    byEdges: 'Count by edges (2 each)',
+    groups: 'Groups counted',
+    gridLabel: (mode, k, total) =>
+        `${total} half-edges in a grid. ${k} ${mode === 'faces' ? 'faces' : 'edges'} counted, ` +
+        `${k * (mode === 'faces' ? 3 : 2)} half-edges highlighted.`,
+}

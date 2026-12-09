@@ -748,3 +748,74 @@
         padding: var(--space-3);
     }
 }
+
+/* Fig. 7.1: bounds */
+.fig-bd {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: var(--space-4);
+    align-items: start;
+}
+
+.fig-bd-panel {
+    display: grid;
+    gap: var(--space-3);
+    min-width: 0;
+}
+
+.fig-bd-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 3px;
+}
+
+.fig-bd-cell {
+    height: 14px;
+    border: var(--border-width) solid var(--color-geometry-inactive);
+    border-radius: 2px;
+}
+
+.fig-bd-cell.is-counted {
+    background: var(--color-geometry-selected);
+    border-color: var(--color-text-primary);
+    box-shadow: inset 0 0 0 2px var(--color-surface);
+}
+
+.fig-bd-grid-line {
+    stroke: var(--color-border);
+    stroke-width: 1px;
+}
+
+.fig-bd-ref {
+    stroke: var(--color-text-muted);
+    stroke-width: 1.5px;
+}
+
+.fig-bd-ref.is-dashed {
+    stroke-dasharray: 6 4;
+}
+
+.fig-bd-ref.is-dotted {
+    stroke-dasharray: 1 4;
+    stroke-linecap: round;
+}
+
+.fig-bd-series {
+    fill: none;
+    stroke-width: 2.5px;
+    stroke-linejoin: round;
+}
+
+.fig-bd-series.is-h {
+    stroke: var(--color-geometry-inserted);
+}
+
+.fig-bd-series.is-f {
+    stroke: var(--color-geometry-hull);
+    stroke-dasharray: 8 3;
+}
+
+.fig-bd-series.is-e {
+    stroke: var(--color-geometry-horizon);
+    stroke-dasharray: 2 3;
+}
