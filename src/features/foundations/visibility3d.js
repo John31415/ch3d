@@ -154,3 +154,61 @@ export function viewFromQ(hull, vis, q, horizon = []) {
 
     return { faces, clipped, outline }
 }
+
+// Horizon as an ordered cycle (counter-clockwise as seen from q, because each
+// directed edge belongs to a visible face, which is counter-clockwise seen from
+// outside). Returns [] when nothing is visible and null if the horizon edges do
+// not form one simple closed cycle (the cited connectivity claim failing).
+// The cycle starts at the vertex with the smallest id, so it is deterministic.
+export function horizonCycle(hull, vis) {
+    const visibleIds = new Set(vis.filter((f) => f.visible).map((f) => f.id))
+    if (visibleIds.size === 0) return []
+
+    const owner = new Map()
+    for (const f of hull.faces) {
+        for (let i = 0; i < 3; i++) owner.set(`${f.ids[i]}>${f.ids[(i + 1) % 3]}`, f.id)
+    }
+
+    const byFrom = new Map()
+    let count = 0
+    for (const f of hull.faces) {
+        if (!visibleIds.has(f.id)) continue
+        for (let i = 0; i < 3; i++) {
+            const from = f.ids[i]
+            const to = f.ids[(i + 1) % 3]
+            const hiddenFaceId = owner.get(`${to}>${from}`)
+            if (hiddenFaceId === undefined || visibleIds.has(hiddenFaceId)) continue
+            if (byFrom.has(from)) return null // two outgoing horizon edges: not simple
+            byFrom.set(from, {
+                from, to, visibleFaceId: f.id, hiddenFaceId, newFace: [from, to, 'q'],
+            })
+            count++
+        }
+    }
+    if (count === 0) return null
+
+    const start = [...byFrom.keys()].sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))[0]
+    const cycle = []
+    let cur = start
+    do {
+        const e = byFrom.get(cur)
+        if (!e || cycle.length > count) return null
+        cycle.push(e)
+        cur = e.to
+    } while (cur !== start)
+
+    return cycle.length === count ? cycle : null
+}
+
+// Largest distance from the center to a hull vertex.
+export function hullRadius(hull) {
+    let r = 0
+    for (const p of hull.positions.values()) {
+        r = Math.max(r, Math.hypot(p.x - hull.center.x, p.y - hull.center.y, p.z - hull.center.z))
+    }
+    return r
+}
+
+// Pixels per world unit so that everything within `extent` of the center fits in
+// `half` user units (the viewBox is 360x330, centered, so 150 leaves a margin).
+export const fitScale = (extent, half = 150) => half / Math.max(extent, 1e-9)
