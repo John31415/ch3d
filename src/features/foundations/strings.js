@@ -84,3 +84,49 @@ export const visibilityStrings = {
             ? 'View from q: q is inside the hull and sees no face.'
             : `View from q: the ${k} visible faces as a camera at q sees them.`,
 }
+
+export const horizonStrings = {
+    label: 'Fig. 5.1',
+    caption:
+        'The same hull and point q as Fig. 4.1. The horizon edges are the directed edges of visible ' +
+        'faces whose twin belongs to a face that is not visible. They form one closed cycle, numbered ' +
+        'here in counter-clockwise order as seen from q. The ring draws that cycle without perspective: ' +
+        'joining q to every vertex gives one new triangle (a, b, q) per edge. Use the slider, the table ' +
+        'or a click on an edge to walk along the cycle.',
+    walkAria: 'Walk along the horizon',
+    prev: 'Previous horizon edge',
+    next: 'Next horizon edge',
+    rowAria: (k) => `Horizon edge ${k}`,
+    tableLabel: 'Horizon edges in cycle order with their faces',
+    notSimple: 'not a simple cycle',
+    nothing: 'q is inside the hull: no face is replaced',
+    ringLabel: (cycle) =>
+        `Horizon cycle of ${cycle.length} edges: ${cycle.map((e) => e.from).join(', ')} and back to ` +
+        `${cycle[0].from}. The point q is joined to every vertex.`,
+}
+
+export const halfEdgeStrings = {
+    label: 'Fig. 6.1',
+    caption:
+        'The half-edge structure of the 28-face hull of Figs. 4.1 and 5.1, built with the module the ' +
+        'algorithm uses. The cursor e is one half-edge: its face and the face of e.twin are shaded ' +
+        '(the second one dashed). Face mode shows the three pointers of the face and its three ' +
+        'neighbours; vertex mode walks the star of a vertex with e ← e.twin.next, which turns ' +
+        'clockwise seen from outside. Click an arrow, a table cell or a button to move the cursor.',
+    modeFace: 'Face',
+    modeVertex: 'Vertex',
+    chooseFace: 'Choose face',
+    chooseVertex: 'Choose vertex',
+    reset: 'Reset',
+    tableLabel: 'Half-edges and their pointers',
+    orbitLabel: 'Orbit view of the half-edge mesh of the 16-vertex hull. The cursor half-edge is drawn ' +
+        'as an arrow. Drag, or use the arrow keys, to rotate the view.',
+    diagramLabel: ({ mode, id, e }) =>
+        mode === 'face'
+            ? `Local diagram: face ${id} with its three half-edges and its three neighbouring faces. ` +
+            `The cursor is ${e.id}, from ${e.origin.id} to ${e.next.origin.id}.`
+            : `Local diagram: the star of vertex ${id}. The cursor is ${e.id}.`,
+    pick: (id) => `Select half-edge ${id}`,
+    go: (id) => `Go to ${id}`,
+    legend: 'Stroke: thick = e (the cursor) · solid = next · dashed = prev · dotted = twin.',
+}

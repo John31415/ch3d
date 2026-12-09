@@ -10,6 +10,7 @@ import ConvexCombinationFigure from '../features/foundations/components/ConvexCo
 import Incremental2DFigure from '../features/foundations/components/Incremental2DFigure.jsx'
 import Orientation3DFigure from '../features/foundations/components/Orientation3DFigure.jsx'
 import HullVisibilityFigure from '../features/foundations/components/HullVisibilityFigure.jsx'
+import HalfEdgeFigure from '../features/foundations/components/HalfEdgeFigure.jsx'
 
 function Foundations() {
   useSectionScroll()
@@ -30,7 +31,7 @@ function Foundations() {
         <Link to={sectionPath('/foundations', 'orientation')}>03. Orientation</Link>
         <Link to={sectionPath('/foundations', 'visibility')}>04. Visibility</Link>
         <Link to={sectionPath('/foundations', 'horizon')}>05. Horizon</Link>
-        <Link to={sectionPath('/foundations', 'data-structures')}>06. Data Structures</Link>
+        <Link to={sectionPath('/foundations', 'half-edge')}>06. Half-edge Structure</Link>
       </nav>
 
       <ConceptSection
@@ -365,50 +366,201 @@ function Foundations() {
         id="horizon"
         number="05"
         title="The Horizon"
-        description="The boundary between visible and non-visible faces."
+        description="The closed curve that separates what is replaced from what is kept."
+        status="cited"
+        why={
+          <>
+            The horizon is what makes an insertion local. Only the visible faces and
+            the horizon edges are touched; every other face of the hull stays exactly
+            as it was. The cost of an insertion is therefore tied to the size of that
+            region, not to the size of the hull, which is what the analysis counts.
+          </>
+        }
+        aside={<HullVisibilityFigure showHorizon />}
+        wide={
+          <Proof title="Proof that the new triangles close the surface">
+            <p>
+              Let <Tex>{String.raw`a_1\to a_2\to\dots\to a_m\to a_1`}</Tex> be the horizon
+              cycle, as in the figure, and let{' '}
+              <Tex>{String.raw`T_i=(a_i,a_{i+1},q)`}</Tex> with indices modulo{' '}
+              <Tex>m</Tex>. Every face is stored counter-clockwise seen from outside, so
+              a closed surface has, for each directed edge, its twin running the other
+              way. We check that the visible faces can be replaced by the{' '}
+              <Tex>T_i</Tex> without breaking this.
+            </p>
+            <p>
+              <strong>The horizon edges.</strong> By definition, the directed edge{' '}
+              <Tex>{String.raw`a_i\to a_{i+1}`}</Tex> belongs to a visible face{' '}
+              <Tex>{String.raw`f_i`}</Tex>, which is removed, and its twin{' '}
+              <Tex>{String.raw`a_{i+1}\to a_i`}</Tex> belongs to a face{' '}
+              <Tex>{String.raw`g_i`}</Tex> that is not visible and stays. Once{' '}
+              <Tex>{String.raw`f_i`}</Tex> is gone, the edge of <Tex>{String.raw`g_i`}</Tex>{' '}
+              has no twin. The triangle <Tex>{String.raw`T_i`}</Tex> contains the directed
+              edge <Tex>{String.raw`a_i\to a_{i+1}`}</Tex>, so it supplies exactly that
+              twin. This is why the new face is <Tex>{String.raw`(a_i,a_{i+1},q)`}</Tex> and
+              not <Tex>{String.raw`(a_{i+1},a_i,q)`}</Tex>.
+            </p>
+            <p>
+              <strong>The edges at q.</strong> The triangle{' '}
+              <Tex>{String.raw`T_i`}</Tex> has the directed edges{' '}
+              <Tex>{String.raw`a_i\to a_{i+1}`}</Tex>,{' '}
+              <Tex>{String.raw`a_{i+1}\to q`}</Tex> and{' '}
+              <Tex>{String.raw`q\to a_i`}</Tex>. The next triangle{' '}
+              <Tex>{String.raw`T_{i+1}`}</Tex> has <Tex>{String.raw`q\to a_{i+1}`}</Tex>. So
+              the edge <Tex>{String.raw`a_{i+1}\to q`}</Tex> of <Tex>{String.raw`T_i`}</Tex>{' '}
+              and the edge <Tex>{String.raw`q\to a_{i+1}`}</Tex> of{' '}
+              <Tex>{String.raw`T_{i+1}`}</Tex> are twins. This holds for every{' '}
+              <Tex>i</Tex>, including the wrap-around, because the cycle is closed. ∎
+            </p>
+            <p>
+              <strong>What this does not prove.</strong> It shows that the pieces fit
+              together combinatorially. It does not show that each{' '}
+              <Tex>{String.raw`T_i`}</Tex> is a face of <Tex>{String.raw`\operatorname{CH}(P_r)`}</Tex>,
+              that is, that every other point lies on its negative side. That is part of
+              the correctness proof. The ring in the figure shows the same structure
+              (the cycle, and q joined to each vertex).
+            </p>
+          </Proof>
+        }
       >
         <p>
-          When a point lies outside the current convex hull, some faces
-          become visible from it. The horizon is formed by the edges
-          separating visible faces from non-visible faces.
+          Let <Tex>q</Tex> lie outside the current hull. The faces visible from{' '}
+          <Tex>q</Tex> form a connected region of the surface, and its boundary is a
+          closed curve of hull edges, the <em>horizon</em>{' '}
+          <Cite id="deBerg2008" locator="§11.2" />. The edges of that curve are exactly
+          the edges that belong to one visible and one non-visible face. The algorithm
+          walks along it to list the horizon edges in order{' '}
+          <Cite id="deBerg2008" locator="§11.2, line 9" />, and Sacks notes that they
+          must be listed counter-clockwise around <Tex>q</Tex>{' '}
+          <Cite id="sacks" locator="Incremental 3D algorithm" />.
         </p>
 
         <p>
-          These edges delimit the region of the current hull that must
-          be replaced.
+          Each horizon edge is directed as it appears in its visible face, which is
+          counter-clockwise seen from outside and therefore from <Tex>q</Tex>. Following
+          the directions gives the cycle numbered in the figure. In the reference case
+          it is
+        </p>
+
+        <Tex display>{String.raw`p_4\to p_9\to p_{19}\to p_{29}\to p_{25}\to p_{18}\to p_8\to p_4,`}</Tex>
+
+        <p>
+          seven edges. The insertion removes the 7 visible faces and creates 7 new
+          triangles, one per horizon edge, so this hull keeps its 28 faces. That equality
+          is a property of this <Tex>q</Tex>, not a general rule: move <Tex>q</Tex> and
+          the two numbers change.
         </p>
 
         <p>
-          For each horizon edge, a new triangular face is created by
-          connecting that edge to the newly inserted point.
+          That the visible faces form one connected region bounded by a single closed
+          curve is cited, not proved here. The code does check it: for the hull of the
+          figure and 792 positions of <Tex>q</Tex> (three distances, 24 azimuths, 11
+          elevations), the horizon edges form exactly one simple cycle. That is{' '}
+          <em>experimental evidence</em> on one hull, not a proof.
+        </p>
+
+        <p>
+          If <Tex>q</Tex> lies in the plane of a face next to the horizon, that face is
+          not visible and the new triangle through it is coplanar with it. This site does
+          not merge such faces; the robustness section explains how the case is
+          detected.
         </p>
       </ConceptSection>
 
       <ConceptSection
-        id="data-structures"
+        id="half-edge"
         number="06"
-        title="Geometric Data Structures"
-        description="Representing the hull and the relationships needed by the algorithm."
+        title="The Half-edge Structure"
+        description="How the hull is stored so that neighbours, stars and horizons can be walked."
+        status="proved"
+        why={
+          <>
+            Everything the insertion needs is a walk: from the visible faces to the
+            horizon edges, from each horizon edge to the face that stays on the other
+            side, around <Tex>q</Tex> when the new triangles are glued. With these
+            pointers each step costs constant time, so the work of an insertion is
+            proportional to the number of faces it removes and creates, which is what
+            Lemma 11.3 bounds.
+          </>
+        }
+        aside={<HalfEdgeFigure />}
+        wide={
+          <Proof title="Proof that e ← e.twin.next turns clockwise and closes the star">
+            <p>
+              Let <Tex>e</Tex> be a half-edge with origin <Tex>v</Tex>, destination{' '}
+              <Tex>a</Tex>, and face <Tex>{String.raw`(v,a,x)`}</Tex>, counter-clockwise
+              seen from outside. Its twin runs from <Tex>a</Tex> to <Tex>v</Tex> in the
+              neighbouring face, which is counter-clockwise as well, so it is{' '}
+              <Tex>{String.raw`(a,v,b)`}</Tex> for some vertex <Tex>b</Tex>, or the same
+              cycle written as <Tex>{String.raw`(v,b,a)`}</Tex>. Then{' '}
+              <Tex>{String.raw`\mathrm{twin}.\mathrm{next}`}</Tex> is the half-edge{' '}
+              <Tex>{String.raw`v\to b`}</Tex>: the next edge of the twin leaves{' '}
+              <Tex>v</Tex> and goes to the third vertex of the neighbouring face.
+            </p>
+            <p>
+              Seen from outside, in the face <Tex>{String.raw`(v,a,x)`}</Tex> the ray{' '}
+              <Tex>va</Tex> comes before <Tex>vx</Tex> in the counter-clockwise order
+              around <Tex>v</Tex>. In the face <Tex>{String.raw`(v,b,a)`}</Tex> the ray{' '}
+              <Tex>vb</Tex> comes before <Tex>va</Tex>. Both angles are smaller than a
+              half-turn, because they are angles of triangles. So{' '}
+              <Tex>vb</Tex> is reached from <Tex>va</Tex> by turning{' '}
+              <em>clockwise</em> through the neighbouring face.
+            </p>
+            <p>
+              Each step therefore crosses one face and moves to the next outgoing
+              half-edge of <Tex>v</Tex>, always in the same sense. The set of outgoing
+              half-edges of <Tex>v</Tex> is finite and the map{' '}
+              <Tex>{String.raw`e\mapsto e.\mathrm{twin}.\mathrm{next}`}</Tex> is
+              injective on it (it is a composition of two bijections of the set of all
+              half-edges, and it preserves the origin), so repeating it returns to the
+              start: the orbit is one cycle, and its length is the degree of{' '}
+              <Tex>v</Tex>. That this cycle contains <em>all</em> the outgoing
+              half-edges is the connectedness of the faces around a vertex of a convex
+              polytope, which we use without proof. ∎
+            </p>
+          </Proof>
+        }
       >
-        <h3>Polyhedral representation</h3>
         <p>
-          The current hull can be represented through its vertices,
-          edges and faces, together with adjacency relationships between
-          neighboring faces.
-        </p>
-
-        <h3>Conflict graph</h3>
-        <p>
-          During incremental construction, unprocessed points may lie
-          outside the current hull. A point conflicts with a face when
-          that face is visible from the point.
+          The hull is a closed triangulated surface. De Berg et al. store it in a
+          doubly-connected edge list <Cite id="deBerg2008" locator="§11.2" />, and
+          Sacks describes the same idea as a boundary representation in which an edge
+          has a tail, a twin, a next edge and a facet{' '}
+          <Cite id="sacks" locator="Boundary representation" />. This site uses the{' '}
+          <em>half-edge</em> form of it, in the module the algorithm itself uses for
+          the tetrahedron, the insertion and the snapshots.
         </p>
 
         <p>
-          The conflict graph represents these relationships between
-          unprocessed points and faces. It allows the algorithm to
-          maintain information about which faces may be affected by
-          future insertions.
+          Every undirected edge is split into two directed <em>half-edges</em>, one
+          for each face that contains it. A half-edge <Tex>e</Tex> stores its{' '}
+          <code>origin</code> vertex, its <code>face</code>, and three pointers:{' '}
+          <code>next</code> and <code>prev</code> (the following and preceding
+          half-edge in the same face, counter-clockwise seen from outside) and{' '}
+          <code>twin</code> (the opposite half-edge, in the neighbouring face). The
+          destination is not stored: it is <code>e.next.origin</code>. A vertex keeps one
+          outgoing half-edge and a face keeps one of its own.
+        </p>
+
+        <Tex display>{String.raw`e.\mathrm{twin}.\mathrm{twin}=e,\qquad e.\mathrm{next}^3=e,\qquad e.\mathrm{next}.\mathrm{origin}=e.\mathrm{twin}.\mathrm{origin}.`}</Tex>
+
+        <p>
+          Those three identities are checked by a test on all 84 half-edges of the
+          hull in the figure (16 vertices, 42 edges, 28 faces), and building the mesh
+          fails if any half-edge lacks a twin, which is the combinatorial meaning of
+          “closed”. Since every half-edge has exactly one origin, the degrees add up to
+          the number of half-edges: <Tex>{String.raw`\sum_v \deg v = 84 = 2E`}</Tex>.
+          The degrees in this hull range from 3 (<code>p3</code>, <code>p16</code>) to
+          9 (<code>p7</code>, <code>p18</code>).
+        </p>
+
+        <p>
+          Walking around a vertex is the operation behind the horizon of the
+          previous section. In the figure, switch to <em>Vertex</em> with{' '}
+          <code>p4</code>: it is a horizon vertex of the reference <Tex>q</Tex>, and
+          the star shows that three of its four faces are visible and one is not. The
+          degree of the inserted point is also the number of faces its insertion
+          creates, which the analysis uses.
         </p>
       </ConceptSection>
     </article>

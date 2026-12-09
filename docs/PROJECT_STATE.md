@@ -107,3 +107,16 @@ Q1 idioma de la UI · Q2 alcance de edición de puntos · Q3 profundidad de la d
 - Riesgos corregidos: #1 (lockfile) era falso, #2, #3, #4, #5, #6, #7 resueltos. #8 UI en inglés: ThemeToggle y Home hechos; revisar el resto en F2.
 - Deuda nueva: (a) Foundations y Algorithm usan clases sin CSS (page-header, section-index, foundations-page, concept-content, section-number) → F2; (b) la insignia "Cited: de Berg et al., ch. 11" de Home no usa clave de references.js → migrar a Cite en F2; (c) al navegar sin ?s= se conserva el scroll de la página anterior; (d) chunk obsoleto tras un despliegue falla al navegar a una ruta lazy → error boundary en F8; (e) cabecera doble th colSpan/scope=colgroup en la tabla de Home → auditoría de accesibilidad en F8; (f) `.home-table td:nth-child(5)` asume 8 columnas; (g) el Laboratory no lee la semilla de la URL (el botón "View in 3D" asume los valores por defecto 30/42); (h) README sigue siendo la plantilla de Vite (F6).
 - Historial de fases: F1 | Hecha | 2026-12-07 | Repo/CI, shell, code splitting, Home (hero SVG B).
+
+## Cierre de F2a (2026-12-09)
+
+- Estado: F2a hecha (infraestructura + auditoría + secciones 01–04). F2b pendiente: horizonte, half-edge, cotas (Teorema 11.1), predicados.
+- Edición del libro: 3ª ed. (Springer 2008, ISBN 978-3-540-77973-5). El nombre de archivo "…2e…" es erróneo.
+- Nuevo: `src/content/references.js` (+`formatCitation`), `components/ui/{Tex,Cite,StatusBadge,statusLabels,Callout,Figure,Proof}`, `ConceptSection` con props `status/why/aside/wide`, `styles/{content,foundations,figures}.css`.
+- Foundations: módulos puros `hull2d`, `insert2d`, `orientation3d`, `visibility3d`, `figureGrid`; figuras 1.1–4.1 (`HullVisibilityFigure` admite `showHorizon`). Ids: convex-hull, incremental-2d, orientation, visibility, horizon, data-structures.
+- Convención verificada por test sobre hulls reales: positivo = exterior = visible (orient3d < 0 para los demás vértices de cada cara).
+- Hull de referencia de la figura 4.1: n=30, semilla 42, 16 vértices, 28 caras; q = centroide + 2·(1,0,0) ve 7 caras.
+- Tests: 56 en foundations/sectionLinks en verde; suite completa pendiente de ejecutar.
+- Pendiente: (a) afirmar/verificar que el 3D no fusiona caras coplanares (F3.5); (b) Sacks vs de Berg en el caso coplanar (F3.5, Mulzer); (c) contigüidad de la región visible: [Citado], demostrar en F4; (d) Bibliography debe usar las claves de references.js como ids (F6); (e) secciones 05 y 06 con texto antiguo; (f) revisión móvil/táctil de las figuras; (g) Algorithm.jsx con marcado a mano (F3).
+- Lecciones: `<output>` tiene rol status; grid sin columnas desborda (usar minmax(0,1fr)); sticky solo con ≥900 px de alto.
+- Historial: F2a | Hecha | 2026-12-09 | Infraestructura KaTeX/citas, auditoría, secciones 01–04 con figuras.

@@ -461,3 +461,290 @@
     outline: 2px solid var(--color-focus-ring);
     outline-offset: 2px;
 }
+
+/* Fig. 5.1: horizon walk */
+.fig-vis-horizon.is-active {
+    stroke: var(--color-geometry-selected);
+    stroke-width: 6px;
+}
+
+.fig-vis-arrow {
+    fill: var(--color-geometry-horizon);
+}
+
+.fig-vis-arrow.is-active {
+    fill: var(--color-geometry-selected);
+}
+
+.fig-vis-edgenum {
+    fill: var(--color-text-primary);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    paint-order: stroke;
+    stroke: var(--color-background);
+    stroke-width: 3px;
+    pointer-events: none;
+    user-select: none;
+}
+
+.fig-vis-edgenum.is-active {
+    font-weight: var(--font-weight-semibold);
+    font-size: 13px;
+}
+
+.fig-ring {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.fig-ring-spoke {
+    stroke: var(--color-geometry-inactive);
+    stroke-width: 1px;
+    stroke-dasharray: 2 3;
+}
+
+.fig-ring-edge {
+    stroke: var(--color-geometry-horizon);
+    stroke-width: 2.5px;
+    stroke-linecap: round;
+    pointer-events: none;
+}
+
+.fig-ring-edge.is-active {
+    stroke: var(--color-geometry-selected);
+    stroke-width: 5px;
+}
+
+.fig-ring-hit {
+    stroke: transparent;
+    stroke-width: 14px;
+    cursor: pointer;
+}
+
+.fig-ring-node {
+    fill: var(--color-surface-raised);
+    stroke: var(--color-geometry-horizon);
+    stroke-width: 1.5px;
+}
+
+.fig-ring-node.is-active {
+    stroke: var(--color-geometry-selected);
+    stroke-width: 3px;
+}
+
+.fig-ring-text {
+    fill: var(--color-text-primary);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    user-select: none;
+}
+
+.fig-table-scroll {
+    overflow-x: auto;
+}
+
+.fig-table.fig-table--cycle th,
+.fig-table.fig-table--cycle td,
+.fig-table.fig-table--cycle td:nth-child(2),
+.fig-table.fig-table--cycle th:nth-child(2) {
+    text-align: left;
+    white-space: nowrap;
+}
+
+.fig-table--cycle tbody tr {
+    cursor: pointer;
+}
+
+.fig-table tr.is-active td {
+    background: var(--color-surface-secondary);
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-semibold);
+}
+
+.fig-table tr.is-active td:first-child {
+    box-shadow: inset 3px 0 0 var(--color-geometry-selected);
+}
+
+.fig-row-button {
+    padding: 0 var(--space-1);
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.fig-row-button:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+}
+
+/* Fig. 6.1: half-edge structure */
+.fig-he-face {
+    fill: var(--color-geometry-hull);
+    fill-opacity: 0.08;
+    stroke: var(--color-geometry-inactive);
+    stroke-width: 1px;
+    stroke-linejoin: round;
+    cursor: pointer;
+}
+
+.fig-he-face.is-star {
+    fill: var(--color-geometry-horizon);
+    fill-opacity: 0.25;
+}
+
+.fig-he-face.is-twin {
+    fill: var(--color-geometry-visible);
+    fill-opacity: 0.4;
+    stroke: var(--color-text-primary);
+    stroke-width: 1.6px;
+    stroke-dasharray: 4 3;
+}
+
+.fig-he-face.is-active {
+    fill: var(--color-geometry-selected);
+    fill-opacity: 0.45;
+    stroke: var(--color-text-primary);
+    stroke-width: 1.6px;
+    stroke-dasharray: none;
+}
+
+.fig-he-main {
+    fill: var(--color-geometry-selected);
+    fill-opacity: 0.3;
+    stroke: var(--color-text-primary);
+    stroke-width: 1.6px;
+    stroke-linejoin: round;
+}
+
+.fig-he-nb {
+    fill: var(--color-geometry-hull);
+    fill-opacity: 0.08;
+    stroke: var(--color-geometry-inactive);
+    stroke-width: 1px;
+    stroke-linejoin: round;
+}
+
+.fig-he-nb.is-star {
+    fill: var(--color-geometry-horizon);
+    fill-opacity: 0.2;
+}
+
+.fig-he-nb.is-current {
+    fill: var(--color-geometry-selected);
+    fill-opacity: 0.4;
+    stroke: var(--color-text-primary);
+}
+
+.fig-he-nb.is-twin {
+    fill: var(--color-geometry-visible);
+    fill-opacity: 0.35;
+    stroke: var(--color-text-primary);
+    stroke-dasharray: 4 3;
+}
+
+.fig-he-edge {
+    stroke: var(--color-geometry-horizon);
+    stroke-width: 2px;
+    stroke-linecap: round;
+    pointer-events: none;
+}
+
+.fig-he-edge.is-active {
+    stroke: var(--color-geometry-selected);
+    stroke-width: 4px;
+}
+
+.fig-he-edge.role-next {
+    stroke-dasharray: none;
+}
+
+.fig-he-edge.role-prev {
+    stroke-dasharray: 7 4;
+}
+
+.fig-he-edge.role-twin {
+    stroke-dasharray: 1 5;
+    stroke-linecap: round;
+}
+
+.fig-he-origin {
+    fill: var(--color-geometry-selected);
+    stroke: var(--color-background);
+    stroke-width: 1.5px;
+    pointer-events: none;
+}
+
+.fig-he-tag,
+.fig-he-vlabel {
+    fill: var(--color-text-primary);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    paint-order: stroke;
+    stroke: var(--color-background);
+    stroke-width: 3px;
+    pointer-events: none;
+    user-select: none;
+}
+
+.fig-he-vlabel {
+    fill: var(--color-text-muted);
+}
+
+.figure-button[aria-pressed='true'] {
+    background: var(--color-surface-hover);
+    border-color: var(--color-border-strong);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* Enlarged figure (dialog in a portal on document.body) */
+.figure-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: var(--space-2);
+}
+
+.figure-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-overlay);
+    background: color-mix(in srgb, var(--color-background) 78%, transparent);
+}
+
+.figure.is-enlarged {
+    position: fixed;
+    inset: var(--space-4);
+    z-index: var(--z-modal);
+    box-sizing: border-box;
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+    padding: var(--space-4);
+    overflow: auto;
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border-strong);
+    border-radius: var(--radius-lg);
+}
+
+.figure.is-enlarged .fig-vis svg {
+    max-height: calc(100vh - 260px);
+}
+
+@media (min-width: 900px) {
+    .figure.is-enlarged .fig-vis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+    }
+}
+
+@media (max-width: 759px) {
+    .figure.is-enlarged {
+        inset: var(--space-2);
+        padding: var(--space-3);
+    }
+}
