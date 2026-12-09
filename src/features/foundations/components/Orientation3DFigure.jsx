@@ -7,6 +7,7 @@ import {
 } from '../orientation3d.js'
 import { orientationStrings as s } from '../strings.js'
 import '../../../styles/figures.css'
+import FigureSlider from './FigureSlider.jsx'
 
 const W = 360
 const H = 320
@@ -43,25 +44,6 @@ function headPoints(p0, p1, at, len = 9, half = 4.5) {
         `${bx - uy * half},${by + ux * half}`,
         `${bx + uy * half},${by - ux * half}`,
     ].join(' ')
-}
-
-function Slider({ label, aria, value, min, max, step = 1, text, valueText, onChange }) {
-    return (
-        <label className="fig3d-slider">
-            <span>{label}</span>
-            <input
-                type="range"
-                min={min}
-                max={max}
-                step={step}
-                value={value}
-                aria-valuetext={valueText}
-                aria-label={aria}
-                onChange={(e) => onChange(Number(e.target.value))}
-            />
-            <span className="fig3d-slider-value" aria-hidden="true">{text ?? value}</span>
-        </label>
-    )
 }
 
 function Orientation3DFigure() {
@@ -121,13 +103,13 @@ function Orientation3DFigure() {
             controls={
                 <>
                     <div className="fig3d-sliders">
-                        <Slider label="x" aria="q x coordinate" value={q.x} min={-2} max={8}
+                        <FigureSlider label="x" aria="q x coordinate" value={q.x} min={-2} max={8}
                             onChange={(x) => setQ({ ...q, x })} />
-                        <Slider label="y" aria="q y coordinate" value={q.y} min={-2} max={8}
+                        <FigureSlider label="y" aria="q y coordinate" value={q.y} min={-2} max={8}
                             onChange={(y) => setQ({ ...q, y })} />
-                        <Slider label="z" aria="q z coordinate" value={q.z} min={-5} max={5}
+                        <FigureSlider label="z" aria="q z coordinate" value={q.z} min={-5} max={5}
                             onChange={(z) => setQ({ ...q, z })} />
-                        <Slider label="az" aria="view rotation" value={azimuth} min={0} max={355}
+                        <FigureSlider label="az" aria="view rotation" value={azimuth} min={0} max={355}
                             step={5} text={`${azimuth}\u00b0`} valueText={`${azimuth} degrees`} onChange={setAzimuth} />
                     </div>
                     <div className="fig3d-actions">

@@ -59,3 +59,28 @@ export const orientationStrings = {
         `${azimuth} degrees. Point q at (${q.x}, ${q.y}, ${q.z}) is on the ` +
         `${side === 'zero' ? 'plane itself' : `${side} side`}; orient is ${value}.`,
 }
+
+export const visibilityStrings = {
+    label: 'Fig. 4.1',
+    caption:
+        'The hull of 30 random points (seed 42: 16 vertices, 28 faces) and a point q outside it. ' +
+        'Above, an orbit view: the faces q sees, those with orient(a, b, c, q) > 0, are filled and ' +
+        'the others are faint and dashed; drag to rotate. Below, what a camera placed at q sees: ' +
+        'exactly the filled faces. If q is inside the hull it sees no face.',
+    qHint: 'Position of q around the center of the hull: azimuth, elevation, distance.',
+    inspect: 'Inspect face',
+    none: 'None',
+    reset: 'Reset',
+    fromQ: 'View from q',
+    nothing: 'q is inside the hull: it sees no face',
+    visible: 'visible',
+    hidden: 'not visible',
+    orbitLabel: ({ k, total, q }) =>
+        `Orbit view of the 16-vertex hull of 30 random points. The point q at ` +
+        `(${q.x.toFixed(2)}, ${q.y.toFixed(2)}, ${q.z.toFixed(2)}) sees ${k} of ${total} faces. ` +
+        `Drag, or use the arrow keys, to rotate the view.`,
+    fromQLabel: (k) =>
+        k === 0
+            ? 'View from q: q is inside the hull and sees no face.'
+            : `View from q: the ${k} visible faces as a camera at q sees them.`,
+}

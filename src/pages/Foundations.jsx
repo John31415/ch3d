@@ -9,6 +9,7 @@ import Proof from '../components/ui/Proof.jsx'
 import ConvexCombinationFigure from '../features/foundations/components/ConvexCombinationFigure.jsx'
 import Incremental2DFigure from '../features/foundations/components/Incremental2DFigure.jsx'
 import Orientation3DFigure from '../features/foundations/components/Orientation3DFigure.jsx'
+import HullVisibilityFigure from '../features/foundations/components/HullVisibilityFigure.jsx'
 
 function Foundations() {
   useSectionScroll()
@@ -312,6 +313,7 @@ function Foundations() {
             the faces of the new hull come out non-triangular unless they are merged.
           </>
         }
+        aside={<HullVisibilityFigure />}
       >
         <p>
           Let <Tex>f</Tex> be a face of the current hull with vertices{' '}
@@ -329,6 +331,15 @@ function Foundations() {
         </p>
 
         <Tex display>{String.raw`f \text{ is visible from } p \iff \operatorname{orient}(a,b,c,p) > 0.`}</Tex>
+
+        <p>
+          This is the same statement as “<Tex>q</Tex> sees the front side of{' '}
+          <Tex>f</Tex>”: by the previous section the normal{' '}
+          <Tex>{String.raw`n=(b-a)\times(c-a)`}</Tex> of a hull face points outwards, and{' '}
+          <Tex>{String.raw`n\cdot(q-a)>0`}</Tex> says that <Tex>q</Tex> is on the side
+          it points to. That is why the lower panel of the figure, a camera placed at{' '}
+          <Tex>q</Tex>, shows exactly the visible faces.
+        </p>
 
         <p>
           The inequality is strict. If <Tex>{String.raw`\operatorname{orient}=0`}</Tex>,
