@@ -11,6 +11,7 @@ import Incremental2DFigure from '../features/foundations/components/Incremental2
 import Orientation3DFigure from '../features/foundations/components/Orientation3DFigure.jsx'
 import HullVisibilityFigure from '../features/foundations/components/HullVisibilityFigure.jsx'
 import HalfEdgeFigure from '../features/foundations/components/HalfEdgeFigure.jsx'
+import BoundsFigure from '../features/foundations/components/BoundsFigure.jsx'
 
 function Foundations() {
   useSectionScroll()
@@ -32,6 +33,7 @@ function Foundations() {
         <Link to={sectionPath('/foundations', 'visibility')}>04. Visibility</Link>
         <Link to={sectionPath('/foundations', 'horizon')}>05. Horizon</Link>
         <Link to={sectionPath('/foundations', 'half-edge')}>06. Half-edge Structure</Link>
+        <Link to={sectionPath('/foundations', 'bounds')}>07. Combinatorial Bounds</Link>
       </nav>
 
       <ConceptSection
@@ -561,6 +563,90 @@ function Foundations() {
           the star shows that three of its four faces are visible and one is not. The
           degree of the inserted point is also the number of faces its insertion
           creates, which the analysis uses.
+        </p>
+      </ConceptSection>
+      <ConceptSection
+        id="bounds"
+        number="07"
+        title="Combinatorial Bounds"
+        description="How many vertices, edges and faces a convex polytope can have."
+        status="cited"
+        why={
+          <>
+            These bounds are why a hull is cheap to store and to rebuild: with{' '}
+            <Tex>{String.raw`r`}</Tex> vertices it has fewer than <Tex>{String.raw`6r`}</Tex>{' '}
+            half-edges, whatever the points are. The analysis of the next phase uses
+            exactly this: the degrees of the vertices add up to at most{' '}
+            <Tex>{String.raw`6r-12`}</Tex>, so their average is below 6.
+          </>
+        }
+        wide={
+          <>
+            <BoundsFigure />
+            <Proof title="Proof of Theorem 11.1 (assuming Euler’s formula)">
+              <p>
+                Let <Tex>h</Tex>, <Tex>E</Tex> and <Tex>F</Tex> be the numbers of vertices,
+                edges and facets of a convex polytope. We take Euler’s formula{' '}
+                <Tex>{String.raw`h-E+F=2`}</Tex> as given (it is cited, not proved here).
+                Every facet has at least three edges, and every edge belongs to exactly two
+                facets. Counting the pairs (facet, edge on its boundary) in two ways gives
+              </p>
+              <Tex display>{String.raw`2E=\sum_{f}\#\{\text{edges of }f\}\;\ge\;3F.`}</Tex>
+              <p>
+                From Euler, <Tex>{String.raw`E=h+F-2`}</Tex>. Substituting in{' '}
+                <Tex>{String.raw`2E\ge 3F`}</Tex> gives{' '}
+                <Tex>{String.raw`2h+2F-4\ge 3F`}</Tex>, that is,
+              </p>
+              <Tex display>{String.raw`F\le 2h-4,\qquad E=h+F-2\le 3h-6.`}</Tex>
+              <p>
+                Both are equalities exactly when <Tex>{String.raw`2E=3F`}</Tex>, that is,
+                when every facet has exactly three edges (the polytope is{' '}
+                <em>simplicial</em>): then the inequality used above is an equality and the
+                two bounds follow from Euler as equalities. ∎
+              </p>
+              <p>
+                <strong>Consequence in n.</strong> The vertices of{' '}
+                <Tex>{String.raw`\operatorname{CH}(P)`}</Tex> are points of <Tex>P</Tex>, so{' '}
+                <Tex>{String.raw`h\le n`}</Tex> and the two bounds are monotone in{' '}
+                <Tex>h</Tex>: <Tex>{String.raw`F\le 2n-4`}</Tex> and{' '}
+                <Tex>{String.raw`E\le 3n-6`}</Tex>. This is <Tex>{String.raw`O(n)`}</Tex>{' '}
+                combinatorial complexity, the book’s Corollary 11.2.
+              </p>
+            </Proof>
+          </>
+        }
+      >
+        <p>
+          <strong>Theorem 11.1.</strong> A convex polytope with <Tex>h</Tex> vertices has
+          at most <Tex>{String.raw`3h-6`}</Tex> edges and at most{' '}
+          <Tex>{String.raw`2h-4`}</Tex> facets, and both bounds are exact when every
+          facet is a triangle <Cite id="deBerg2008" locator="Theorem 11.1" />. Sacks
+          states and proves it the same way <Cite id="sacks" locator="Space complexity" />.
+          Both rely on Euler’s formula for polyhedra, which neither proves; it is cited.
+        </p>
+
+        <p>
+          In the book a <em>facet</em> is a maximal set of coplanar points of the
+          boundary, so a facet can have more than three edges. This is why the bounds
+          are inequalities. A cube has <Tex>{String.raw`h=8`}</Tex>,{' '}
+          <Tex>{String.raw`E=12`}</Tex> and <Tex>{String.raw`F=6`}</Tex>: it satisfies
+          Euler (<Tex>{String.raw`8-12+6=2`}</Tex>) and is far from both bounds (18 and 12),
+          because its facets are quadrilaterals. That is a hand example, not a run of this
+          site: the construction here does not merge coplanar faces and treats such inputs
+          as degenerate, as described in the robustness section.
+        </p>
+
+        <p>
+          On random points every face of the hull is a triangle, so every run of the
+          figure is tight: <Tex>{String.raw`F=2h-4`}</Tex> and{' '}
+          <Tex>{String.raw`E=3h-6`}</Tex>. Panel C shows why, with the structure of the
+          previous section: the 84 half-edges of the reference hull are 3 for each of
+          its 28 faces and 2 for each of its 42 edges, and <Tex>{String.raw`3F=2E`}</Tex>{' '}
+          is exactly the statement that both counts give the same number. The runs also
+          show that the bounds in <Tex>n</Tex> are far from tight: for 500 points of the
+          Laboratory’s generator the hull had 74 vertices (seed 42) and 57 (seed 7), against{' '}
+          <Tex>{String.raw`2n-4=996`}</Tex>. That is experimental evidence on that
+          generator only.
         </p>
       </ConceptSection>
     </article>
