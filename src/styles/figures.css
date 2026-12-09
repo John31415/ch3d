@@ -226,3 +226,126 @@
     color: var(--color-text-primary);
     font-weight: var(--font-weight-semibold);
 }
+
+/* 3D orientation figure */
+
+.fig3d-plane {
+    fill: var(--color-geometry-hull);
+    fill-opacity: 0.07;
+    stroke: var(--color-geometry-inactive);
+    stroke-width: 1px;
+    stroke-dasharray: 4 4;
+}
+
+.fig3d-face {
+    fill: var(--color-geometry-hull);
+    fill-opacity: 0.22;
+    stroke: var(--color-geometry-hull);
+    stroke-width: 2px;
+    stroke-linejoin: round;
+}
+
+.fig3d-order {
+    fill: var(--color-geometry-hull);
+}
+
+.fig3d-normal {
+    stroke: var(--color-geometry-horizon);
+    stroke-width: 2px;
+}
+
+.fig3d-normal-head {
+    fill: var(--color-geometry-horizon);
+}
+
+.fig3d-drop {
+    stroke: var(--color-text-muted);
+    stroke-width: 1px;
+    stroke-dasharray: 3 3;
+}
+
+.fig3d-foot {
+    fill: none;
+    stroke: var(--color-text-muted);
+    stroke-width: 1.5px;
+}
+
+.fig3d-q {
+    stroke-linejoin: round;
+}
+
+.fig3d-q.is-positive {
+    fill: var(--color-geometry-visible);
+    stroke: var(--color-background);
+    stroke-width: 1.5px;
+}
+
+.fig3d-q.is-negative {
+    fill: var(--color-surface);
+    stroke: var(--color-text-secondary);
+    stroke-width: 2.5px;
+}
+
+.fig3d-q.is-zero {
+    fill: var(--color-geometry-selected);
+    stroke: var(--color-text-primary);
+    stroke-width: 2.5px;
+}
+
+.fig3d-label,
+.fig3d-qlabel {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    pointer-events: none;
+    user-select: none;
+}
+
+.fig3d-label {
+    fill: var(--color-text-secondary);
+}
+
+.fig3d-qlabel {
+    fill: var(--color-text-primary);
+    font-weight: var(--font-weight-semibold);
+}
+
+.fig3d-sliders {
+    flex: 1 1 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2) var(--space-4);
+}
+
+.fig3d-slider {
+    display: grid;
+    grid-template-columns: 1.4rem minmax(0, 1fr) 2.6rem;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-text-secondary);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+}
+
+.fig3d-slider input {
+    width: 100%;
+    accent-color: var(--color-interactive);
+}
+
+.fig3d-slider-value {
+    color: var(--color-text-primary);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.fig3d-actions {
+    flex: 1 1 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+}
+
+.figure-button[aria-pressed='true'] {
+    border-color: var(--color-interactive);
+    background: var(--color-surface-hover);
+}

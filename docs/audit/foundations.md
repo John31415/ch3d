@@ -20,3 +20,5 @@ Veredictos: **correcta** · **corregir** · **sin fuente** (no está en las fuen
 | 13 | "Para cada arista del horizonte se crea una cara triangular" | de Berg 11.2 líneas 11–13; Sacks (degenerados) | **corregir** | Vale en posición general. De Berg fusiona caras coplanares; esta implementación no (Q4). Decirlo |
 | 14 | "Se representa con vértices, aristas y caras y adyacencias" | de Berg: DCEL; Sacks: half-edge | **corregir** | Demasiado vago. Describir half-edge con `next`, `twin` y `face` |
 | 15 | Definición de conflicto y grafo de conflictos | de Berg 11.2; Sacks | correcta | Se traslada a F3 (Algorithm) |
+| 16 | Sacks: «coplanar con f: si f no contiene p, es visible; la nueva faceta no es un triángulo» frente a de Berg: no visible, se fusionan | de Berg 11.2; Sacks (Degenerate Cases) | **ambigua** | Seguimos de Berg (semiespacio abierto). La redacción de Sacks parece contradecirlo; contrastar con Mulzer (`randinc3d.pdf`) en F3.5 |
+| 17 | Filas 9 y 10 | código `orient3d`; test de convención sobre hulls reales | resueltas | Signo fijado: positivo = exterior = visible (comprobado por test en F2a) |

@@ -8,6 +8,7 @@ import Cite from '../components/ui/Cite.jsx'
 import Proof from '../components/ui/Proof.jsx'
 import ConvexCombinationFigure from '../features/foundations/components/ConvexCombinationFigure.jsx'
 import Incremental2DFigure from '../features/foundations/components/Incremental2DFigure.jsx'
+import Orientation3DFigure from '../features/foundations/components/Orientation3DFigure.jsx'
 
 function Foundations() {
   useSectionScroll()
@@ -25,7 +26,7 @@ function Foundations() {
       <nav className="section-index" aria-label="Foundations sections">
         <Link to={sectionPath('/foundations', 'convex-hull')}>01. Convex Hull</Link>
         <Link to={sectionPath('/foundations', 'incremental-2d')}>02. Incremental in 2D</Link>
-        <Link to={sectionPath('/foundations', 'representation')}>03. 3D Representation</Link>
+        <Link to={sectionPath('/foundations', 'orientation')}>03. Orientation</Link>
         <Link to={sectionPath('/foundations', 'visibility')}>04. Visibility</Link>
         <Link to={sectionPath('/foundations', 'horizon')}>05. Horizon</Link>
         <Link to={sectionPath('/foundations', 'data-structures')}>06. Data Structures</Link>
@@ -204,31 +205,97 @@ function Foundations() {
       </ConceptSection>
 
       <ConceptSection
-        id="representation"
+        id="orientation"
         number="03"
-        title="Three-dimensional Representation"
-        description="The geometric primitives used to represent and manipulate the hull."
+        title="Orientation and Oriented Planes"
+        description="One number, computed from four points, that the whole algorithm rests on."
+        status="proved"
+        why={
+          <>
+            Every geometric decision of the algorithm (is this face visible from the
+            new point, does that point conflict with this face) is the sign of one
+            determinant. Understanding what the sign means, and what happens when it
+            is zero, is understanding what the algorithm can and cannot decide.
+          </>
+        }
+        aside={<Orientation3DFigure />}
+        wide={
+          <>
+            <Proof title="Proof of the sign rule">
+              <p>
+                Let <Tex>{String.raw`n=(b-a)\times(c-a)`}</Tex>. It is non-zero because{' '}
+                <Tex>a,b,c</Tex> are not collinear (a cross product vanishes only for
+                parallel vectors). The set{' '}
+                <Tex>{String.raw`\pi=\{p : n\cdot(p-a)=0\}`}</Tex> is a plane through{' '}
+                <Tex>a</Tex>; it contains <Tex>b</Tex> and <Tex>c</Tex> because{' '}
+                <Tex>n</Tex> is perpendicular to <Tex>b-a</Tex> and <Tex>c-a</Tex>. Three
+                non-collinear points lie on exactly one plane, so <Tex>{String.raw`\pi`}</Tex>{' '}
+                is the plane through <Tex>a,b,c</Tex>. Hence{' '}
+                <Tex>{String.raw`\operatorname{orient}(a,b,c,p)=n\cdot(p-a)`}</Tex> is{' '}
+                <Tex>0</Tex> exactly when <Tex>p\in\pi</Tex>.
+              </p>
+              <p>
+                For the sign, let{' '}
+                <Tex>{String.raw`d(p)=n\cdot(p-a)/\lVert n\rVert`}</Tex> be the signed
+                distance from <Tex>p</Tex> to <Tex>{String.raw`\pi`}</Tex>, measured along{' '}
+                <Tex>n</Tex>. Then{' '}
+                <Tex>{String.raw`\operatorname{orient}(a,b,c,p)=\lVert n\rVert\, d(p)`}</Tex>{' '}
+                with <Tex>{String.raw`\lVert n\rVert>0`}</Tex>, so the two have the same
+                sign: positive exactly when <Tex>p</Tex> lies strictly on the side{' '}
+                <Tex>n</Tex> points to, negative exactly on the other side. Swapping{' '}
+                <Tex>b</Tex> and <Tex>c</Tex> changes <Tex>n</Tex> into{' '}
+                <Tex>{String.raw`-n`}</Tex>, so it reverses every sign. ∎
+              </p>
+            </Proof>
+
+            <p>
+              <strong>Magnitude.</strong> The triple product is the volume of the
+              parallelepiped spanned by the three vectors, and the tetrahedron{' '}
+              <Tex>abcp</Tex> is a sixth of it, so{' '}
+              <Tex>{String.raw`\lvert\operatorname{orient}\rvert/6`}</Tex> is its volume.
+              This is a standard fact that we use without proof; the figure shows it
+              as a readout.
+            </p>
+
+            <p>
+              <strong>Exactness.</strong> If all coordinates are integers with absolute
+              value at most <Tex>{String.raw`2^{15}`}</Tex>, every intermediate value in
+              the computation of <code>orient3d</code> is an integer of absolute value
+              below <Tex>{String.raw`2^{51}`}</Tex>, so double-precision arithmetic is
+              exact and so is the sign. With arbitrary real coordinates, such as the
+              random points of the Laboratory, it is not: rounding can give the wrong
+              sign for nearly coplanar points. The code computes a plain
+              floating-point determinant with no tolerance; what that implies, and
+              how to handle it, is the subject of the robustness section.
+            </p>
+          </>
+        }
       >
-        <h3>Points and vectors</h3>
         <p>
-          A point in three-dimensional space is represented by coordinates
-          (x, y, z). Differences between points define vectors.
+          Let <Tex>a,b,c</Tex> be three non-collinear points. The vector{' '}
+          <Tex>{String.raw`n=(b-a)\times(c-a)`}</Tex> is perpendicular to the plane
+          through them, and by the right-hand rule the path{' '}
+          <Tex>{String.raw`a\to b\to c`}</Tex> turns counter-clockwise when seen from
+          the side <Tex>n</Tex> points to. The plane together with this choice of{' '}
+          <Tex>n</Tex> is the <em>oriented plane</em> <Tex>(a,b,c)</Tex>; swapping two
+          of the points reverses it.
         </p>
 
-        <h3>Cross product</h3>
-        <p>
-          Given two vectors u and v, their cross product produces a vector
-          perpendicular to both. Its direction determines an orientation
-          according to the right-hand rule.
-        </p>
+        <Tex display>{String.raw`\begin{aligned}\operatorname{orient}(a,b,c,p)&=\bigl((b-a)\times(c-a)\bigr)\cdot(p-a)\\&=\det\bigl(b-a,\;c-a,\;p-a\bigr)\end{aligned}`}</Tex>
 
-        <Tex display>{String.raw`\mathbf{n} = \mathbf{u} \times \mathbf{v}`}</Tex>
+        <ul>
+          <li><Tex>{String.raw`\operatorname{orient}>0`}</Tex>: <Tex>p</Tex> is on the positive side, where <Tex>n</Tex> points.</li>
+          <li><Tex>{String.raw`\operatorname{orient}<0`}</Tex>: <Tex>p</Tex> is on the negative side.</li>
+          <li><Tex>{String.raw`\operatorname{orient}=0`}</Tex>: <Tex>p</Tex> lies in the plane.</li>
+        </ul>
 
-        <h3>Oriented planes</h3>
         <p>
-          Three non-collinear points define a plane. Their ordering
-          determines the orientation of that plane and therefore which
-          side is considered positive or negative.
+          The algorithm stores every face counter-clockwise as seen from outside{' '}
+          <Cite id="deBerg2008" locator="§11.2" />, so <Tex>n</Tex> points outwards
+          and <em>positive means outside</em>. This is also the convention of the
+          code (<code>orient3d &gt; 0</code>), and a test of this site checks it on
+          real hulls: every other vertex lies on the negative side of every face.
+          The next section turns it into the definition of visibility.
         </p>
       </ConceptSection>
 
@@ -237,29 +304,49 @@ function Foundations() {
         number="04"
         title="Visibility"
         description="Determining which faces of the current hull can be seen from an external point."
+        status="cited"
+        why={
+          <>
+            The strict inequality is a design decision with consequences: a point in
+            the plane of a face does not see it, and that single case is what makes
+            the faces of the new hull come out non-triangular unless they are merged.
+          </>
+        }
       >
         <p>
-          A face is visible from a point when that point lies strictly
-          on the exterior side of the plane supporting the face, according
-          to the face's orientation.
+          Let <Tex>f</Tex> be a face of the current hull with vertices{' '}
+          <Tex>a,b,c</Tex> counter-clockwise seen from outside, and{' '}
+          <Tex>{String.raw`h_f`}</Tex> its plane. By convexity the hull lies in one
+          closed half-space of <Tex>{String.raw`h_f`}</Tex>. The face <Tex>f</Tex> is{' '}
+          <em>visible</em> from a point <Tex>p</Tex> when <Tex>p</Tex> lies in the
+          open half-space on the other side of <Tex>{String.raw`h_f`}</Tex>{' '}
+          <Cite id="deBerg2008" locator="§11.2" />.
         </p>
 
         <p>
-          For a triangular face (a, b, c) and a point p, visibility can
-          be determined using the orientation determinant:
+          With the convention of the previous section, that open half-space is the
+          positive one:
         </p>
 
-        <Tex display>{String.raw`\operatorname{orient}(a,b,c,p) = \det\bigl(b-a,\; c-a,\; p-a\bigr) = \bigl((b-a)\times(c-a)\bigr)\cdot(p-a)`}</Tex>
+        <Tex display>{String.raw`f \text{ is visible from } p \iff \operatorname{orient}(a,b,c,p) > 0.`}</Tex>
 
         <p>
-          The sign indicates on which side of the oriented plane the
-          point lies. The interpretation of positive and negative signs
-          depends on the chosen orientation convention.
+          The inequality is strict. If <Tex>{String.raw`\operatorname{orient}=0`}</Tex>,
+          the point lies in the plane of <Tex>f</Tex> and does not see it. Then the
+          new triangles through that point are coplanar with <Tex>f</Tex>: de Berg et
+          al. merge them into one facet{' '}
+          <Cite id="deBerg2008" locator="§11.2, lines 12–13" />, and Sacks’s slides
+          discuss the same case and also end with a non-triangular facet{' '}
+          <Cite id="sacks" locator="Degenerate cases" />. In this site, <code>isVisibleFrom</code>{' '}
+          uses the strict inequality; what the construction does in the coplanar case
+          is examined in the robustness section.
         </p>
 
         <p>
-          This predicate is central to identifying the faces that must
-          be removed during an incremental insertion.
+          For a point outside the hull, the visible faces form a connected region
+          whose boundary is a closed curve of edges, the horizon (next section). The
+          book states this without proof, so it is cited here, not proved{' '}
+          <Cite id="deBerg2008" locator="§11.2" />.
         </p>
       </ConceptSection>
 

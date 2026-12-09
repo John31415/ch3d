@@ -36,3 +36,26 @@ export const incrementalStrings = {
     tableLabel: 'Visibility value of each polygon edge with respect to q',
     keysHint: 'Arrow keys move it.',
 }
+
+export const orientationStrings = {
+    label: 'Fig. 3.1',
+    caption:
+        'Oriented plane through a, b, c and a point q. Seen from the side the normal n points ' +
+        'to, a → b → c turns counter-clockwise. The determinant of the rows b − a, c − a, ' +
+        'q − a is orient(a, b, c, q): its sign tells on which side of the plane q lies, and ' +
+        'it is 0 exactly when q is on the plane. Swap b and c to reverse the orientation. ' +
+        'All coordinates are integers, so every value is exact.',
+    positive: 'positive side (where n points)',
+    negative: 'negative side',
+    zero: 'on the plane (coplanar)',
+    above: 'Above plane',
+    onPlane: 'On plane',
+    below: 'Below plane',
+    swap: 'Swap b and c',
+    edgeOn: 'Edge-on view',
+    reset: 'Reset',
+    describe: ({ azimuth, edgeOn, q, side, value }) =>
+        `Triangle a, b, c in the plane z = 0, ${edgeOn ? 'edge-on' : 'oblique'} view rotated ` +
+        `${azimuth} degrees. Point q at (${q.x}, ${q.y}, ${q.z}) is on the ` +
+        `${side === 'zero' ? 'plane itself' : `${side} side`}; orient is ${value}.`,
+}

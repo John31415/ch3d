@@ -76,7 +76,12 @@
 
 .foundations-page .concept-text {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     row-gap: var(--space-3);
+    min-width: 0;
+}
+
+.foundations-page .concept-content {
     min-width: 0;
 }
 
@@ -105,11 +110,6 @@
         align-items: start;
     }
 
-    .foundations-page .concept-aside {
-        position: sticky;
-        top: calc(var(--topbar-height) + var(--space-4));
-    }
-
     .foundations-page .concept-aside .fig-label {
         font-size: 17px;
     }
@@ -129,5 +129,19 @@
 
     .foundations-page .concept-aside .fig-point-dot {
         r: 8px;
+    }
+}
+
+/* Hard guarantee: nothing inside the main block can paint over what follows. */
+.foundations-page .concept-main {
+    overflow: clip;
+}
+
+/* The figure follows the reading only when it fits in the viewport;
+   otherwise it scrolls with the text. */
+@media (min-width: 1280px) and (min-height: 900px) {
+    .foundations-page .concept-aside {
+        position: sticky;
+        top: calc(var(--topbar-height) + var(--space-4));
     }
 }
