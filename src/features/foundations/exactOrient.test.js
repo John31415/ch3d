@@ -1,8 +1,11 @@
 import { describe, it } from 'vitest'
 import assert from 'node:assert/strict'
-import { exactOrientSign, probe, failureRate, FIXED_FACE } from './exactOrient.js'
 import { orient3d } from '../../algorithms/geometry/orientation.js'
 import { createSeededRandom } from '../../algorithms/geometry/pointCloud.js'
+import {
+    exactOrientSign, probe, failureRate, FIXED_FACE,
+    MISS_ZERO, MISS_COPLANAR, MISS_OPPOSITE, compare,
+} from './exactOrient.js'
 
 const P = (x, y, z) => ({ x, y, z })
 
@@ -55,5 +58,25 @@ describe('failureRate', () => {
 
     it('is deterministic for a given seed', () => {
         assert.deepEqual(failureRate(50, 500, 3), failureRate(50, 500, 3))
+    })
+})
+
+describe('measured examples', () => {
+    it('MISS_ZERO: exact +1, float 0', () => {
+        const r = compare(MISS_ZERO)
+        assert.equal(r.exact, 1)
+        assert.equal(r.float, 0)
+    })
+
+    it('MISS_COPLANAR: exact 0, float not 0', () => {
+        const r = compare(MISS_COPLANAR)
+        assert.equal(r.exact, 0)
+        assert.ok(r.float !== 0)
+    })
+
+    it('MISS_OPPOSITE: exact and float have opposite signs, both non-zero', () => {
+        const r = compare(MISS_OPPOSITE)
+        assert.equal(r.exact, -1)
+        assert.equal(r.float, 1)
     })
 })

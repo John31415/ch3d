@@ -80,3 +80,40 @@ export function failureRate(k, trials, seed) {
     }
     return { k, trials, mismatches, floatZero, opposite, rate: mismatches / trials }
 }
+
+const pt3 = ([x, y, z]) => ({ x, y, z })
+
+const BASE_ZERO_X = 1.54179121149355
+const BASE_COPLANAR_X = 1.1144472556020162
+
+export const MISS_ZERO = {
+    label: 'Off the plane, seen as coplanar',
+    a: pt3([0.0037069320678710938, 0.18297100067138672, 0.028349876403808594]),
+    b: pt3([0.9842510223388672, 0.32971763610839844, 0.7206745147705078]),
+    c: pt3([0.8654088973999023, 0.09385204315185547, 0.2506084442138672]),
+    p: pt3([BASE_ZERO_X + 2 ** -52, 0.23973806774333473, 0.8072555545362763]),
+}
+
+export const MISS_COPLANAR = {
+    label: 'On the plane, given a sign',
+    a: pt3([0.26671504974365234, 0.34002685546875, 0.3052253723144531]),
+    b: pt3([0.7370977401733398, 0.6406240463256836, 0.3771829605102539]),
+    c: pt3([0.8023977279663086, 0.6868314743041992, 0.015712738037109375]),
+    p: pt3([BASE_COPLANAR_X, 0.8862014016462891, 0.06716130843977353]),
+}
+
+export const MISS_OPPOSITE = {
+    label: 'Opposite sign',
+    a: pt3([0.63120269775390625, 0.07425117492675781, 0.7679080963134766]),
+    b: pt3([0.9875669479370117, 0.34442996978759766, 0.47570133209228516]),
+    c: pt3([0.04688739776611328, 0.55938720703125, 0.1514129638671875]),
+    p: pt3([0.08641579708285474, 0.5438651029145309, 0.17270025507537712]),
+}
+
+// Floating-point sign against the exact one for any face {a, b, c, p}.
+export function compare(face) {
+    const exact = exactOrientSign(face.a, face.b, face.c, face.p)
+    const value = orient3d(face.a, face.b, face.c, face.p)
+    const float = Math.sign(value)
+    return { value, float, exact, agree: float === exact }
+}
