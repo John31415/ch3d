@@ -120,3 +120,14 @@ Q1 idioma de la UI · Q2 alcance de edición de puntos · Q3 profundidad de la d
 - Pendiente: (a) afirmar/verificar que el 3D no fusiona caras coplanares (F3.5); (b) Sacks vs de Berg en el caso coplanar (F3.5, Mulzer); (c) contigüidad de la región visible: [Citado], demostrar en F4; (d) Bibliography debe usar las claves de references.js como ids (F6); (e) secciones 05 y 06 con texto antiguo; (f) revisión móvil/táctil de las figuras; (g) Algorithm.jsx con marcado a mano (F3).
 - Lecciones: `<output>` tiene rol status; grid sin columnas desborda (usar minmax(0,1fr)); sticky solo con ≥900 px de alto.
 - Historial: F2a | Hecha | 2026-12-09 | Infraestructura KaTeX/citas, auditoría, secciones 01–04 con figuras.
+
+## Cierre de F2b (2026-12-09)
+
+- Estado: F2 hecha (F2a + F2b). Secciones 01–08 de Foundations con figuras 1.1–8.1.
+- Tests: 78 archivos, 566 tests en verde (suite completa, 165 s). ESLint limpio. Build OK (Foundations 362 kB / 108 kB gzip).
+- Nuevo: horizonCycle, horizonRing, halfEdgeMesh, halfEdgeLayout, boundsData, doubleCount, exactOrient, degeneracyData (módulos puros con test); componentes HullVisibilityFigure(showHorizon), HalfEdgeFigure, BoundsFigure, PredicateFigure; Figure con Enlarge (portal); fitScale/hullRadius.
+- Ids: horizon, half-edge, bounds, predicates (data-structures renombrado).
+- HALLAZGO: Q4 no se cumple. Solo se detecta la degeneración global. Cubo → 12 triángulos/8 vértices; punto sobre cara/arista → salida dependiente del orden (F6V5/F4V4); predicado sin tolerancia falla desde k≈48 (0,10 %), 4,55 % en k=52 (semilla 1). Todo en docs/audit/foundations.md filas 24–26. Decidir en F3.5: detectar y avisar, o documentar como comportamiento definido.
+- Pendiente: (a) Cite en la insignia de Home; (b) revisión táctil; (c) ids de marcadores SVG globales; (d) contigüidad de la región visible y ciclo completo de salientes (demostrar en F4); (e) peso del chunk Foundations en F8.
+- Lecciones: literales de malla 2^-20 con 17 dígitos; heredoc en /tmp para scripts con "!"; validar el comparador antes de medir.
+- Historial: F2b | Hecha | 2026-12-09 | Secciones 05–08, figuras 5.1–8.1, Enlarge, mediciones del predicado.
