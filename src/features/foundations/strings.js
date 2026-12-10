@@ -163,3 +163,38 @@ export const boundsStrings = {
     zoom: 'Zoom to measured values',
     zoomHint: '2n\u22124 and 3n\u22126 are above this range.',
 }
+
+export const predicateStrings = {
+    label: 'Fig. 8.1',
+    caption:
+        'What the plain floating-point predicate does. Panel A compares orient3d with the exact sign ' +
+        '(computed with integers, from the same doubles) on four faces found by measurement: one ' +
+        'where they agree and three where they do not. Panel B measures, for points moved a distance ' +
+        '2^-k off the plane of a random face, how often the two signs differ. Panel C lists what ' +
+        'the algorithm returns on degenerate inputs. Everything here is experimental evidence: one ' +
+        'generator, one pattern of perturbation, a fixed seed. It proves nothing in general.',
+    exampleLabel: 'Example',
+    examples: {
+        control: 'Control: both signs agree',
+        zero: 'Off the plane, seen as coplanar',
+        coplanar: 'On the plane, given a sign',
+        opposite: 'Opposite sign',
+    },
+    coordsLabel: 'Coordinates of the face a, b, c and of the point p',
+    measure: 'Measure k = 40 to 52',
+    measureHint: 'Runs 2000 random faces for each of 13 values of k (about half a second), seed 1.',
+    sweepTableLabel: 'Sign mismatches by distance',
+    degTableLabel: 'Output of the algorithm on degenerate inputs',
+    panelA: 'A \u00b7 Floating-point sign against the exact sign',
+    panelB: 'B \u00b7 Share of wrong signs for a point 2^-k off the plane (2000 faces per k, seed 1)',
+    panelC: 'C \u00b7 Degenerate inputs, 300 insertion orders each',
+    chartLabel:
+        'Share of sign mismatches against the distance 2 to the minus k from the plane, for k from 40 ' +
+        'to 52: total, floating-point zero instead of a sign, and opposite sign.',
+    verdict: {
+        agree: 'agree',
+        zero: 'float says coplanar, exact says not',
+        coplanar: 'exact says coplanar, float gives a sign',
+        opposite: 'opposite signs',
+    },
+}
