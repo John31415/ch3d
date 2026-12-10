@@ -12,6 +12,7 @@ import Orientation3DFigure from '../features/foundations/components/Orientation3
 import HullVisibilityFigure from '../features/foundations/components/HullVisibilityFigure.jsx'
 import HalfEdgeFigure from '../features/foundations/components/HalfEdgeFigure.jsx'
 import BoundsFigure from '../features/foundations/components/BoundsFigure.jsx'
+import PredicateFigure from '../features/foundations/components/PredicateFigure.jsx'
 
 function Foundations() {
   useSectionScroll()
@@ -34,6 +35,7 @@ function Foundations() {
         <Link to={sectionPath('/foundations', 'horizon')}>05. Horizon</Link>
         <Link to={sectionPath('/foundations', 'half-edge')}>06. Half-edge Structure</Link>
         <Link to={sectionPath('/foundations', 'bounds')}>07. Combinatorial Bounds</Link>
+        <Link to={sectionPath('/foundations', 'predicates')}>08. Predicates and Robustness</Link>
       </nav>
 
       <ConceptSection
@@ -648,6 +650,79 @@ function Foundations() {
           Laboratory’s generator the hull had 74 vertices (seed 42) and 57 (seed 7), against{' '}
           <Tex>{String.raw`2n-4=996`}</Tex>. That is experimental evidence on that
           generator only.
+        </p>
+      </ConceptSection>
+      <ConceptSection
+        id="predicates"
+        number="08"
+        title="Predicates and Robustness"
+        description="What the code decides with floating-point numbers, and where that stops being reliable."
+        status="experimental"
+        why={
+          <>
+            The correctness argument of the next phase assumes that every sign is the
+            true sign. This section measures how far that holds for the code of this
+            site, so that the assumption is stated as an assumption and not hidden.
+          </>
+        }
+        wide={<PredicateFigure />}
+      >
+        <p>
+          Every decision of the algorithm is the sign of{' '}
+          <Tex>{String.raw`\operatorname{orient}(a,b,c,p)`}</Tex>. The code computes
+          it as a plain floating-point determinant with no tolerance, and compares
+          the result with <Tex>0</Tex> exactly: a face is visible when the value is{' '}
+          <em>greater than</em> zero, and the search for the initial tetrahedron
+          rejects a candidate only when the value <em>equals</em> zero. When every
+          coordinate is a small integer the computation is exact (section 03). With
+          arbitrary real coordinates it is not.
+        </p>
+
+        <p>
+          Panel A uses four faces found by measurement. In the control the floating-point
+          sign and the exact sign agree. In the other three they do not: a point that is
+          off the plane gets the value <Tex>0</Tex>, a point that is exactly on the plane
+          gets a sign, and a point gets the opposite sign. The “exact” sign is computed
+          with integers from the same doubles the predicate receives, and the comparator
+          was checked on cases with a known answer. A wrong sign here changes the
+          outcome of a visibility test, since only a positive value counts as visible.
+        </p>
+
+        <p>
+          Panel B measures how often this happens. For random faces on a grid of{' '}
+          <Tex>{String.raw`2^{-20}`}</Tex>, with a point on the plane of the face moved a
+          distance <Tex>{String.raw`2^{-k}`}</Tex> along <Tex>x</Tex>, the signs never
+          differed for <Tex>{String.raw`k\le 46`}</Tex> in the runs we made, and the share
+          of mismatches grows as the point gets closer: it is well below one percent at{' '}
+          <Tex>{String.raw`k=48`}</Tex> and a few percent at{' '}
+          <Tex>{String.raw`k=52`}</Tex>. Most mismatches are a false zero; opposite signs
+          are rarer but do occur. This is one generator, one kind of perturbation and one
+          seed. It says where this predicate starts to fail on this family of inputs,
+          not where any predicate does.
+        </p>
+
+        <p>
+          <strong>Degenerate inputs.</strong> Panel C shows what the algorithm returns when
+          the input is not in general position. Only a global degeneracy is detected:
+          all points coplanar, all collinear, or all identical raise an error. The local
+          ones are not detected. A duplicate point never becomes a vertex. The eight
+          vertices of a cube give 12 triangles, so each square is split in two instead of
+          being one facet as in the book. A point that lies on a face or on an edge gives
+          a result that depends on the insertion order: with the tetrahedron of the panel,
+          the same input produced five vertices in some orders and four in others,
+          according to whether the point entered the initial tetrahedron. This last
+          explanation is our reading of the counts, not something we checked.
+        </p>
+
+        <p>
+          <strong>Hypothesis used in this site.</strong> The statements of the previous
+          sections hold under general position: no point lies in the plane of three others,
+          and the signs of the predicate are the true ones. The code does not enforce
+          either condition, so outside it the output is a triangulation that may not be the
+          one the theory describes, and for points closer to a plane than the predicate can
+          resolve it may be wrong. A production implementation would use exact or
+          adaptive-precision arithmetic; this site keeps the plain predicate and states its
+          limits instead.
         </p>
       </ConceptSection>
     </article>
