@@ -12,10 +12,13 @@ import PointCloudControls from '../components/visualization/PointCloudControls.j
 import PlaybackControls from '../components/visualization/PlaybackControls.jsx'
 import ConflictGraphViewer from '../components/visualization/ConflictGraphViewer.jsx'
 import { graphForPhase } from '../algorithms/convex-hull/graphForPhase.js'
+import { useSearchParams } from 'react-router-dom'
+import { parseLabParams } from '../features/laboratory/labParams.js'
 
 export default function Laboratory() {
-  const [pointCount, setPointCount] = useState(30)
-  const [seed, setSeed] = useState(42)
+  const [params] = useSearchParams()
+  const [pointCount, setPointCount] = useState(() => parseLabParams(params).n)
+  const [seed, setSeed] = useState(() => parseLabParams(params).seed)
   const [selectedElement, setSelectedElement] = useState(null)
 
   const result = useMemo(() => {
