@@ -3,4 +3,5 @@ export const STATUS_LABELS = {
     exercise: 'Textbook exercise, proved here',
     cited: 'Cited',
     experimental: 'Experimental',
+    stated: 'Stated, proved in Analysis',
 }

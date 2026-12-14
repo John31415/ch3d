@@ -235,3 +235,6 @@
 .tex {
     color: var(--color-text-primary);
 }
+.status-badge.is-stated {
+    color: var(--color-warning);
+}
