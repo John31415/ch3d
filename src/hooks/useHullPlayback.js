@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { HullPlayback } from '../algorithms/convex-hull/playback.js'
 
-const EXTERIOR_PHASES = [
+export const EXTERIOR_PHASES = [
     {
         id: 'select-point',
         label: 'Select point',
@@ -35,7 +35,7 @@ const EXTERIOR_PHASES = [
     },
 ]
 
-const INTERIOR_PHASES = [
+export const INTERIOR_PHASES = [
     {
         id: 'select-point',
         label: 'Select point',
