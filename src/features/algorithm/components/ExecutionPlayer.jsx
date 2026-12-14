@@ -16,10 +16,12 @@ import PseudocodeBlock from './PseudocodeBlock.jsx'
 import { hasWebGL } from '../webgl.js'
 import { labPath } from '../../laboratory/labParams.js'
 import '../../../styles/algorithm.css'
+import HorizonConflictsWidget from './HorizonConflictsWidget.jsx'
 
 const TABS = [
     { id: 'graph', label: 'Graph' },
     { id: 'inspector', label: 'Inspector' },
+    { id: 'pe', label: 'P(e)' },
 ]
 
 export default function ExecutionPlayer({ n = 30, seed = 42 }) {
@@ -114,7 +116,7 @@ export default function ExecutionPlayer({ n = 30, seed = 42 }) {
                                 onSelect={setSelectedElement}
                                 headingLevel={3}
                             />
-                        ) : (
+                        ) : tab === 'inspector' ? (
                             <StepInspector
                                 snapshot={current}
                                 previousSnapshot={previous}
@@ -123,6 +125,8 @@ export default function ExecutionPlayer({ n = 30, seed = 42 }) {
                                 selectedElement={selectedElement}
                                 headingLevel={3}
                             />
+                        ) : (
+                            <HorizonConflictsWidget snapshot={current} previousSnapshot={previous} />
                         )}
                     </div>
 
