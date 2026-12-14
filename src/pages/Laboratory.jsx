@@ -11,6 +11,7 @@ import StepInspector from '../components/visualization/StepInspector.jsx'
 import PointCloudControls from '../components/visualization/PointCloudControls.jsx'
 import PlaybackControls from '../components/visualization/PlaybackControls.jsx'
 import ConflictGraphViewer from '../components/visualization/ConflictGraphViewer.jsx'
+import { graphForPhase } from '../algorithms/convex-hull/graphForPhase.js'
 
 export default function Laboratory() {
   const [pointCount, setPointCount] = useState(30)
@@ -37,37 +38,7 @@ export default function Laboratory() {
 
   const currentPhase = playback.currentPhase
 
-  const graphSnapshot = (() => {
-    if (!currentPhase || !previousSnapshot) {
-      return currentSnapshot?.conflictGraph
-    }
-
-    const stages = currentSnapshot.conflictGraphStages
-
-    switch (currentPhase.id) {
-      case 'select-point':
-      case 'detect-visible-faces':
-        return previousSnapshot.conflictGraph
-
-      case 'remove-visible-faces':
-      case 'identify-horizon':
-        return (
-          stages?.['conflicts-removed'] ??
-          previousSnapshot.conflictGraph
-        )
-
-      case 'create-new-faces':
-        return (
-          stages?.['faces-added'] ??
-          previousSnapshot.conflictGraph
-        )
-
-      case 'update-structures':
-      case 'process-interior-point':
-      default:
-        return currentSnapshot.conflictGraph
-    }
-  })()
+  const graphSnapshot = graphForPhase(currentSnapshot, previousSnapshot, currentPhase)
 
   return (
     <div className="laboratory">
