@@ -474,8 +474,11 @@ export default function StepInspector({
     phase,
     totalSnapshots,
     selectedElement,
+    headingLevel = 2,
 }) {
     if (!snapshot) return null
+
+    const Heading = `h${headingLevel}`
 
     const initializationPhase = snapshot.initializationPhase
     const isInitial = snapshot.step === 0 && !initializationPhase
@@ -502,7 +505,7 @@ export default function StepInspector({
             <div className="panel-heading">
                 <div>
                     <span className="section-eyebrow">ALGORITHM STATE</span>
-                    <h2>Iteration inspector</h2>
+                    <Heading>Iteration inspector</Heading>
                 </div>
 
                 <span className="step-counter">

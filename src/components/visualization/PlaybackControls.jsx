@@ -7,7 +7,8 @@ import {
     SkipForward,
 } from 'lucide-react'
 
-export default function PlaybackControls({ playback }) {
+export default function PlaybackControls({ playback, headingLevel = 2 }) {
+    const Heading = `h${headingLevel}`
     const {
         currentIndex,
         totalSnapshots,
@@ -32,7 +33,7 @@ export default function PlaybackControls({ playback }) {
             <div className="playback-header">
                 <div>
                     <span className="section-eyebrow">EXECUTION</span>
-                    <h2>Algorithm playback</h2>
+                    <Heading>Algorithm playback</Heading>
                 </div>
 
                 <span className="step-counter">

@@ -196,7 +196,10 @@ export default function ConflictGraphViewer({
     graph,
     selectedElement,
     onSelect,
+    headingLevel = 2,
 }) {
+
+    const Heading = `h${headingLevel}`
     const layout = useMemo(
         () => buildGraphLayout(graph),
         [graph],
@@ -219,7 +222,7 @@ export default function ConflictGraphViewer({
                     <span className="section-eyebrow">
                         ALGORITHM STATE
                     </span>
-                    <h2>Conflict graph</h2>
+                    <Heading>Conflict graph</Heading>
                     <p>
                         Visibility relationships between remaining points
                         and active hull faces.
