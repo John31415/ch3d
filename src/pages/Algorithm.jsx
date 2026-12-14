@@ -1,208 +1,252 @@
 import { Link } from 'react-router-dom'
 import useSectionScroll, { sectionPath } from '../hooks/useSectionScroll'
+import ConceptSection from '../features/foundations/components/ConceptSection'
+import PseudocodeBlock from '../features/algorithm/components/PseudocodeBlock.jsx'
+import VariantTable from '../features/algorithm/components/VariantTable.jsx'
+import Tex from '../components/ui/Tex.jsx'
+import Cite from '../components/ui/Cite.jsx'
 import '../styles/content.css'
+import '../styles/foundations.css'
+import '../styles/algorithm.css'
 
+// `foundations-page` is reused on purpose: it carries the layout of numbered
+// sections and the sticky index (to be renamed to a shared class in F8).
 function Algorithm() {
   useSectionScroll()
   return (
-    <article className="algorithm-page">
+    <article className="algorithm-page foundations-page">
       <header className="page-header">
         <span className="section-eyebrow">RANDOMIZED INCREMENTAL CONSTRUCTION</span>
         <h1>The 3D Convex Hull Algorithm</h1>
         <p>
-          Randomized point insertion and conflict graph maintenance
-          for three-dimensional convex hull construction.
+          Randomized point insertion and conflict graph maintenance for
+          three-dimensional convex hull construction, following algorithm
+          CONVEXHULL of <Cite id="deBerg2008" locator="ch. 11.2" />.
         </p>
       </header>
 
       <nav className="section-index" aria-label="Algorithm sections">
         <Link to={sectionPath('/algorithm', 'overview')}>01. Overview</Link>
-        <Link to={sectionPath('/algorithm', 'initialization')}>02. Initialization</Link>
-        <Link to={sectionPath('/algorithm', 'insertion')}>03. Point insertion</Link>
-        <Link to={sectionPath('/algorithm', 'conflict-graph')}>04. Conflict graph</Link>
-        <Link to={sectionPath('/algorithm', 'update')}>05. Conflict update</Link>
-        <Link to={sectionPath('/algorithm', 'pseudocode')}>06. Pseudocode</Link>
+        <Link to={sectionPath('/algorithm', 'variant')}>02. Variant used</Link>
+        <Link to={sectionPath('/algorithm', 'initialization')}>03. Initialization</Link>
+        <Link to={sectionPath('/algorithm', 'insertion')}>04. Point insertion</Link>
+        <Link to={sectionPath('/algorithm', 'conflict-graph')}>05. Conflict graph</Link>
+        <Link to={sectionPath('/algorithm', 'update')}>06. Conflict update</Link>
+        <Link to={sectionPath('/algorithm', 'pseudocode')}>07. Pseudocode</Link>
+        <Link to={sectionPath('/algorithm', 'invariants')}>08. Invariants</Link>
       </nav>
 
-      <section id="overview" className="concept-section">
-        <span className="section-number">01</span>
-        <h2>Algorithm overview</h2>
+      <ConceptSection
+        id="overview"
+        number="01"
+        title="Overview"
+        description="Insert the points one at a time, in random order, keeping the hull of the points seen so far."
+        status="cited"
+        why={
+          <>
+            Testing every face for every new point costs <Tex>O(r)</Tex> per
+            insertion and gives <Tex>{String.raw`O(n^2)`}</Tex> overall. The conflict
+            graph does that work ahead of time, so that the visible faces of the
+            next point are simply read off its list.
+          </>
+        }
+      >
         <p>
-          The algorithm constructs the convex hull by inserting the input
-          points one at a time in a randomized order. At every iteration,
-          the current hull contains all previously processed points.
+          Let <Tex>{String.raw`P_r=\{p_1,\dots,p_r\}`}</Tex>. Starting from a tetrahedron,
+          the algorithm turns <Tex>{String.raw`\mathrm{CH}(P_{r-1})`}</Tex> into{' '}
+          <Tex>{String.raw`\mathrm{CH}(P_r)`}</Tex> for <Tex>{String.raw`r=5,\dots,n`}</Tex>.
+          If <Tex>{String.raw`p_r`}</Tex> lies inside the current hull or on its boundary,
+          nothing changes. Otherwise the faces visible from <Tex>{String.raw`p_r`}</Tex> are
+          removed and replaced by triangles joining <Tex>{String.raw`p_r`}</Tex> to the
+          horizon (see <Link to={sectionPath('/foundations', 'visibility')}>Foundations 04</Link> and{' '}
+          <Link to={sectionPath('/foundations', 'horizon')}>05</Link>).
         </p>
         <p>
-          If the next point lies inside the current hull, no geometric
-          modification is necessary. Otherwise, the algorithm removes
-          the visible facets and creates new facets connecting the
-          inserted point to the horizon edges.
+          The random order does not change the output; it controls the cost. The
+          expected running time is <Tex>{String.raw`O(n\log n)`}</Tex>, where the expectation
+          is over the permutation (<Cite id="deBerg2008" locator="Thm 11.7" />). The proof
+          belongs to the Analysis page.
         </p>
-        <p>
-          A conflict graph maintains visibility relationships between
-          uninserted points and current hull facets.
-        </p>
-      </section>
+      </ConceptSection>
 
-      <section id="initialization" className="concept-section">
-        <span className="section-number">02</span>
-        <h2>Randomization and initialization</h2>
+      <ConceptSection
+        id="variant"
+        number="02"
+        title="Variant used and differences from other sources"
+        description="The sources do not describe exactly the same algorithm, and neither does this code."
+        wide={<VariantTable />}
+      >
         <p>
-          Let P = (p₁, p₂, ..., pₙ) be the input point set. First,
-          randomly permute its points. The first four points initialize
-          the hull.
-        </p>
-        <div className="equation">
-          H₄ = CH(p₁, p₂, p₃, p₄)
-        </div>
-        <p>
-          Assuming these four points are not coplanar, their convex hull
-          is a tetrahedron with four triangular facets.
+          The canonical reference is <Cite id="deBerg2008" locator="ch. 11.2" />. The
+          slides of <Cite id="sacks" /> are the second source. The table compares both
+          with the code that runs in the Laboratory.
         </p>
         <p>
-          The remaining points p₅, ..., pₙ are uninserted. The initial
-          conflict graph stores their visibility relationships with
-          the four tetrahedron facets.
+          The most important difference: the book merges new triangles that are
+          coplanar with an existing face (lines 12–13); this implementation never does,
+          and it detects only the global degeneracy. Its guarantees are stated for
+          points in general position.
         </p>
-        <p>
-          The algorithm then processes the remaining points in order,
-          from p₅ to pₙ.
-        </p>
-      </section>
+      </ConceptSection>
 
-      <section id="insertion" className="concept-section">
-        <span className="section-number">03</span>
-        <h2>Inserting a point</h2>
+      <ConceptSection
+        id="initialization"
+        number="03"
+        title="Randomization and initialization"
+        description="Lines 1–4: a tetrahedron, a random order for the rest, and the first conflicts."
+        status="cited"
+      >
+        <p>
+          The book looks for four points of <Tex>P</Tex> that are not coplanar: any two
+          points, a third off their line, a fourth off their plane. If there is no such
+          fourth point all of <Tex>P</Tex> is planar and the planar algorithm applies;
+          this implementation raises an error instead.
+        </p>
+        <Tex display>{String.raw`C \leftarrow \mathrm{CH}(\{p_1,p_2,p_3,p_4\})`}</Tex>
+        <p>
+          The remaining points are permuted at random as{' '}
+          <Tex>{String.raw`p_5,\dots,p_n`}</Tex>. The conflict graph is initialized by
+          testing each of them against the four faces of the tetrahedron, which takes
+          linear time (<Cite id="deBerg2008" locator="ch. 11.2" />).
+        </p>
+      </ConceptSection>
 
-        <h3>1. Find visible facets</h3>
+      <ConceptSection
+        id="insertion"
+        number="04"
+        title="Inserting a point"
+        description="Lines 5–13: the stage for one point pᵣ."
+        status="cited"
+      >
+        <h3>1. Is it outside?</h3>
         <p>
-          A facet is visible from pᵣ when pᵣ lies in its positive
-          half-space, according to the facet's orientation. If no
-          facet is visible, the point is inside the current hull
-          and the geometric structure remains unchanged.
+          A face is visible from <Tex>{String.raw`p_r`}</Tex> when <Tex>{String.raw`p_r`}</Tex> lies
+          in the open half-space on the outer side of its plane. If no face is visible,
+          <Tex>{String.raw`p_r`}</Tex> is inside the hull or on its boundary and{' '}
+          <Tex>{String.raw`\mathrm{CH}(P_r)=\mathrm{CH}(P_{r-1})`}</Tex>. Line 7 reads this
+          from the conflict graph.
         </p>
+        <h3>2. Visible faces and horizon</h3>
+        <p>
+          The visible faces form a connected region of the surface, enclosed by a
+          closed curve of edges: the horizon. That the region is connected is stated
+          without proof in the book (<Cite id="deBerg2008" locator="ch. 11.2" />).
+          Line 9 lists the horizon edges in order around <Tex>{String.raw`p_r`}</Tex>.
+        </p>
+        <h3>3. Rebuild the boundary</h3>
+        <p>
+          The visible faces are deleted (line 8). For each horizon edge <Tex>e</Tex> a
+          triangle joins <Tex>e</Tex> to <Tex>{String.raw`p_r`}</Tex> (line 11). The book would
+          merge such a triangle with a coplanar neighbour; here it is kept as is.
+          Deleting and creating faces costs time linear in the number of faces that
+          disappear.
+        </p>
+      </ConceptSection>
 
-        <h3>2. Determine the horizon</h3>
+      <ConceptSection
+        id="conflict-graph"
+        number="05"
+        title="The conflict graph"
+        description="A bipartite graph between the points not yet inserted and the faces of the current hull."
+        status="cited"
+      >
         <p>
-          The visible facets form a surface region on the hull boundary.
-          Its boundary is the horizon: the cycle of edges separating
-          visible facets from non-visible facets.
+          There is an arc between <Tex>{String.raw`p_t`}</Tex> and a face <Tex>f</Tex> of{' '}
+          <Tex>{String.raw`\mathrm{CH}(P_r)`}</Tex> exactly when <Tex>{String.raw`t>r`}</Tex> and{' '}
+          <Tex>f</Tex> is visible from <Tex>{String.raw`p_t`}</Tex>. Seen from each side:
         </p>
-        <p>
-          The horizon edges must be ordered consistently around the
-          inserted point so that the new facets form a valid boundary.
-        </p>
-
-        <h3>3. Reconstruct the boundary</h3>
-        <p>
-          Remove all visible facets. For each horizon edge, create a
-          triangular facet by joining that edge to pᵣ. The resulting
-          surface is the boundary of the updated convex hull.
-        </p>
-        <div className="equation">
-          Hᵣ = CH(Pᵣ), &nbsp; Pᵣ = (p₁, ..., pᵣ)
-        </div>
-      </section>
-
-      <section id="conflict-graph" className="concept-section">
-        <span className="section-number">04</span>
-        <h2>The conflict graph</h2>
-        <p>
-          The conflict graph is bipartite. Its two types of nodes
-          represent uninserted points and facets of the current hull.
-          An edge connects a point to a facet exactly when that facet
-          is visible from the point.
-        </p>
-        <div className="equation">
-          p ~ f if and only if f is visible from p
-        </div>
-        <p>The same relation can be examined from either side:</p>
         <ul>
           <li>
-            <strong>Point conflict list:</strong> the facets visible
-            from a given uninserted point.
+            <strong><Tex>{String.raw`F_{\mathrm{conflict}}(p_t)`}</Tex></strong>: the faces
+            visible from <Tex>{String.raw`p_t`}</Tex>.
           </li>
           <li>
-            <strong>Facet conflict list:</strong> the uninserted points
-            that can see a given facet.
+            <strong><Tex>{String.raw`P_{\mathrm{conflict}}(f)`}</Tex></strong>: the points
+            not yet inserted that see <Tex>f</Tex>.
           </li>
         </ul>
         <p>
-          Initially, the graph contains the four tetrahedron facets
-          and the uninserted points p₅, ..., pₙ, with an edge for
-          every point–facet visibility conflict.
+          Either list is reported in time linear in its size. Inserting{' '}
+          <Tex>{String.raw`p_r`}</Tex> therefore starts with{' '}
+          <Tex>{String.raw`F_{\mathrm{conflict}}(p_r)`}</Tex>, the faces to delete.
         </p>
-      </section>
+      </ConceptSection>
 
-      <section id="update" className="concept-section">
-        <span className="section-number">05</span>
-        <h2>Updating the conflict graph</h2>
+      <ConceptSection
+        id="update"
+        number="06"
+        title="Updating the conflict graph"
+        description="Lines 15–20: only the new faces need new conflict lists."
+        status="cited"
+        why={
+          <>
+            Without this observation each new face would be tested against every
+            remaining point. With it, only the points that could see one of the two
+            old faces on the horizon edge are tested.
+          </>
+        }
+      >
         <p>
-          When pᵣ is inserted, its point node and all incident conflict
-          edges are removed. The graph must then be updated to reflect
-          the new hull boundary.
+          The faces deleted by the insertion are the neighbours of{' '}
+          <Tex>{String.raw`p_r`}</Tex> in the graph, so they are easy to find. A face that
+          survives keeps its conflict list unchanged. For a new triangle <Tex>f</Tex> built
+          on horizon edge <Tex>e</Tex>, let <Tex>{String.raw`f_1`}</Tex> and{' '}
+          <Tex>{String.raw`f_2`}</Tex> be the two faces incident on <Tex>e</Tex> in the old hull.
         </p>
-        <ol>
+        <Tex display>{String.raw`P(e)=P_{\mathrm{conflict}}(f_1)\cup P_{\mathrm{conflict}}(f_2)`}</Tex>
+        <p>
+          If a point sees <Tex>f</Tex> it sees <Tex>e</Tex>, and in the old hull it
+          must have seen <Tex>{String.raw`f_1`}</Tex> or <Tex>{String.raw`f_2`}</Tex>. So the
+          conflict list of <Tex>f</Tex> is found by testing the points of{' '}
+          <Tex>{String.raw`P(e)`}</Tex> only (<Cite id="deBerg2008" locator="ch. 11.2" />;{' '}
+          <Cite id="sacks" />). The full proof, with the degenerate cases, is left to
+          the Analysis page.
+        </p>
+        <p>
+          Order in this code: the candidates of every horizon edge are collected first,
+          then <Tex>{String.raw`p_r`}</Tex> and the deleted faces leave the graph, then the
+          new conflicts are computed. The book removes them last (line 20). Both give the
+          same graph for the reason in the variant table.
+        </p>
+      </ConceptSection>
+
+      <ConceptSection
+        id="pseudocode"
+        number="07"
+        title="Pseudocode"
+        description="The book’s numbering, in our own wording, with the places where the code differs."
+      >
+        <PseudocodeBlock />
+      </ConceptSection>
+
+      <ConceptSection
+        id="invariants"
+        number="08"
+        title="Invariants"
+        description="What holds at the end of every stage r."
+        status="stated"
+      >
+        <ol className="invariant-list">
           <li>
-            Remove the node corresponding to pᵣ and its incident edges.
+            <Tex>{String.raw`C=\mathrm{CH}(P_r)`}</Tex>. Every point of{' '}
+            <Tex>{String.raw`P_r`}</Tex> lies in <Tex>C</Tex>, inside or on its boundary.
           </li>
           <li>
-            For every new horizon edge e, let f₁ and f₂ be the two
-            old facets incident on e. Form S from the uninserted
-            points that conflict with f₁ or f₂.
+            <Tex>G</Tex> has the arc <Tex>{String.raw`(p_t,f)`}</Tex> if and only if{' '}
+            <Tex>{String.raw`t>r`}</Tex> and the face <Tex>f</Tex> of <Tex>C</Tex> is visible
+            from <Tex>{String.raw`p_t`}</Tex> (the definition in section 05).
           </li>
           <li>
-            Remove the old facet nodes and their incident edges.
-          </li>
-          <li>Create the node corresponding to the new facet f.</li>
-          <li>
-            Examine the points in S and connect f to those visible
-            from it.
+            Every face of <Tex>C</Tex> is a triangle, counter-clockwise seen from outside,
+            and its half-edges are paired by <code>twin</code> (the implementation’s
+            convention, see Foundations 06).
           </li>
         </ol>
         <p>
-          The key observation is that if an uninserted point can see
-          the new facet, it can also see the horizon edge from which
-          that facet was created. Therefore, it must see at least one
-          of the two old facets incident on that edge. The set S
-          consequently contains every point that needs to be examined
-          for the new facet.
+          They are stated here and proved in Analysis. The book takes the first two as
+          the meaning of the algorithm; the third is specific to this code.
         </p>
-      </section>
-
-      <section id="pseudocode" className="concept-section">
-        <span className="section-number">06</span>
-        <h2>Algorithm pseudocode</h2>
-        <pre className="algorithm-pseudocode">
-          <code>{`RANDOMIZED-3D-CONVEX-HULL(P)
-    randomly permute P as p₁, p₂, ..., pₙ
-    H ← CH(p₁, p₂, p₃, p₄)
-    G ← initialize conflicts for H and p₅, ..., pₙ
-
-    for r ← 5 to n:
-        remove pᵣ and its edges from G
-        V ← facets of H visible from pᵣ
-
-        if V is not empty:
-            E ← horizon edges of V, ordered around pᵣ
-            remove V from H
-
-            for each edge e in E:
-                f₁, f₂ ← old facets incident on e
-                S ← points conflicting with f₁ or f₂
-                remove obsolete facet conflicts
-                create new facet f joining e and pᵣ
-                connect f to points in S visible from f
-                add f to H
-
-    return H`}</code>
-        </pre>
-        <p>
-          This is high-level pseudocode. A concrete implementation
-          must also maintain consistent face orientation, adjacency,
-          and conflict-list references as the hull changes.
-        </p>
-      </section>
+      </ConceptSection>
     </article>
   )
 }
