@@ -8,6 +8,10 @@ import Cite from '../components/ui/Cite.jsx'
 import '../styles/content.css'
 import '../styles/foundations.css'
 import '../styles/algorithm.css'
+import { lazy, Suspense } from 'react'
+const ExecutionPlayer = lazy(
+  () => import('../features/algorithm/components/ExecutionPlayer.jsx'),
+)
 
 // `foundations-page` is reused on purpose: it carries the layout of numbered
 // sections and the sticky index (to be renamed to a shared class in F8).
@@ -213,10 +217,20 @@ function Algorithm() {
       <ConceptSection
         id="pseudocode"
         number="07"
-        title="Pseudocode"
-        description="The book’s numbering, in our own wording, with the places where the code differs."
+        title="Pseudocode and execution"
+        description="The book’s numbering, in our own wording. Run it on a real input: the highlighted lines follow the phase."
+        wide={
+          <Suspense fallback={<PseudocodeBlock />}>
+            <ExecutionPlayer n={30} seed={42} />
+          </Suspense>
+        }
       >
-        <PseudocodeBlock />
+        <p>
+          Lines marked “differs” or “not executed” are the places where this
+          implementation departs from the book (see the variant table). The
+          “P(e)” tab shows, for each horizon edge, how lines 16–19 build the
+          conflict list of the new face.
+        </p>
       </ConceptSection>
 
       <ConceptSection
