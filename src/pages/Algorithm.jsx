@@ -121,7 +121,7 @@ function Algorithm() {
         <h3>1. Is it outside?</h3>
         <p>
           A face is visible from <Tex>{String.raw`p_r`}</Tex> when <Tex>{String.raw`p_r`}</Tex> lies
-          in the open half-space on the outer side of its plane. If no face is visible,
+          in the open half-space on the outer side of its plane. If no face is visible,{' '}
           <Tex>{String.raw`p_r`}</Tex> is inside the hull or on its boundary and{' '}
           <Tex>{String.raw`\mathrm{CH}(P_r)=\mathrm{CH}(P_{r-1})`}</Tex>. Line 7 reads this
           from the conflict graph.
