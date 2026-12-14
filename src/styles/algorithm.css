@@ -53,13 +53,11 @@
 
 .pseudocode-line.is-not-executed {
     color: var(--color-text-muted);
-    background-image: repeating-linear-gradient(
-        135deg,
-        transparent 0,
-        transparent 6px,
-        var(--color-border) 6px,
-        var(--color-border) 7px
-    );
+    background-image: repeating-linear-gradient(135deg,
+            transparent 0,
+            transparent 6px,
+            var(--color-border) 6px,
+            var(--color-border) 7px);
 }
 
 .pseudocode-line.is-not-executed .pseudocode-text {
@@ -254,6 +252,95 @@
     padding-inline-start: var(--space-6);
 }
 
-.invariant-list li + li {
+.invariant-list li+li {
     margin-top: var(--space-3);
+}
+
+.execution-player {
+    display: grid;
+    gap: var(--space-4);
+}
+
+.execution-player-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    align-items: baseline;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+}
+
+.execution-player-layout {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    align-items: start;
+}
+
+.execution-player-stage {
+    display: grid;
+    gap: var(--space-4);
+    min-width: 0;
+}
+
+.execution-player-scene {
+    height: 420px;
+    min-height: 0;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-scene-background);
+    overflow: hidden;
+}
+
+.execution-player-nowebgl {
+    margin: 0;
+    padding: var(--space-4);
+    color: var(--color-text-secondary);
+}
+
+.execution-player-tabs {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.execution-player-tabs button {
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-md);
+    border: var(--border-width) solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+    font: inherit;
+    cursor: pointer;
+}
+
+.execution-player-tabs button[aria-selected='true'] {
+    border-color: var(--color-interactive);
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-semibold);
+}
+
+.execution-player-tabs button:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+}
+
+@media (min-width: 1101px) and (min-height: 900px) {
+    .execution-player-code {
+        position: sticky;
+        top: calc(var(--topbar-height) + var(--space-4));
+    }
+}
+
+@media (max-width: 1100px) {
+    .execution-player-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 760px) {
+    .execution-player-scene {
+        height: 320px;
+    }
 }
