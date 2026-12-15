@@ -1,4 +1,4 @@
-import { orient3d } from '../../algorithms/geometry/orientation.js'
+import { orient3dFloat as orient3d } from '../../algorithms/geometry/orientation.js'
 import { createSeededRandom } from '../../algorithms/geometry/pointCloud.js'
 import { exactOrientSign } from '../../algorithms/geometry/exactOrientation.js'
 export { exactOrientSign }
