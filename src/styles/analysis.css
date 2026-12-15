@@ -1,0 +1,44 @@
+/* Analysis page: results map (N.0) */
+
+.results-table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.results-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--font-size-sm);
+}
+
+.results-caption {
+    margin-bottom: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    text-align: left;
+}
+
+.results-table th,
+.results-table td {
+    padding: var(--space-2) var(--space-3);
+    border-bottom: var(--border-width) solid var(--color-border);
+    text-align: left;
+    vertical-align: top;
+}
+
+.results-table thead th {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.results-table tbody th {
+    font-weight: var(--font-weight-medium);
+}
+
+.results-deps {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+}
