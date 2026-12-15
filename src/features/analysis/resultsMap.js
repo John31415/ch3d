@@ -20,12 +20,21 @@ export const resultsMap = [
         section: 'bounds',
     },
     {
+        id: 'visible-region',
+        label: 'Visible region is a disk bounded by the horizon cycle',
+        status: 'cited',
+        hypothesis: 'p outside a convex polytope; strict visibility',
+        source: { id: 'deBerg2008', locator: '§11.2 (stated without proof)' },
+        dependsOn: [],
+        section: 'correctness',
+    },
+    {
         id: 'correctness',
         label: 'Invariants and correctness',
         status: 'proved',
         hypothesis: 'none (variant H7: no coplanar merge)',
         source: null,
-        dependsOn: [],
+        dependsOn: ['visible-region'],
         section: 'correctness',
     },
     {

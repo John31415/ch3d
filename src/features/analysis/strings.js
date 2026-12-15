@@ -16,3 +16,21 @@ export const analysisStrings = {
     sourcePending: 'Source pending',
     none: '\u2014',
 }
+
+export const invariantStrings = {
+    label: 'Fig. N.1',
+    caption:
+        'The real algorithm is run and, after every stage r, the exact oracle checks I1 ' +
+        '(valid closed triangulated surface containing every processed point) and I2 ' +
+        '(the conflict graph equals the exact strict-visibility relation). ' +
+        'This is evidence for the stages that were run, not a proof.',
+    sliderN: 'Number of points',
+    sliderSeed: 'Random seed',
+    run: 'Verify all stages',
+    stale: 'Press the button to run the check for these values.',
+    verdictOk: 'all stages valid',
+    verdictBad: 'violations found',
+    tableLabel: 'Invariant check per stage',
+    ok: 'holds',
+    fail: 'FAILS',
+}
