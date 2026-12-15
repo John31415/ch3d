@@ -36,7 +36,7 @@ function Algorithm() {
         <Link to={sectionPath('/algorithm', 'insertion')}>04. Point insertion</Link>
         <Link to={sectionPath('/algorithm', 'conflict-graph')}>05. Conflict graph</Link>
         <Link to={sectionPath('/algorithm', 'update')}>06. Conflict update</Link>
-        <Link to={sectionPath('/algorithm', 'pseudocode')}>07. Pseudocode</Link>
+        <Link to={sectionPath('/algorithm', 'pseudocode')}>07. Pseudocode and execution</Link>
         <Link to={sectionPath('/algorithm', 'invariants')}>08. Invariants</Link>
       </nav>
 
