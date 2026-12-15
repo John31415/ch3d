@@ -1,5 +1,3 @@
-
-import { cross, subtract } from '../geometry/vector3.js'
 import { orient3d } from '../geometry/orientation.js'
 import { createTetrahedron } from './tetrahedron.js'
 import { initializeConflictGraph } from './conflictGraph.js'
@@ -10,6 +8,7 @@ import {
     createHullSnapshot,
     serializeConflictGraph,
 } from './snapshot.js'
+import { exactCollinear } from '../geometry/exactOrientation.js'
 
 function shuffle(items, random) {
     const result = [...items]
@@ -40,18 +39,9 @@ function findInitialTetrahedron(points, stats = null) {
         throw new Error('All points have identical coordinates')
     }
 
-    const ab = subtract(b.position, a.position)
-
-    const c = points.find(point => {
-        const ap = subtract(point.position, a.position)
-        const normal = cross(ab, ap)
-
-        return normal.x !== 0 || normal.y !== 0 || normal.z !== 0
-    })
-
-    if (!c) {
-        throw new Error('All points are collinear')
-    }
+    const c = points.find(
+        point => !exactCollinear(a.position, b.position, point.position)
+    )
 
     const d = points.find(
         point =>
