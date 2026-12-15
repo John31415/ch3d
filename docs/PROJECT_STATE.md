@@ -153,3 +153,17 @@ Q1 idioma de la UI · Q2 alcance de edición de puntos · Q3 profundidad de la d
 - Lecciones: `position: static` no quita el z-index heredado (usar `z-index: auto` e `isolation: isolate`); un ancho reservado fijo se suma al margen de la página (medir el espacio libre con getBoundingClientRect); no dar CSS de paneles reutilizados sin haber visto sus reglas (laboratory.css fija alturas, sticky y áreas de rejilla).
 - Pendiente: (a) montar el reproductor solo al entrar en pantalla (el chunk de three.js se descarga al abrir Algorithm); (b) mensaje útil para el grafo en el estado inicial; (c) jerarquía de h3 embebidos (F8); (d) error boundary para chunks obsoletos (F8); (e) renombrar foundations-page a una clase común y limitar el ancho de texto en Algorithm (F8); (f) "predice antes de ver" no hecho (opcional); (g) F3.5.
 - Historial: F3b | Hecha | 2026-12-15 | graphForPhase, labParams, headingLevel, ExecutionPlayer, widget P(e), maquetación a ancho completo con ventana flotante.
+
+## Cierre de F3.5 (2026-12-15)
+
+- Estado: F3.5 hecha. Revisión visual manual aprobada.
+- Tests: 95 archivos, 660 tests en verde. ESLint limpio. Build OK.
+- Predicado: `orient3d` = determinante + filtro de error (2^-49 · permanente) + recurso a BigInt exacto; solo el signo está garantizado. `orient3dFloat` = determinante plano, solo para medir en Foundations 08. Cota del filtro SIN VERIFICAR frente a Shewchuk 1997 (DCG 18(3):305-363, doi:10.1007/PL00009321); comprobada solo empíricamente (10 500 casos k=30..53 sin discrepancias).
+- Nuevo: algorithms/geometry/exactOrientation.js (exactOrientSign, exactCollinear), algorithms/convex-hull/validateHull.js (validateHull, validateConflictGraph: oráculo exacto), features/laboratory/{presets.js, strings.js, PresetPanel.jsx}, components/visualization/SceneErrorBoundary.jsx, clearHighlights en hullPhaseSnapshot.js, docs/ROBUSTNESS.md (borrador, H1..H8).
+- Tetraedro inicial: la colinealidad de `c` usa exactCollinear.
+- Q4 REVISADA (pendiente de confirmación): se aceptan y documentan las degeneraciones exactas; las globales (idénticos, colineales, coplanares) siguen siendo error. Salida con degeneraciones: triangulación de la frontera, sin fusión de coplanares; F = 2V-4.
+- Medido (alcance limitado): punto sobre cara/arista es vértice ⇔ está entre los cuatro iniciales (300 órdenes, 2 entradas; no demostrado en general). Nube casi plana: con el predicado plano 200/200 errores; con el robusto, hulls válidos según validateHull.
+- Laboratory: selector de presets (`?preset=<id>&seed=<k>`), nota con lo medido y la ejecución actual, aviso sin WebGL con error boundary, estado final sin resaltados (`final={playback.isLast}` en HullViewer; también en ExecutionPlayer).
+- Incidente: 19950cd perdió el error "All points are collinear"; corregido en 8b57461.
+- Pendiente: (a) contrastar la cota del filtro con el artículo; (b) revisar docs/audit/algorithm.md y variantRows (decían "tests exactos en coma flotante" para el tetraedro); (c) H6 duplicados razonado, no medido; (d) test del cableado de `final`; (e) StatusBadge en la nota de presets; (f) F8: visor 2D sin WebGL; (g) F4: H8, backwards analysis bajo posición general.
+- Historial: F3.5 | Hecha | 2026-12-15 | Predicado robusto, oráculo exacto, comportamiento por clase degenerada, ROBUSTNESS.md, presets.

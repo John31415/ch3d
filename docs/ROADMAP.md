@@ -358,3 +358,5 @@ npm run build 2>&1 | tail -30
 F1 → Hecha
 F2 hecha (F2a + F2b)
 F3 hecha (F3a + F3b)
+
+F3.5 hecha (2026-12-15). Q4 revisada: se aceptan y documentan las degeneraciones exactas; ver docs/ROBUSTNESS.md.
