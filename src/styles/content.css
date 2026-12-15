@@ -235,6 +235,73 @@
 .tex {
     color: var(--color-text-primary);
 }
+
 .status-badge.is-stated {
     color: var(--color-warning);
+}
+
+/* Result (Theorem / Lemma) */
+
+.result {
+    margin: var(--space-6) 0;
+    padding: var(--space-4);
+    border: var(--border-width) solid var(--color-border);
+    border-left: 2px solid var(--color-interactive);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+}
+
+.result.is-lemma {
+    border-left-color: var(--color-auxiliary);
+}
+
+.result-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2);
+}
+
+.result-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2);
+    margin: 0;
+    font-size: var(--font-size-lg);
+}
+
+.result-label {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    letter-spacing: 0.04em;
+}
+
+.result-name {
+    font-weight: var(--font-weight-medium);
+}
+
+.result-hypothesis {
+    margin: var(--space-2) 0 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+.result-hypothesis-label {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.result-statement {
+    margin-top: var(--space-3);
+    color: var(--color-text-primary);
+}
+
+.result-source {
+    margin: var(--space-3) 0 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
 }
