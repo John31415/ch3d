@@ -717,8 +717,10 @@ function Foundations() {
           in the book. A point that lies on a face or on an edge gives a result that
           depends on the insertion order: with the tetrahedron of the panel, the same
           input produced five vertices in some orders and four in others, according to
-          whether the point entered the initial tetrahedron. This last explanation is our
-          reading of the counts, not something we checked. In the cases we ran, an exact
+          whether the point entered the initial tetrahedron. We checked this reading 
+          on these two inputs: in all 300 orders the point was a vertex exactly when 
+          it was among the first four points chosen. It is not proved in general. 
+          In the cases we ran, an exact
           validator found each result to be a valid triangulation of the surface.
         </p>
 
