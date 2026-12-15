@@ -108,3 +108,20 @@ export function buildPhaseSnapshot(snapshot, previousSnapshot, phase) {
             return snapshot
     }
 }
+
+// The state shown once the whole construction has finished: the hull, with
+// no visible faces, horizon, newly created faces or "just inserted" point
+// highlighted. Faces, edges and vertices are untouched; the last inserted
+// point is still drawn, as an ordinary hull vertex.
+export function clearHighlights(snapshot) {
+    if (!snapshot) return snapshot
+
+    return {
+        ...snapshot,
+        visibleFaceIds: [],
+        visibleFaces: [],
+        horizon: [],
+        createdFaceIds: [],
+        insertedPoint: null,
+    }
+}

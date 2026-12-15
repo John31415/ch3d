@@ -16,6 +16,8 @@ import { parseLabParams, parsePresetParam } from '../features/laboratory/labPara
 import { findPreset } from '../features/laboratory/presets.js'
 import PresetPanel from '../features/laboratory/PresetPanel.jsx'
 import { presetStrings } from '../features/laboratory/strings.js'
+import SceneErrorBoundary from '../components/visualization/SceneErrorBoundary.jsx'
+import { hasWebGL } from '../features/algorithm/webgl.js'
 
 // A preset uses the seed directly as the insertion-order seed (the convention
 // of the 300-order measurements); the random cloud keeps its own derivation.
@@ -37,9 +39,19 @@ function computeRun(preset, pointCount, seed) {
   }
 }
 
+function SceneUnavailable() {
+  return (
+    <p className="lab-nowebgl" role="note">
+      WebGL is not available in this browser, so the 3D scene is hidden. The
+      conflict graph, the inspector and the playback controls still follow the
+      execution.
+    </p>
+  )
+}
+
 function LabRun({ result, inputCount, seed, seedLabel }) {
   const [selectedElement, setSelectedElement] = useState(null)
-
+  const webgl = useMemo(() => hasWebGL(), [])
   const playback = useHullPlayback(result.snapshots, 1000)
 
   const currentSnapshot = playback.currentSnapshot
@@ -64,13 +76,20 @@ function LabRun({ result, inputCount, seed, seedLabel }) {
           </div>
 
           <div className="geometry-scene">
-            <HullViewer
-              snapshot={currentSnapshot}
-              previousSnapshot={previousSnapshot}
-              phase={currentPhase}
-              selectedElement={selectedElement}
-              onSelect={setSelectedElement}
-            />
+            {webgl ? (
+              <SceneErrorBoundary fallback={<SceneUnavailable />}>
+                <HullViewer
+                  snapshot={currentSnapshot}
+                  previousSnapshot={previousSnapshot}
+                  phase={currentPhase}
+                  selectedElement={selectedElement}
+                  onSelect={setSelectedElement}
+                  final={playback.isLast}
+                />
+              </SceneErrorBoundary>
+            ) : (
+              <SceneUnavailable />
+            )}
           </div>
         </section>
 

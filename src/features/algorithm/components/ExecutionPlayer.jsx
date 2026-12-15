@@ -142,6 +142,7 @@ export default function ExecutionPlayer({ n = 30, seed = 42 }) {
                                 phase={phase}
                                 selectedElement={selectedElement}
                                 onSelect={setSelectedElement}
+                                final={playback.isLast}
                             />
                         ) : (
                             <p className="execution-player-nowebgl" role="note">

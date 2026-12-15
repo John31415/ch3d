@@ -1351,3 +1351,15 @@
     font-size: var(--font-size-sm);
     color: var(--color-text-secondary);
 }
+
+.lab-nowebgl {
+    margin: 0;
+    padding: var(--space-4);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-normal);
+    color: var(--color-text-secondary);
+    background: var(--color-surface-secondary);
+    border: var(--border-width) solid var(--color-border);
+    border-left: 3px solid var(--color-warning);
+    border-radius: var(--radius-md);
+}

@@ -1,9 +1,8 @@
 import { useState, useMemo } from 'react'
 import { Canvas } from '@react-three/fiber'
-import { buildPhaseSnapshot } from './hullPhaseSnapshot.js'
+import { buildPhaseSnapshot, clearHighlights } from './hullPhaseSnapshot.js'
 import { useThemeColors } from './themeColors.js'
 import { HullScene } from './HullScene.jsx'
-
 
 export default function HullViewer({
     snapshot,
@@ -11,18 +10,15 @@ export default function HullViewer({
     phase,
     selectedElement = null,
     onSelect,
+    final = false,
 }) {
     const colors = useThemeColors()
     const [cameraActions, setCameraActions] = useState(null)
 
-    const displaySnapshot = useMemo(
-        () => buildPhaseSnapshot(
-            snapshot,
-            previousSnapshot,
-            phase,
-        ),
-        [snapshot, previousSnapshot, phase],
-    )
+    const displaySnapshot = useMemo(() => {
+        const built = buildPhaseSnapshot(snapshot, previousSnapshot, phase)
+        return final ? clearHighlights(built) : built
+    }, [snapshot, previousSnapshot, phase, final])
 
     if (!snapshot) {
         return null
