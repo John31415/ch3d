@@ -43,6 +43,10 @@ function findInitialTetrahedron(points, stats = null) {
         point => !exactCollinear(a.position, b.position, point.position)
     )
 
+    if (!c) {
+        throw new Error('All points are collinear')
+    }
+
     const d = points.find(
         point =>
             point !== a &&
