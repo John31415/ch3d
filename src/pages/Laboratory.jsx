@@ -1,4 +1,3 @@
-
 import { useMemo, useState } from 'react'
 import { computeConvexHull3D } from '../algorithms/convex-hull/algorithm.js'
 import {
@@ -13,23 +12,33 @@ import PlaybackControls from '../components/visualization/PlaybackControls.jsx'
 import ConflictGraphViewer from '../components/visualization/ConflictGraphViewer.jsx'
 import { graphForPhase } from '../algorithms/convex-hull/graphForPhase.js'
 import { useSearchParams } from 'react-router-dom'
-import { parseLabParams } from '../features/laboratory/labParams.js'
+import { parseLabParams, parsePresetParam } from '../features/laboratory/labParams.js'
+import { findPreset } from '../features/laboratory/presets.js'
+import PresetPanel from '../features/laboratory/PresetPanel.jsx'
+import { presetStrings } from '../features/laboratory/strings.js'
 
-export default function Laboratory() {
-  const [params] = useSearchParams()
-  const [pointCount, setPointCount] = useState(() => parseLabParams(params).n)
-  const [seed, setSeed] = useState(() => parseLabParams(params).seed)
+// A preset uses the seed directly as the insertion-order seed (the convention
+// of the 300-order measurements); the random cloud keeps its own derivation.
+function computeRun(preset, pointCount, seed) {
+  try {
+    if (preset) {
+      return {
+        points: preset.points,
+        result: computeConvexHull3D(preset.points, { random: createSeededRandom(seed) }),
+      }
+    }
+    const points = generateRandomPointCloud(pointCount, { random: createSeededRandom(seed) })
+    return {
+      points,
+      result: computeConvexHull3D(points, { random: createSeededRandom(seed ^ 0x9E3779B9) }),
+    }
+  } catch (error) {
+    return { points: [], error: error.message }
+  }
+}
+
+function LabRun({ result, inputCount, seed, seedLabel }) {
   const [selectedElement, setSelectedElement] = useState(null)
-
-  const result = useMemo(() => {
-    const points = generateRandomPointCloud(pointCount, {
-      random: createSeededRandom(seed),
-    })
-
-    return computeConvexHull3D(points, {
-      random: createSeededRandom(seed ^ 0x9E3779B9),
-    })
-  }, [pointCount, seed])
 
   const playback = useHullPlayback(result.snapshots, 1000)
 
@@ -44,29 +53,7 @@ export default function Laboratory() {
   const graphSnapshot = graphForPhase(currentSnapshot, previousSnapshot, currentPhase)
 
   return (
-    <div className="laboratory">
-      <header className="laboratory-header">
-        <div>
-          <span className="section-eyebrow">
-            INTERACTIVE ENVIRONMENT
-          </span>
-
-          <h1>3D Convex Hull Laboratory</h1>
-
-          <p>
-            Explore randomized incremental construction
-            through an interactive geometric simulation.
-          </p>
-        </div>
-      </header>
-
-      <PointCloudControls
-        pointCount={pointCount}
-        setPointCount={setPointCount}
-        seed={seed}
-        setSeed={setSeed}
-      />
-
+    <>
       <div className="laboratory-workspace">
         <section className="geometry-panel">
           <div className="panel-heading">
@@ -111,11 +98,11 @@ export default function Laboratory() {
         <dl className="experiment-metrics">
           <div>
             <dt>Input points</dt>
-            <dd>{pointCount}</dd>
+            <dd>{inputCount}</dd>
           </div>
 
           <div>
-            <dt>Random seed</dt>
+            <dt>{seedLabel}</dt>
             <dd>{seed}</dd>
           </div>
 
@@ -140,6 +127,70 @@ export default function Laboratory() {
           </div>
         </dl>
       </section>
+    </>
+  )
+}
+
+export default function Laboratory() {
+  const [params] = useSearchParams()
+  const [pointCount, setPointCount] = useState(() => parseLabParams(params).n)
+  const [seed, setSeed] = useState(() => parseLabParams(params).seed)
+  const [presetId, setPresetId] = useState(() => parsePresetParam(params))
+
+  const preset = findPreset(presetId)
+  const run = useMemo(
+    () => computeRun(preset, pointCount, seed),
+    [preset, pointCount, seed],
+  )
+
+  return (
+    <div className="laboratory">
+      <header className="laboratory-header">
+        <div>
+          <span className="section-eyebrow">
+            INTERACTIVE ENVIRONMENT
+          </span>
+
+          <h1>3D Convex Hull Laboratory</h1>
+
+          <p>
+            Explore randomized incremental construction
+            through an interactive geometric simulation.
+          </p>
+        </div>
+      </header>
+
+      <PresetPanel
+        preset={preset}
+        onPresetChange={setPresetId}
+        seed={seed}
+        setSeed={setSeed}
+        run={run}
+      />
+
+      {!preset && (
+        <PointCloudControls
+          pointCount={pointCount}
+          setPointCount={setPointCount}
+          seed={seed}
+          setSeed={setSeed}
+        />
+      )}
+
+      {run.error ? (
+        <section className="lab-error" role="alert">
+          <h2>{presetStrings.errorTitle}</h2>
+          <p>{run.error}</p>
+        </section>
+      ) : (
+        <LabRun
+          key={presetId ?? 'random'}
+          result={run.result}
+          inputCount={run.points.length}
+          seed={seed}
+          seedLabel={preset ? presetStrings.orderSeed : 'Random seed'}
+        />
+      )}
     </div>
   )
 }

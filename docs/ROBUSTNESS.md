@@ -17,7 +17,7 @@ Estado: borrador de F3.5. Etiquetas: [Demostrado aquí] · [Citado: clave] · [E
 - **H3** Los signos del predicado son los verdaderos. Se cumple por construcción **si** la cota del filtro es válida (§1, no verificada contra la fuente).
 - **H4** Al menos cuatro puntos no coplanares. Si todos son idénticos, colineales o coplanares se lanza un error con mensaje (la prueba de colinealidad es exacta). Para el caso coplanar, de Berg indica usar el algoritmo plano; este sitio no lo implementa [Decisión].
 - **H5** Posición general **no se exige**. Las degeneraciones locales se aceptan (§3). Esto revisa Q4, que preveía detectarlas.
-- **H6** Duplicados por coordenadas: solo una de las copias llega a ser vértice; cuál, depende del orden.
+- **H6** Duplicados por coordenadas: solo una de las copias llega a ser vértice; cuál es, depende de la permutación (razonado: como mucho una copia entra entre los cuatro iniciales; no comprobado).
 - **H7** Salida con degeneraciones: una triangulación de la frontera de CH(P), sin fusión de caras coplanares (líneas 12–13 de de Berg sin implementar). Puede tener caras vecinas coplanares y vértices en el interior de una faceta o arista. Como todas las caras son triángulos, F = 2V − 4 y E = 3V − 6 (de 3F = 2E y V − E + F = 2) [Demostrado aquí, a partir de Euler].
 - **H8** El análisis de F4 (hacia atrás, 6n − 20) supone que pᵣ es un vértice de CH(Pᵣ) elegido uniformemente. Con puntos en la frontera eso falla; el libro lo trata con "flaps". F4 debe enunciar sus resultados bajo posición general o analizar esta variante aparte.
 

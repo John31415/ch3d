@@ -92,7 +92,7 @@ export const PRESETS = [
         kind: 'stable',
         points: P([...UNIT_TETRA, [-1, -1, -1]]),
         input: 'A tetrahedron plus a second point with the same coordinates as one of its vertices.',
-        outcome: 'Only one of the two copies becomes a vertex (4 faces, 4 vertices); which one depends on the order.',
+        outcome: 'Only one of the two copies becomes a vertex (4 faces, 4 vertices); the other lies on a vertex of the hull and is discarded.',
         measured: [{ faces: 4, vertices: 4, runs: 300 }],
     },
     {
