@@ -1,3 +1,5 @@
+import { PRESET_IDS } from './presets.js'
+
 // Query parameters of the Laboratory deep link: #/laboratory?n=30&seed=42.
 export const LAB_MIN_POINTS = 4
 export const LAB_MAX_POINTS = 100
@@ -29,4 +31,10 @@ export function parseLabParams(params) {
 // Route path (for <Link to>) of the Laboratory with a given input.
 export function labPath(n, seed) {
     return `/laboratory?n=${n}&seed=${seed}`
+}
+
+// `?preset=<id>` of the Laboratory deep link; null if absent or unknown.
+export function parsePresetParam(params) {
+    const id = params.get('preset')
+    return PRESET_IDS.includes(id) ? id : null
 }
