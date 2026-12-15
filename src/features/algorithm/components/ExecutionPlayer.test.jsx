@@ -37,18 +37,30 @@ describe('ExecutionPlayer', () => {
         expect(link.getAttribute('href')).toBe('/laboratory?n=30&seed=42')
     })
 
-    it('embeds the playback panel as a level-3 heading', () => {
+    it('opens on the graph tab, with the playback as a level-3 heading', () => {
         webgl = true
         mount()
+        const graphTab = screen.getByRole('tab', { name: 'Graph' })
+        expect(graphTab.getAttribute('aria-selected')).toBe('true')
         expect(screen.queryAllByRole('heading', { level: 3, name: 'Algorithm playback' }).length).toBe(1)
-        expect(screen.queryAllByRole('heading', { level: 2 }).length).toBe(0)
     })
 
-    it('switches between the graph and the inspector', () => {
+    it('switches between graph, inspector and P(e)', () => {
         webgl = true
         mount()
         fireEvent.click(screen.getByRole('tab', { name: 'Inspector' }))
         expect(screen.queryAllByRole('heading', { level: 3, name: 'Iteration inspector' }).length).toBe(1)
         expect(screen.queryAllByRole('heading', { name: 'Conflict graph' }).length).toBe(0)
+        fireEvent.click(screen.getByRole('tab', { name: 'P(e)' }))
+        expect(screen.queryAllByRole('heading', { level: 3, name: 'Conflict lists of a horizon edge' }).length).toBe(1)
+    })
+
+    it('toggles the floating windows', () => {
+        webgl = true
+        const { container } = mount()
+        const layout = container.querySelector('.execution-player-layout')
+        expect(layout.getAttribute('data-float')).toBe('true')
+        fireEvent.click(screen.getByRole('button', { name: 'Floating windows' }))
+        expect(layout.getAttribute('data-float')).toBe('false')
     })
 })

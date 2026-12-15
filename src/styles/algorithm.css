@@ -256,95 +256,6 @@
     margin-top: var(--space-3);
 }
 
-.execution-player {
-    display: grid;
-    gap: var(--space-4);
-}
-
-.execution-player-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-4);
-    align-items: baseline;
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: var(--font-size-sm);
-    color: var(--color-text-muted);
-}
-
-.execution-player-layout {
-    display: grid;
-    gap: var(--space-4);
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-    align-items: start;
-}
-
-.execution-player-stage {
-    display: grid;
-    gap: var(--space-4);
-    min-width: 0;
-}
-
-.execution-player-scene {
-    height: 420px;
-    min-height: 0;
-    border: var(--border-width) solid var(--color-border);
-    border-radius: var(--radius-lg);
-    background: var(--color-scene-background);
-    overflow: hidden;
-}
-
-.execution-player-nowebgl {
-    margin: 0;
-    padding: var(--space-4);
-    color: var(--color-text-secondary);
-}
-
-.execution-player-tabs {
-    display: flex;
-    gap: var(--space-2);
-}
-
-.execution-player-tabs button {
-    padding: var(--space-2) var(--space-4);
-    border-radius: var(--radius-md);
-    border: var(--border-width) solid var(--color-border);
-    background: var(--color-surface);
-    color: var(--color-text-secondary);
-    font: inherit;
-    cursor: pointer;
-}
-
-.execution-player-tabs button[aria-selected='true'] {
-    border-color: var(--color-interactive);
-    color: var(--color-text-primary);
-    font-weight: var(--font-weight-semibold);
-}
-
-.execution-player-tabs button:focus-visible {
-    outline: 2px solid var(--color-focus-ring);
-    outline-offset: 2px;
-}
-
-@media (min-width: 1101px) and (min-height: 900px) {
-    .execution-player-code {
-        position: sticky;
-        top: calc(var(--topbar-height) + var(--space-4));
-    }
-}
-
-@media (max-width: 1100px) {
-    .execution-player-layout {
-        grid-template-columns: minmax(0, 1fr);
-    }
-}
-
-@media (max-width: 760px) {
-    .execution-player-scene {
-        height: 320px;
-    }
-}
-
 .pe-widget {
     display: grid;
     gap: var(--space-3);
@@ -427,4 +338,236 @@
         grid-template-columns: minmax(0, 1fr);
         gap: var(--space-1);
     }
+}
+
+/* ---- Algorithm: ancho completo (índice horizontal) ---- */
+@media (min-width: 1100px) {
+    .algorithm-page.foundations-page {
+        display: block;
+    }
+
+    .algorithm-page.foundations-page .section-index {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: var(--space-2) var(--space-5);
+        margin: 0 0 var(--space-6);
+        padding: 0 0 var(--space-3);
+        border-left: 0;
+        border-bottom: var(--border-width) solid var(--color-border);
+    }
+
+    /* El reproductor también usa la columna del número de sección. */
+    .algorithm-page.foundations-page .concept-section>.concept-wide {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ---- ExecutionPlayer ---- */
+.execution-player {
+    display: grid;
+    gap: var(--space-4);
+    min-width: 0;
+}
+
+.execution-player-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    align-items: baseline;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+}
+
+.execution-player-float-toggle {
+    display: none;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-sm);
+    border: var(--border-width) solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+    font: inherit;
+    cursor: pointer;
+}
+
+.execution-player-float-toggle[aria-pressed='true'] {
+    border-color: var(--color-interactive);
+    color: var(--color-text-primary);
+}
+
+.execution-player-float-toggle:focus-visible,
+.execution-player-tabs button:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+}
+
+.execution-player-layout {
+    display: grid;
+    gap: var(--space-5);
+    min-width: 0;
+}
+
+.execution-player-layout>* {
+    min-width: 0;
+}
+
+/* Ventana: controles encima de la escena. */
+.execution-player-dock {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+}
+
+.execution-player-scene {
+    position: relative;
+    height: 420px;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-scene-background);
+    overflow: hidden;
+}
+
+.execution-player-nowebgl {
+    margin: 0;
+    padding: var(--space-4);
+    color: var(--color-text-secondary);
+}
+
+/* Controles: una columna, sin sticky. */
+.execution-player .playback-controls {
+    position: static;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "header" "phase" "actions" "progress";
+    row-gap: var(--space-3);
+}
+
+.execution-player .playback-actions {
+    justify-self: start;
+}
+
+.execution-player .playback-phase-title,
+.execution-player .playback-phase-description {
+    max-width: none;
+}
+
+/* Pestañas y paneles. */
+.execution-player-details {
+    display: grid;
+    gap: var(--space-3);
+}
+
+.execution-player-tabs {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.execution-player-tabs button {
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-md);
+    border: var(--border-width) solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+    font: inherit;
+    cursor: pointer;
+}
+
+.execution-player-tabs button[aria-selected='true'] {
+    border-color: var(--color-interactive);
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-semibold);
+}
+
+.execution-player .conflict-graph-panel {
+    height: 480px;
+    overflow: auto;
+    position: static;
+    max-width: 100%;
+    margin: 0;
+}
+
+.execution-player .step-inspector {
+    position: static;
+    max-width: 100%;
+    margin: 0;
+}
+
+.execution-player-notes {
+    margin-top: var(--space-6);
+}
+
+.execution-player-notes h3 {
+    margin: 0 0 var(--space-3);
+}
+
+@media (max-width: 760px) {
+    .execution-player-scene {
+        height: 320px;
+    }
+
+    .execution-player .conflict-graph-panel {
+        height: 360px;
+    }
+}
+
+/* ---- Modo flotante: controles + escena abajo a la derecha ---- */
+@media (min-width: 1280px) and (min-height: 720px) {
+    .execution-player-float-toggle {
+        display: inline-block;
+    }
+
+    .execution-player-layout[data-float='true'] {
+        --ep-float-w: clamp(340px, 26vw, 460px);
+        padding-right: max(0px,
+                calc(var(--ep-float-w) + var(--space-8) - var(--ep-free-right, 0px)));
+    }
+
+    .execution-player-layout[data-float='true'] .execution-player-dock {
+        position: fixed;
+        right: var(--space-4);
+        bottom: var(--space-4);
+        width: var(--ep-float-w);
+        z-index: var(--z-overlay);
+        gap: var(--space-2);
+        transition: opacity var(--transition-normal);
+    }
+
+    .execution-player-layout[data-float='true'] .execution-player-dock[data-active='false'] {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    .execution-player-layout[data-float='true'] .playback-controls {
+        padding: var(--space-3);
+        row-gap: var(--space-2);
+        box-shadow: var(--shadow-popover);
+    }
+
+    /* Se oculta solo el rótulo; la descripción de la fase se mantiene. */
+    .execution-player-layout[data-float='true'] .playback-header .section-eyebrow {
+        display: none;
+    }
+
+    .execution-player-layout[data-float='true'] .execution-player-scene {
+        height: calc(var(--ep-float-w) * 0.75);
+        box-shadow: var(--shadow-popover);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .execution-player-dock {
+        transition: none !important;
+    }
+}
+
+/* El reproductor nunca debe pintar por encima de la barra superior. */
+.execution-player {
+    isolation: isolate;
+}
+
+.execution-player .playback-controls {
+    z-index: auto;
 }

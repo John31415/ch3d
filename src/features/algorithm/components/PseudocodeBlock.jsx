@@ -15,15 +15,30 @@ function counterFor(line, counters) {
     return null
 }
 
+export function PseudocodeNotes() {
+    const noted = PSEUDOCODE_LINES.filter((line) => S.notes[line.n])
+
+    return (
+        <dl className="pseudocode-notes">
+            {noted.map((line) => (
+                <div key={line.n}>
+                    <dt>Line {line.n}</dt>
+                    <dd>{S.notes[line.n]}</dd>
+                </div>
+            ))}
+        </dl>
+    )
+}
+
 function PseudocodeBlock({
     phaseId = null,
     isInitial = false,
     isFinal = false,
     counters = null,
     onSelectLine = null,
+    showNotes = true,
 }) {
     const { active, early } = activeLines({ phaseId, isInitial, isFinal })
-    const noted = PSEUDOCODE_LINES.filter((line) => S.notes[line.n])
 
     return (
         <figure className="pseudocode-block">
@@ -100,14 +115,7 @@ function PseudocodeBlock({
                 })}
             </ol>
 
-            <dl className="pseudocode-notes">
-                {noted.map((line) => (
-                    <div key={line.n}>
-                        <dt>Line {line.n}</dt>
-                        <dd>{S.notes[line.n]}</dd>
-                    </div>
-                ))}
-            </dl>
+            {showNotes ? <PseudocodeNotes /> : null}
         </figure>
     )
 }
