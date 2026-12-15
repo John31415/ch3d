@@ -356,4 +356,4 @@ npm run build 2>&1 | tail -30
 
 
 F1 → Hecha
-F2 hecha (F2a + F2b)
+F2 hecha (F2a + F2b)F3 hecha (F3a + F3b)
