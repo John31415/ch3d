@@ -167,12 +167,14 @@ export const boundsStrings = {
 export const predicateStrings = {
     label: 'Fig. 8.1',
     caption:
-        'What the plain floating-point predicate does. Panel A compares orient3d with the exact sign ' +
-        '(computed with integers, from the same doubles) on four faces found by measurement: one ' +
-        'where they agree and three where they do not. Panel B measures, for points moved a distance ' +
-        '2^-k off the plane of a random face, how often the two signs differ. Panel C lists what ' +
-        'the algorithm returns on degenerate inputs. Everything here is experimental evidence: one ' +
-        'generator, one pattern of perturbation, a fixed seed. It proves nothing in general.',
+        'What the plain floating-point predicate does (orient3dFloat). The algorithm does not use it: ' +
+        'orient3d adds an error filter and an exact fallback. Panel A compares the plain predicate with ' +
+        'the exact sign (computed with integers, from the same doubles) on four faces found by ' +
+        'measurement: one where they agree and three where they do not. Panel B measures, for points ' +
+        'moved a distance 2^-k off the plane of a random face, how often the two signs differ. Panel C ' +
+        'lists what the algorithm returns on degenerate inputs, measured with the robust predicate. ' +
+        'Everything here is experimental evidence: one generator, one pattern of perturbation, a ' +
+        'fixed seed. It proves nothing in general.',
     exampleLabel: 'Example',
     examples: {
         control: 'Control: both signs agree',

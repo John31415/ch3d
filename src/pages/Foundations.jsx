@@ -270,9 +270,11 @@ function Foundations() {
               below <Tex>{String.raw`2^{51}`}</Tex>, so double-precision arithmetic is
               exact and so is the sign. With arbitrary real coordinates, such as the
               random points of the Laboratory, it is not: rounding can give the wrong
-              sign for nearly coplanar points. The code computes a plain
-              floating-point determinant with no tolerance; what that implies, and
-              how to handle it, is the subject of the robustness section.
+              sign for nearly coplanar points. For that reason the algorithm does
+              not use the plain determinant alone: <code>orient3d</code> computes it
+              with an error bound and, when the result is not clearly away from
+              zero, recomputes the sign in exact integer arithmetic. The robustness
+              section measures what the plain version does.
             </p>
           </>
         }
@@ -661,25 +663,29 @@ function Foundations() {
         why={
           <>
             The correctness argument of the next phase assumes that every sign is the
-            true sign. This section measures how far that holds for the code of this
-            site, so that the assumption is stated as an assumption and not hidden.
+            true sign. This section measures what a plain floating-point predicate does
+            when that fails, and states what the code of this site does instead.
           </>
         }
         wide={<PredicateFigure />}
       >
         <p>
           Every decision of the algorithm is the sign of{' '}
-          <Tex>{String.raw`\operatorname{orient}(a,b,c,p)`}</Tex>. The code computes
-          it as a plain floating-point determinant with no tolerance, and compares
-          the result with <Tex>0</Tex> exactly: a face is visible when the value is{' '}
-          <em>greater than</em> zero, and the search for the initial tetrahedron
-          rejects a candidate only when the value <em>equals</em> zero. When every
-          coordinate is a small integer the computation is exact (section 03). With
-          arbitrary real coordinates it is not.
+          <Tex>{String.raw`\operatorname{orient}(a,b,c,p)`}</Tex>: a face is visible when
+          the value is <em>greater than</em> zero, and the search for the initial
+          tetrahedron rejects a candidate only when the value <em>equals</em> zero.
+          The obvious implementation is a plain floating-point determinant compared
+          with <Tex>0</Tex> exactly (<code>orient3dFloat</code> in the code). When every
+          coordinate is a small integer it is exact (section 03); with arbitrary real
+          coordinates it is not. The algorithm uses <code>orient3d</code> instead: the
+          same determinant with an error bound, and an exact integer recomputation of
+          the sign when the bound cannot decide. The panels below measure the plain
+          version.
         </p>
 
         <p>
-          Panel A uses four faces found by measurement. In the control the floating-point
+          Panel A uses four faces found by measurement,
+          evaluated with the plain predicate. In the control the floating-point
           sign and the exact sign agree. In the other three they do not: a point that is
           off the plane gets the value <Tex>0</Tex>, a point that is exactly on the plane
           gets a sign, and a point gets the opposite sign. The “exact” sign is computed
@@ -703,26 +709,28 @@ function Foundations() {
 
         <p>
           <strong>Degenerate inputs.</strong> Panel C shows what the algorithm returns when
-          the input is not in general position. Only a global degeneracy is detected:
-          all points coplanar, all collinear, or all identical raise an error. The local
-          ones are not detected. A duplicate point never becomes a vertex. The eight
-          vertices of a cube give 12 triangles, so each square is split in two instead of
-          being one facet as in the book. A point that lies on a face or on an edge gives
-          a result that depends on the insertion order: with the tetrahedron of the panel,
-          the same input produced five vertices in some orders and four in others,
-          according to whether the point entered the initial tetrahedron. This last
-          explanation is our reading of the counts, not something we checked.
+          the input is not in general position (measured with the robust predicate, on
+          integer coordinates). A global degeneracy raises an error: all points coplanar,
+          all collinear, or all identical. Local degeneracies are neither detected nor
+          rejected. A duplicate point never becomes a vertex. The eight vertices of a cube
+          give 12 triangles, so each square is split in two instead of being one facet as
+          in the book. A point that lies on a face or on an edge gives a result that
+          depends on the insertion order: with the tetrahedron of the panel, the same
+          input produced five vertices in some orders and four in others, according to
+          whether the point entered the initial tetrahedron. This last explanation is our
+          reading of the counts, not something we checked. In the cases we ran, an exact
+          validator found each result to be a valid triangulation of the surface.
         </p>
 
         <p>
           <strong>Hypothesis used in this site.</strong> The statements of the previous
-          sections hold under general position: no point lies in the plane of three others,
-          and the signs of the predicate are the true ones. The code does not enforce
-          either condition, so outside it the output is a triangulation that may not be the
-          one the theory describes, and for points closer to a plane than the predicate can
-          resolve it may be wrong. A production implementation would use exact or
-          adaptive-precision arithmetic; this site keeps the plain predicate and states its
-          limits instead.
+          sections hold under general position: no point lies in the plane of three others.
+          The code does not enforce it, so outside it the output is a triangulation that
+          may not be the one the theory describes (for instance, with coplanar neighbouring
+          faces). The signs of the predicate, on the other hand, are the true ones by
+          construction, because of the exact fallback. The error bound of the filter is
+          taken by analogy with Shewchuk’s work and checked only on the test inputs of
+          this site, not proved here.
         </p>
       </ConceptSection>
     </article>
