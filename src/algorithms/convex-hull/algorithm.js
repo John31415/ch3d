@@ -70,7 +70,7 @@ function findInitialTetrahedron(points, stats = null) {
 
 export function computeConvexHull3D(
     points,
-    { random = Math.random, stats = null } = {}
+    { random = Math.random, stats = null, onStep = null } = {}
 ) {
     if (!Array.isArray(points)) {
         throw new TypeError('Points must be an array')
@@ -205,6 +205,14 @@ export function computeConvexHull3D(
         })
     )
 
+    onStep?.({
+        index: -1,
+        hull,
+        graph,
+        remainingPoints,
+        processedPoints: [...processedPoints],
+    })
+
     for (let i = 0; i < remainingPoints.length; i++) {
         const point = remainingPoints[i]
 
@@ -280,6 +288,15 @@ export function computeConvexHull3D(
         snapshot.conflictGraphStages = conflictGraphStages
 
         snapshots.push(snapshot)
+
+        onStep?.({
+            index: i,
+            pointId: point.id,
+            hull,
+            graph,
+            remainingPoints: remainingPoints.slice(i + 1),
+            processedPoints: [...processedPoints],
+        })
     }
 
     return {
