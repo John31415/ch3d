@@ -178,3 +178,13 @@ Q1 idioma de la UI · Q2 alcance de edición de puntos · Q3 profundidad de la d
 - Hallazgos: findVisibleFaces escanea todas las caras (no lee F_conflict); stats.createdFaces excluye las 4 iniciales (total = 4 + createdFaces); la entrada mala de N.5 no está en posición general y fuerza ≈ 2n³/27 pruebas.
 - Pendiente: (a) revisión visual; (b) resultsMap sin lema de la cuña ni matiz en `correctness`; (c) "Shape" de N.5 sin demostrar; (d) embebidez de C_r sin demostrar; (e) renumerar teoremas provisionales N.1–N.5; (f) ROBUSTNESS.md H8, audit/algorithm.md y variantRows; (g) verificar claves listed; (h) colSpan (F8).
 - Historial: F4a | Hecha | 2026-12-16 | Result/Theorem/Lemma, mapa N.0, corrección, peor caso Θ(n³), Lemma 11.3.
+## Cierre de F4b (2026-12-16)
+
+- Estado: F4 hecha (F4a + F4b). Analysis con secciones 00–07. Revisión visual de 00–07 pendiente de confirmar.
+- Tests: 110 archivos, 703 tests en verde (suite completa, 224 s). ESLint limpio. Build OK.
+- Nuevo: features/analysis/{sortByHull,conflictMeasure}.js (+test de sortByHull); components/{ConflictCostSection,AssemblySection,LowerBoundSection,SortingFigure,EmpiricalSection,ConflictRatioFigure} (+tests); referencia `grigoriev1996` (read: versión STOC 1996).
+- Resultados: Thm 9.15 (cited, demostración reproducida; corrige "y ∈ D(Δ)" por "x_r ∈ D(Δ)"), Lemma 11.6 (proved, 48 n ln n en posición general; el libro da 96 con flaps), Thm 11.7 (proved), Thm A.6 (Ω(n log n), proved sobre cota citada; árboles de decisión aleatorizados de grado acotado). Resultados propios numerados A.1–A.6.
+- Hallazgos: la implementación es Ω(n²) con todos los puntos extremos (escanea caras, reconecta half-edges y copia estado). Σ|P(e)| = conflictChecks − 4(n−4) + createdFaces.
+- [Experimental] Σ|P(e)|/(n ln n), 10 semillas, n=25..400: bola 5.20→8.00; esfera 6.38→12.89, aún creciendo.
+- Pendiente: (a) revisión visual, incluido n=400 en la figura 7.1; (b) embebidez de C_r sin demostrar y Lemma A.1 solo citado; (c) cota del filtro de orient3d sin contrastar (shewchuk1997 sigue listed); (d) revisar docs/audit/algorithm.md sobre los tests del tetraedro; (e) el texto de la sección 07 fija cifras medidas; (f) F8: colSpan.
+- Historial: F4b | Hecha | 2026-12-16 | Teorema 9.15, Lemma 11.6, Thm 11.7, cota inferior, teoría vs. experimento.
