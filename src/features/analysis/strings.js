@@ -34,3 +34,15 @@ export const invariantStrings = {
     ok: 'holds',
     fail: 'FAILS',
 }
+
+export const worstCaseStrings = {
+    label: 'Fig. N.2',
+    caption:
+        'Measured on the real algorithm with the input of Theorem N.5. conflictChecks counts ' +
+        'candidate points tested against new faces (lines 17\u201319). The bound is the value ' +
+        'proved above; measured values may exceed it. n doubles from row to row, so a ratio ' +
+        'near 8 is what cubic growth predicts. This is a measurement, not a proof.',
+    run: 'Run measurement',
+    stale: 'Press the button to run the algorithm on the worst-case input.',
+    tableLabel: 'Conflict tests on the worst-case input',
+}

@@ -11,6 +11,7 @@ import Theorem from '../components/ui/Theorem.jsx'
 import Lemma from '../components/ui/Lemma.jsx'
 import Tex from '../components/ui/Tex.jsx'
 import InvariantsFigure from "../features/analysis/components/InvariantsFigure.jsx";
+import WorstCaseFigure from "../features/analysis/components/WorstCaseFigure.jsx"
 
 // `foundations-page` is reused for the numbered-section layout and the index
 // (to be renamed to a shared class in F8, like Algorithm).
@@ -294,11 +295,87 @@ function Analysis() {
             >
               <p>
                 For every set of <Tex>{String.raw`n`}</Tex> points and every insertion order, algorithm
-                CONVEXHULL runs in <Tex>{String.raw`O(n^3)`}</Tex> time. The matching lower bound
-                (an input and an order that force <Tex>{String.raw`\Omega(n^3)`}</Tex>) is the other half
-                of the exercise and is added once it has been measured.
+                CONVEXHULL runs in <Tex>{String.raw`O(n^3)`}</Tex> time. A matching lower bound is Theorem N.5.
               </p>
             </Theorem>
+            <Theorem
+              number="N.5"
+              name="Worst case, lower bound"
+              status="exercise"
+              hypothesis="a specific input and insertion order; not in general position (all p_i are coplanar). Exact predicates"
+              source={{ id: 'deBerg2008', locator: 'Exercise 11.2' }}
+              proofTitle="Proof (construction)"
+              proof={
+                <>
+                  <p>
+                    <strong>Input.</strong> <Tex>{String.raw`p_i=(i,i^2,0)`}</Tex> for{' '}
+                    <Tex>{String.raw`0\le i<m`}</Tex> lie on a parabola, so they are in strictly convex
+                    position. Let <Tex>{String.raw`c=(1,\tfrac32)`}</Tex>. At <Tex>{String.raw`x=1`}</Tex> the
+                    triangle <Tex>{String.raw`p_0p_1p_2`}</Tex> spans <Tex>{String.raw`1\le y\le 2`}</Tex> and{' '}
+                    <Tex>{String.raw`0<1<2`}</Tex>, so <Tex>{String.raw`c`}</Tex> is interior to it, hence to
+                    the base polygon. Let <Tex>{String.raw`q_j=(1,\tfrac32,j)`}</Tex>. The points{' '}
+                    <Tex>{String.raw`p_3,\dots,p_{m-1}`}</Tex> are coplanar with{' '}
+                    <Tex>{String.raw`p_0p_1p_2`}</Tex>, so the first four points are{' '}
+                    <Tex>{String.raw`p_0,p_1,p_2,q_1`}</Tex>, and the rest arrive as{' '}
+                    <Tex>{String.raw`p_3,\dots,p_{m-1},q_2,\dots,q_K`}</Tex>.
+                  </p>
+                  <p>
+                    <strong>Shape.</strong> After the <Tex>{String.raw`p_i`}</Tex> the hull is the pyramid with
+                    apex <Tex>{String.raw`q_1`}</Tex> over the base polygon. Its lateral faces are the{' '}
+                    <Tex>{String.raw`m`}</Tex> triangles <Tex>{String.raw`p_ip_{i+1}q_1`}</Tex> (indices mod{' '}
+                    <Tex>{String.raw`m`}</Tex>); the base is some triangulation of the polygon.
+                  </p>
+                  <p>
+                    <strong>Visibility.</strong> Suppose the hull is the pyramid with apex{' '}
+                    <Tex>{String.raw`q_j`}</Tex>. Let <Tex>{String.raw`L`}</Tex> be the affine function that
+                    vanishes on the line <Tex>{String.raw`p_ip_{i+1}`}</Tex>, with <Tex>{String.raw`L<0`}</Tex>{' '}
+                    inside the polygon. The plane of the lateral face is{' '}
+                    <Tex>{String.raw`L(x,y)+\kappa z=0`}</Tex> with{' '}
+                    <Tex>{String.raw`\kappa=-L(c)/j>0`}</Tex>. The other base vertices have{' '}
+                    <Tex>{String.raw`L<0`}</Tex>, so the positive side is the outer one. At the point{' '}
+                    <Tex>{String.raw`(c,t)`}</Tex> the value is{' '}
+                    <Tex>{String.raw`L(c)\,(1-t/j)`}</Tex>, which is positive exactly when{' '}
+                    <Tex>{String.raw`t>j`}</Tex>. So every <Tex>{String.raw`q_t`}</Tex> with{' '}
+                    <Tex>{String.raw`t>j`}</Tex> sees every lateral face. No pending point sees a base
+                    triangle: the plane is <Tex>{String.raw`z=0`}</Tex>, the outer side is{' '}
+                    <Tex>{String.raw`z<0`}</Tex>, and every <Tex>{String.raw`q_t`}</Tex> has{' '}
+                    <Tex>{String.raw`z>0`}</Tex>.
+                  </p>
+                  <p>
+                    <strong>Stage of <Tex>{String.raw`q_{j+1}`}</Tex>.</strong> The visible faces are the{' '}
+                    <Tex>{String.raw`m`}</Tex> lateral faces. The horizon is the set of{' '}
+                    <Tex>{String.raw`m`}</Tex> base edges: each borders one lateral face (visible) and one
+                    base triangle (not visible); adjacent lateral faces are both visible. The new faces{' '}
+                    <Tex>{String.raw`p_ip_{i+1}q_{j+1}`}</Tex> form the pyramid with apex{' '}
+                    <Tex>{String.raw`q_{j+1}`}</Tex>, so the argument repeats. For each horizon edge,{' '}
+                    <Tex>{String.raw`P(e)`}</Tex> holds the pending points of the lateral face, that is{' '}
+                    <Tex>{String.raw`q_{j+1},\dots,q_K`}</Tex>, and none from the base triangle. Discarding{' '}
+                    <Tex>{String.raw`q_{j+1}`}</Tex> leaves <Tex>{String.raw`K-j-1`}</Tex> tests per edge.
+                  </p>
+                  <p>
+                    <strong>Total.</strong>{' '}
+                    <Tex>{String.raw`\sum_{j=1}^{K-1} m(K-j-1)=m(K-1)(K-2)/2`}</Tex>, a lower bound because
+                    the stages of the <Tex>{String.raw`p_i`}</Tex> add more tests. With{' '}
+                    <Tex>{String.raw`m\approx n/3`}</Tex> and <Tex>{String.raw`K\approx 2n/3`}</Tex> this is
+                    about <Tex>{String.raw`2n^3/27`}</Tex>. ∎
+                  </p>
+                </>
+              }
+            >
+              <p>
+                For every <Tex>{String.raw`m\ge3`}</Tex> and <Tex>{String.raw`K\ge2`}</Tex>, on the input above
+                the number of candidate tests of lines 17&ndash;19 is at least{' '}
+                <Tex>{String.raw`m(K-1)(K-2)/2`}</Tex>. Choosing <Tex>{String.raw`m\approx n/3`}</Tex> gives{' '}
+                <Tex>{String.raw`\Omega(n^3)`}</Tex>. Together with Theorem N.4, the worst case of the
+                algorithm is <Tex>{String.raw`\Theta(n^3)`}</Tex>.
+              </p>
+              <p>
+                The input is degenerate, and the bound is for this algorithm with the stated order.
+                It shows that a bad permutation costs cubic time; it says nothing about the expected cost.
+              </p>
+            </Theorem>
+
+            <WorstCaseFigure />
           </>
         }
       >
