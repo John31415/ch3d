@@ -167,3 +167,14 @@ Q1 idioma de la UI · Q2 alcance de edición de puntos · Q3 profundidad de la d
 - Incidente: 19950cd perdió el error "All points are collinear"; corregido en 8b57461.
 - Pendiente: (a) contrastar la cota del filtro con el artículo; (b) revisar docs/audit/algorithm.md y variantRows (decían "tests exactos en coma flotante" para el tetraedro); (c) H6 duplicados razonado, no medido; (d) test del cableado de `final`; (e) StatusBadge en la nota de presets; (f) F8: visor 2D sin WebGL; (g) F4: H8, backwards analysis bajo posición general.
 - Historial: F3.5 | Hecha | 2026-12-15 | Predicado robusto, oráculo exacto, comportamiento por clase degenerada, ROBUSTNESS.md, presets.
+
+## Cierre de F4a (2026-12-16)
+
+- Estado: F4a hecha (N.0–N.3 del ROADMAP: mapa de resultados, corrección, peor caso, cambio estructural esperado). F4b pendiente: Σ|P(e)| (Teorema 9.15), ensamblado O(n log n), cota inferior Ω(n log n), teoría vs. experimento. Revisión visual manual pendiente de confirmar.
+- Tests: 106 archivos, 693 tests en verde. ESLint limpio. Build OK (JS inicial 297,26 kB; Analysis 41,74 kB).
+- Nuevo: components/ui/{Result,Theorem,Lemma}; features/analysis/{resultsMap,sectionPaths,strings,verifyInvariants,worstCaseInput,worstCaseMeasure,expectedStructure}.js (+tests) y components/{ResultsTable,InvariantsFigure,WorstCaseFigure,ExpectedFacesFigure}; styles/analysis.css; `onStep` opcional en computeConvexHull3D; claves listed shewchuk1997, clarksonShor1989, mulmuley1994.
+- Analysis.jsx ids: results-map, correctness, worst-case, expected-structure. Resultados en la página: Lemma N.1 (región visible, cited), N.2 (cuña), Thm N.3 (corrección, por inducción), N.4 (peor caso, cota superior), N.5 (cota inferior Θ(n³)), Lemma 11.3 (6n−20).
+- Hipótesis: N.3 y Lemma 11.3 bajo posición general; N.1 sin ella (evidencia en cubo+centro, 40 órdenes). Lemma 11.3 corrige al libro: los cuatro iniciales pueden ser interiores (cuenta con k).
+- Hallazgos: findVisibleFaces escanea todas las caras (no lee F_conflict); stats.createdFaces excluye las 4 iniciales (total = 4 + createdFaces); la entrada mala de N.5 no está en posición general y fuerza ≈ 2n³/27 pruebas.
+- Pendiente: (a) revisión visual; (b) resultsMap sin lema de la cuña ni matiz en `correctness`; (c) "Shape" de N.5 sin demostrar; (d) embebidez de C_r sin demostrar; (e) renumerar teoremas provisionales N.1–N.5; (f) ROBUSTNESS.md H8, audit/algorithm.md y variantRows; (g) verificar claves listed; (h) colSpan (F8).
+- Historial: F4a | Hecha | 2026-12-16 | Result/Theorem/Lemma, mapa N.0, corrección, peor caso Θ(n³), Lemma 11.3.
