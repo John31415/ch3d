@@ -10,9 +10,11 @@ import '../styles/analysis.css'
 import Theorem from '../components/ui/Theorem.jsx'
 import Lemma from '../components/ui/Lemma.jsx'
 import Tex from '../components/ui/Tex.jsx'
-import InvariantsFigure from "../features/analysis/components/InvariantsFigure.jsx";
+import InvariantsFigure from "../features/analysis/components/InvariantsFigure.jsx"
 import WorstCaseFigure from "../features/analysis/components/WorstCaseFigure.jsx"
 import ExpectedFacesFigure from '../features/analysis/components/ExpectedFacesFigure.jsx'
+import ConflictCostSection from '../features/analysis/components/ConflictCostSection.jsx'
+
 
 // `foundations-page` is reused for the numbered-section layout and the index
 // (to be renamed to a shared class in F8, like Algorithm).
@@ -33,6 +35,7 @@ function Analysis() {
         <Link to={sectionPath('/analysis', 'correctness')}>01. Invariants and correctness</Link>
         <Link to={sectionPath('/analysis', 'worst-case')}>02. Cost and worst case</Link>
         <Link to={sectionPath('/analysis', 'expected-structure')}>03. Expected structural change</Link>
+        <Link to={sectionPath('/analysis', 'conflict-cost')}>04. Cost of conflicts</Link>
       </nav>
 
       <ConceptSection
@@ -484,6 +487,7 @@ function Analysis() {
           there are few faces to share among many points, so the average number around a point is at most 6.
         </p>
       </ConceptSection>
+      <ConflictCostSection />
     </article>
   )
 }
