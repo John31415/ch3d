@@ -46,3 +46,18 @@ export const worstCaseStrings = {
     stale: 'Press the button to run the algorithm on the worst-case input.',
     tableLabel: 'Conflict tests on the worst-case input',
 }
+
+export const expectedStrings = {
+    label: 'Fig. N.3',
+    caption:
+        'One fixed random point set, many random insertion orders. For each order the faces ' +
+        'created at every stage are read from the real run, and the total counts the 4 initial ' +
+        'faces. The table shows how often a stage creates each number of faces (0 = the point ' +
+        'was inside). This estimates the expectation of Lemma 11.3 for this set; it is not a proof.',
+    sliderN: 'Number of points',
+    sliderSeed: 'Point set seed',
+    sliderRuns: 'Number of random orders',
+    run: 'Sample random orders',
+    stale: 'Press the button to sample insertion orders for these values.',
+    tableLabel: 'Faces created per stage, over all sampled orders',
+}
