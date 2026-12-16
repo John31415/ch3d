@@ -29,8 +29,13 @@ describe('ResultsTable', () => {
         const { container } = renderTable({ sectionPaths: {} })
         const deps = container.querySelector('[data-row="thm-11-7"] .results-deps').textContent
         assert.ok(deps.includes('Lemma 11.3') && deps.includes('Lemma 11.6'))
-        const lower = container.querySelector('[data-row="lower-bound"]').textContent
-        assert.ok(lower.includes('Source pending'))
+    })
+
+    it('marks a pending source', () => {
+        const rows = [{ id: 'x', label: 'X', status: 'cited', hypothesis: 'h', source: null,
+            pending: true, dependsOn: [], section: 'none' }]
+        const { container } = renderTable({ rows, sectionPaths: {} })
+        assert.equal(container.textContent.includes('Source pending'), true)
     })
 
     it('has no unknown citation or status markers', () => {

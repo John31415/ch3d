@@ -14,7 +14,7 @@ export const VARIANT_ROWS = [
         id: 'first-four',
         topic: 'First four points',
         deBerg: 'Scans P for four points that are not coplanar; the rest is permuted afterwards.',
-        here: 'The whole input is permuted first. a is the first point, b the first distinct one, c the first not collinear with a and b, d the first not coplanar with a, b, c. The tests are exact zero tests in floating point.',
+        here: 'The whole input is permuted first. a is the first point, b the first distinct one, c the first not collinear with a and b, d the first not coplanar with a, b, c. These tests are exact: an exact collinearity test for c, and the sign of the filtered orientation predicate for d.',
         sacks: 'Permutes all points and starts from p₁p₂p₃p₄, assuming they are not coplanar.',
         status: 'cited',
         note: null,

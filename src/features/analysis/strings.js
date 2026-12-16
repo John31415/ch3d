@@ -18,7 +18,7 @@ export const analysisStrings = {
 }
 
 export const invariantStrings = {
-    label: 'Fig. N.1',
+    label: 'Fig. A.1',
     caption:
         'The real algorithm is run and, after every stage r, the exact oracle checks I1 ' +
         '(valid closed triangulated surface containing every processed point) and I2 ' +
@@ -36,9 +36,9 @@ export const invariantStrings = {
 }
 
 export const worstCaseStrings = {
-    label: 'Fig. N.2',
+    label: 'Fig. A.2',
     caption:
-        'Measured on the real algorithm with the input of Theorem N.5. conflictChecks counts ' +
+        'Measured on the real algorithm with the input of Theorem A.5. conflictChecks counts ' +
         'candidate points tested against new faces (lines 17\u201319). The bound is the value ' +
         'proved above; measured values may exceed it. n doubles from row to row, so a ratio ' +
         'near 8 is what cubic growth predicts. This is a measurement, not a proof.',
@@ -48,7 +48,7 @@ export const worstCaseStrings = {
 }
 
 export const expectedStrings = {
-    label: 'Fig. N.3',
+    label: 'Fig. A.3',
     caption:
         'One fixed random point set, many random insertion orders. For each order the faces ' +
         'created at every stage are read from the real run, and the total counts the 4 initial ' +
@@ -62,7 +62,7 @@ export const expectedStrings = {
     tableLabel: 'Faces created per stage, over all sampled orders',
 }
 export const sortingStrings = {
-    label: 'Figure A.1. Sorting with a convex hull',
+    label: 'Figure 6.1. Sorting with a convex hull',
     caption: 'Each x becomes the point (x, x², x³). The faces of the hull split into two fans ' +
         'over the same polygon; walking its boundary from the minimum lists the input in order.',
     input: 'Integers (4 to 9)',

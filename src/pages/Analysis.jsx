@@ -73,7 +73,7 @@ function Analysis() {
         wide={
           <>
             <Lemma
-              number="N.1"
+              number="A.1"
               name="Visible region"
               status="cited"
               hypothesis="p strictly outside a convex polytope P; a face is visible iff p lies in the open half-space on its outer side"
@@ -88,7 +88,7 @@ function Analysis() {
             </Lemma>
 
             <Lemma
-              number="N.2"
+              number="A.2"
               name="Wedge lemma"
               status="proved"
               hypothesis="e = ab is a horizon edge of p; f₁ visible, f₂ not visible. No general position needed"
@@ -151,10 +151,10 @@ function Analysis() {
             </Lemma>
 
             <Theorem
-              number="N.3"
+              number="A.3"
               name="Correctness of CONVEXHULL"
               status="proved"
-              hypothesis="no general position needed (variant without coplanar merge); relies on Lemma N.1 (cited) and on invariance of domain"
+              hypothesis="no general position needed (variant without coplanar merge); relies on Lemma A.1 (cited) and on invariance of domain"
               proofTitle="Proof (induction on r)"
               proof={
                 <>
@@ -171,12 +171,12 @@ function Analysis() {
                     change; only the node of <Tex>{String.raw`p_r`}</Tex> is removed from the graph.
                   </p>
                   <p>
-                    <strong>Step, p<sub>r</sub> visible from some face.</strong> By Lemma N.1 the horizon
+                    <strong>Step, p<sub>r</sub> visible from some face.</strong> By Lemma A.1 the horizon
                     is a simple cycle, so replacing the visible disk by the cone over the horizon gives
                     a closed triangulated surface <Tex>{String.raw`C_r`}</Tex>. Let{' '}
                     <Tex>{String.raw`K=\mathrm{CH}(P_r)`}</Tex>. Every retained face has a plane that still
                     supports <Tex>{String.raw`P_r`}</Tex> (<Tex>{String.raw`p_r`}</Tex> is not strictly
-                    outside it), and every new triangle does by Lemma N.2. A triangle whose vertices are in{' '}
+                    outside it), and every new triangle does by Lemma A.2. A triangle whose vertices are in{' '}
                     <Tex>{String.raw`K`}</Tex> and whose plane supports <Tex>{String.raw`K`}</Tex> lies in{' '}
                     <Tex>{String.raw`\partial K`}</Tex>. So <Tex>{String.raw`C_r\subseteq\partial K`}</Tex>.
                     A closed surface contained in the connected 2-sphere <Tex>{String.raw`\partial K`}</Tex>{' '}
@@ -188,7 +188,7 @@ function Analysis() {
                     <Tex>{String.raw`p_t`}</Tex> that sees <Tex>{String.raw`f`}</Tex>. If{' '}
                     <Tex>{String.raw`p_t`}</Tex> saw neither <Tex>{String.raw`f_1`}</Tex> nor{' '}
                     <Tex>{String.raw`f_2`}</Tex> it would be in <Tex>{String.raw`W`}</Tex>, hence on the
-                    closed side of <Tex>{String.raw`h`}</Tex> by Lemma N.2, a contradiction. So{' '}
+                    closed side of <Tex>{String.raw`h`}</Tex> by Lemma A.2, a contradiction. So{' '}
                     <Tex>{String.raw`p_t\in P(e)=P_{conflict}(f_1)\cup P_{conflict}(f_2)`}</Tex>, and
                     testing exactly the points of <Tex>{String.raw`P(e)`}</Tex> yields the whole list of{' '}
                     <Tex>{String.raw`f`}</Tex>.
@@ -198,7 +198,7 @@ function Analysis() {
                     <Tex>{String.raw`\mathrm{CH}(P)`}</Tex>. ∎
                   </p>
                   <p>
-                    Weakest step: embeddedness of <Tex>{String.raw`C_r`}</Tex> is taken from Lemma N.1 and
+                    Weakest step: embeddedness of <Tex>{String.raw`C_r`}</Tex> is taken from Lemma A.1 and
                     the cone construction, not proved separately.
                   </p>
                 </>
@@ -269,7 +269,7 @@ function Analysis() {
             </div>
 
             <Theorem
-              number="N.4"
+              number="A.4"
               name="Worst case, upper bound"
               status="exercise"
               hypothesis="none: every input, every permutation. Unit-cost exact predicates and set operations"
@@ -307,11 +307,11 @@ function Analysis() {
             >
               <p>
                 For every set of <Tex>{String.raw`n`}</Tex> points and every insertion order, algorithm
-                CONVEXHULL runs in <Tex>{String.raw`O(n^3)`}</Tex> time. A matching lower bound is Theorem N.5.
+                CONVEXHULL runs in <Tex>{String.raw`O(n^3)`}</Tex> time. A matching lower bound is Theorem A.5.
               </p>
             </Theorem>
             <Theorem
-              number="N.5"
+              number="A.5"
               name="Worst case, lower bound"
               status="exercise"
               hypothesis="a specific input and insertion order; not in general position (all p_i are coplanar). Exact predicates"
@@ -335,7 +335,10 @@ function Analysis() {
                     <strong>Shape.</strong> After the <Tex>{String.raw`p_i`}</Tex> the hull is the pyramid with
                     apex <Tex>{String.raw`q_1`}</Tex> over the base polygon. Its lateral faces are the{' '}
                     <Tex>{String.raw`m`}</Tex> triangles <Tex>{String.raw`p_ip_{i+1}q_1`}</Tex> (indices mod{' '}
-                    <Tex>{String.raw`m`}</Tex>); the base is some triangulation of the polygon.
+                    <Tex>{String.raw`m`}</Tex>); the base is some triangulation of the polygon.{' '}
+                    This is forced: all these points are extreme, so each is a vertex of the surface of I1
+                    (Theorem A.3), and a lateral facet of the pyramid contains only three of them, so it is
+                    a single triangle.
                   </p>
                   <p>
                     <strong>Visibility.</strong> Suppose the hull is the pyramid with apex{' '}
@@ -378,7 +381,7 @@ function Analysis() {
                 For every <Tex>{String.raw`m\ge3`}</Tex> and <Tex>{String.raw`K\ge2`}</Tex>, on the input above
                 the number of candidate tests of lines 17&ndash;19 is at least{' '}
                 <Tex>{String.raw`m(K-1)(K-2)/2`}</Tex>. Choosing <Tex>{String.raw`m\approx n/3`}</Tex> gives{' '}
-                <Tex>{String.raw`\Omega(n^3)`}</Tex>. Together with Theorem N.4, the worst case of the
+                <Tex>{String.raw`\Omega(n^3)`}</Tex>. Together with Theorem A.4, the worst case of the
                 algorithm is <Tex>{String.raw`\Theta(n^3)`}</Tex>.
               </p>
               <p>
@@ -410,7 +413,7 @@ function Analysis() {
             Every later cost is charged to faces: each face is deleted at most once, and only
             after being created. Bounding the faces created by <Tex>{String.raw`6n-20`}</Tex> in
             expectation makes the visible-face work linear in expectation, even though one bad order
-            can cost cubic time (Theorem N.5).
+            can cost cubic time (Theorem A.5).
           </>
         }
         wide={
@@ -436,7 +439,7 @@ function Analysis() {
                     <Tex>{String.raw`\mathrm{CH}(P_r)`}</Tex> let <Tex>{String.raw`d(p)`}</Tex> be the number of
                     its faces, and <Tex>{String.raw`d(p)=0`}</Tex> if <Tex>{String.raw`p`}</Tex> is not a vertex.
                     If <Tex>{String.raw`p_r`}</Tex> is inside <Tex>{String.raw`\mathrm{CH}(P_{r-1})`}</Tex>,
-                    nothing is created and <Tex>{String.raw`d(p_r)=0`}</Tex>. Otherwise, by I1 (Theorem N.3) the new
+                    nothing is created and <Tex>{String.raw`d(p_r)=0`}</Tex>. Otherwise, by I1 (Theorem A.3) the new
                     surface is <Tex>{String.raw`\partial\mathrm{CH}(P_r)`}</Tex>; the new triangles contain{' '}
                     <Tex>{String.raw`p_r`}</Tex> and the retained faces do not. So the faces created at stage{' '}
                     <Tex>{String.raw`r`}</Tex> number exactly <Tex>{String.raw`d(p_r)`}</Tex>.
@@ -479,7 +482,7 @@ function Analysis() {
               <p>
                 Since a face is deleted at most once and only after it exists, the expected total number
                 of deleted faces is also <Tex>{String.raw`O(n)`}</Tex>. The bound is on structure, not on
-                time; the conflict-list cost is the subject of the next step of the analysis.
+                time; the conflict-list cost is bounded by Lemma 11.6.
               </p>
             </Lemma>
 

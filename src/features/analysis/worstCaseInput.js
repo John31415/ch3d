@@ -1,4 +1,4 @@
-// Input and insertion order that force many conflict tests (F4, N.2 lower
+// Input and insertion order that force many conflict tests (F4, A.2 lower
 // half). Base: p_i = (i, i^2, 0), i = 0..m-1, strictly convex and exact in
 // doubles. Axis: q_j = (1, 3/2, j), j = 1..K, above the interior point
 // (1, 3/2) of the triangle p0 p1 p2. Insertion order: p's, then q's.

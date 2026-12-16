@@ -19,7 +19,7 @@ Estado: borrador de F3.5. Etiquetas: [Demostrado aquí] · [Citado: clave] · [E
 - **H5** Posición general **no se exige**. Las degeneraciones locales se aceptan (§3). Esto revisa Q4, que preveía detectarlas.
 - **H6** Duplicados por coordenadas: solo una de las copias llega a ser vértice; cuál es, depende de la permutación (razonado: como mucho una copia entra entre los cuatro iniciales; no comprobado).
 - **H7** Salida con degeneraciones: una triangulación de la frontera de CH(P), sin fusión de caras coplanares (líneas 12–13 de de Berg sin implementar). Puede tener caras vecinas coplanares y vértices en el interior de una faceta o arista. Como todas las caras son triángulos, F = 2V − 4 y E = 3V − 6 (de 3F = 2E y V − E + F = 2) [Demostrado aquí, a partir de Euler].
-- **H8** El análisis de F4 (hacia atrás, 6n − 20) supone que pᵣ es un vértice de CH(Pᵣ) elegido uniformemente. Con puntos en la frontera eso falla; el libro lo trata con "flaps". F4 debe enunciar sus resultados bajo posición general o analizar esta variante aparte.
+- **H8** Los resultados probabilísticos (Lema 11.3, Lema 11.6, Teorema 11.7) suponen posición general (sin cuatro puntos coplanares). Con degeneraciones, el libro usa *flaps* (Lema 11.6); este sitio no analiza esa variante. La cota inferior (Teorema A.6) se demuestra con entradas en posición general.
 
 ## 3. Comportamiento por clase (medido con el código actual)
 
