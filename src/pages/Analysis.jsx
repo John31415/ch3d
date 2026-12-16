@@ -12,6 +12,7 @@ import Lemma from '../components/ui/Lemma.jsx'
 import Tex from '../components/ui/Tex.jsx'
 import InvariantsFigure from "../features/analysis/components/InvariantsFigure.jsx";
 import WorstCaseFigure from "../features/analysis/components/WorstCaseFigure.jsx"
+import ExpectedFacesFigure from '../features/analysis/components/ExpectedFacesFigure.jsx'
 
 // `foundations-page` is reused for the numbered-section layout and the index
 // (to be renamed to a shared class in F8, like Algorithm).
@@ -31,6 +32,7 @@ function Analysis() {
         <Link to={sectionPath('/analysis', 'results-map')}>00. {s.mapTitle}</Link>
         <Link to={sectionPath('/analysis', 'correctness')}>01. Invariants and correctness</Link>
         <Link to={sectionPath('/analysis', 'worst-case')}>02. Cost and worst case</Link>
+        <Link to={sectionPath('/analysis', 'expected-structure')}>03. Expected structural change</Link>
       </nav>
 
       <ConceptSection
@@ -385,6 +387,101 @@ function Analysis() {
           every face instead of reading the list <Tex>{String.raw`F_{conflict}(p_r)`}</Tex>, so the
           graph is maintained and checked but not consulted for that search. Counters
           based on <code>visibilityTests</code> therefore measure the scan, not the book's cost.
+        </p>
+      </ConceptSection>
+      <ConceptSection
+        id="expected-structure"
+        number="03"
+        title="Expected structural change"
+        description="How many faces does the algorithm create, on average, over a random insertion order?"
+        status="proved"
+        why={
+          <>
+            Every later cost is charged to faces: each face is deleted at most once, and only
+            after being created. Bounding the faces created by <Tex>{String.raw`6n-20`}</Tex> in
+            expectation makes the visible-face work linear in expectation, even though one bad order
+            can cost cubic time (Theorem N.5).
+          </>
+        }
+        wide={
+          <>
+            <Lemma
+              number="11.3"
+              name="Expected number of faces created"
+              status="proved"
+              hypothesis="general position (no four points coplanar); expectation over the uniform permutation. The 4 initial faces are counted"
+              source={{ id: 'deBerg2008', locator: '§11.3' }}
+              proofTitle="Proof (backwards analysis)"
+              proof={
+                <>
+                  <p>
+                    <strong>Reduction.</strong> In general position every four points are non-coplanar, so
+                    the first four points of a uniform permutation are some <Tex>{String.raw`Q=\{p_1,\dots,p_4\}`}</Tex>,
+                    and given <Tex>{String.raw`Q`}</Tex> the other points follow in uniform order (own
+                    reasoning; the book fixes <Tex>{String.raw`Q`}</Tex> and permutes the rest). It
+                    suffices to bound the expectation given <Tex>{String.raw`Q`}</Tex>.
+                  </p>
+                  <p>
+                    <strong>Faces created at stage r.</strong> For a vertex <Tex>{String.raw`p`}</Tex> of{' '}
+                    <Tex>{String.raw`\mathrm{CH}(P_r)`}</Tex> let <Tex>{String.raw`d(p)`}</Tex> be the number of
+                    its faces, and <Tex>{String.raw`d(p)=0`}</Tex> if <Tex>{String.raw`p`}</Tex> is not a vertex.
+                    If <Tex>{String.raw`p_r`}</Tex> is inside <Tex>{String.raw`\mathrm{CH}(P_{r-1})`}</Tex>,
+                    nothing is created and <Tex>{String.raw`d(p_r)=0`}</Tex>. Otherwise, by I1 (Theorem N.3) the new
+                    surface is <Tex>{String.raw`\partial\mathrm{CH}(P_r)`}</Tex>; the new triangles contain{' '}
+                    <Tex>{String.raw`p_r`}</Tex> and the retained faces do not. So the faces created at stage{' '}
+                    <Tex>{String.raw`r`}</Tex> number exactly <Tex>{String.raw`d(p_r)`}</Tex>.
+                  </p>
+                  <p>
+                    <strong>Sum of degrees.</strong> <Tex>{String.raw`\mathrm{CH}(P_r)`}</Tex> is simplicial, so{' '}
+                    <Tex>{String.raw`\sum_{p}d(p)=3F`}</Tex>. Let <Tex>{String.raw`k`}</Tex> be the number of points of{' '}
+                    <Tex>{String.raw`Q`}</Tex> that are not vertices of it. Then it has at most{' '}
+                    <Tex>{String.raw`r-k`}</Tex> vertices and, by Theorem 11.1,{' '}
+                    <Tex>{String.raw`3F\le 6(r-k)-12`}</Tex>. The other <Tex>{String.raw`4-k`}</Tex> points of{' '}
+                    <Tex>{String.raw`Q`}</Tex> are vertices, each on at least 3 faces. Hence
+                  </p>
+                  <p>
+                    <Tex>{String.raw`\sum_{i=5}^{r}d(p_i)=3F-\sum_{p\in Q}d(p)\le 6(r-k)-12-(12-3k)=6r-24-3k\le 6r-24.`}</Tex>
+                  </p>
+                  <p>
+                    (The book writes that <Tex>{String.raw`p_1,\dots,p_4`}</Tex> have total degree at least 12.
+                    That is false when some of them is interior to <Tex>{String.raw`\mathrm{CH}(P_r)`}</Tex>; the
+                    count above covers that case and gives the same bound.)
+                  </p>
+                  <p>
+                    <strong>Backwards step.</strong> Given the set <Tex>{String.raw`P_r`}</Tex>, the point{' '}
+                    <Tex>{String.raw`p_r`}</Tex> is uniform among the <Tex>{String.raw`r-4`}</Tex> points of{' '}
+                    <Tex>{String.raw`P_r\setminus Q`}</Tex>, and <Tex>{String.raw`d`}</Tex> depends only on{' '}
+                    <Tex>{String.raw`P_r`}</Tex> and on the point. Therefore{' '}
+                    <Tex>{String.raw`E[d(p_r)\mid P_r]=\frac{1}{r-4}\sum_{i=5}^{r}d(p_i)\le\frac{6r-24}{r-4}=6.`}</Tex>
+                  </p>
+                  <p>
+                    <strong>Total.</strong> By linearity of expectation the faces created number at most{' '}
+                    <Tex>{String.raw`4+\sum_{r=5}^{n}6=6n-20`}</Tex>. ∎
+                  </p>
+                </>
+              }
+            >
+              <p>
+                In general position, the expected number of faces created by the algorithm, counting the
+                four faces of the initial tetrahedron, is at most <Tex>{String.raw`6n-20`}</Tex>. More precisely,
+                the expected number created at stage <Tex>{String.raw`r\ge5`}</Tex> is at most 6.
+              </p>
+              <p>
+                Since a face is deleted at most once and only after it exists, the expected total number
+                of deleted faces is also <Tex>{String.raw`O(n)`}</Tex>. The bound is on structure, not on
+                time; the conflict-list cost is the subject of the next step of the analysis.
+              </p>
+            </Lemma>
+
+            <ExpectedFacesFigure />
+          </>
+        }
+      >
+        <p>
+          The idea is to run the insertions backwards. Look at <Tex>{String.raw`\mathrm{CH}(P_r)`}</Tex> and
+          ask which of its points was the last one inserted: given the set, every point outside the first
+          four is equally likely. Removing it destroys exactly the faces around it, and by Theorem 11.1
+          there are few faces to share among many points, so the average number around a point is at most 6.
         </p>
       </ConceptSection>
     </article>

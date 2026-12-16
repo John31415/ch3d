@@ -3,4 +3,5 @@
 export const SECTION_PATHS = {
     bounds: '/foundations',
     correctness: '/analysis',
+    'expected-structure': '/analysis',
 }
