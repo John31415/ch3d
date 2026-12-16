@@ -18,6 +18,8 @@ import AssemblySection from '../features/analysis/components/AssemblySection.jsx
 import LowerBoundSection from '../features/analysis/components/LowerBoundSection.jsx'
 
 
+import EmpiricalSection from '../features/analysis/components/EmpiricalSection.jsx'
+
 // `foundations-page` is reused for the numbered-section layout and the index
 // (to be renamed to a shared class in F8, like Algorithm).
 function Analysis() {
@@ -40,6 +42,7 @@ function Analysis() {
         <Link to={sectionPath('/analysis', 'conflict-cost')}>04. Cost of conflicts</Link>
         <Link to={sectionPath('/analysis', 'assembly')}>05. Putting it together</Link>
         <Link to={sectionPath('/analysis', 'lower-bound')}>06. Lower bound</Link>
+        <Link to={sectionPath('/analysis', 'empirical')}>07. Theory vs experiment</Link>
       </nav>
 
       <ConceptSection
@@ -494,6 +497,7 @@ function Analysis() {
       <ConflictCostSection />
       <AssemblySection />
       <LowerBoundSection />
+      <EmpiricalSection />
     </article>
   )
 }

@@ -64,3 +64,18 @@
     color: var(--color-text-primary);
     font-family: var(--font-mono);
 }
+
+.ratio-figure { display: block; width: 100%; max-width: 40rem; margin: 0 auto; }
+.ratio-grid { stroke: var(--color-border); }
+.ratio-tick {
+    fill: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-anchor: middle;
+    dominant-baseline: middle;
+}
+.ratio-series polyline { fill: none; stroke-width: 2; }
+.ratio-series.is-ball { fill: var(--color-geometry-visible); stroke: var(--color-geometry-visible); }
+.ratio-series.is-sphere { fill: var(--color-geometry-hull); stroke: var(--color-geometry-hull); }
+.ratio-series.is-sphere polyline { stroke-dasharray: 6 4; }
+.ratio-series circle, .ratio-series rect { stroke: none; }
