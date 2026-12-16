@@ -29,6 +29,7 @@ function Analysis() {
       <nav className="section-index" aria-label="Analysis sections">
         <Link to={sectionPath('/analysis', 'results-map')}>00. {s.mapTitle}</Link>
         <Link to={sectionPath('/analysis', 'correctness')}>01. Invariants and correctness</Link>
+        <Link to={sectionPath('/analysis', 'worst-case')}>02. Cost and worst case</Link>
       </nav>
 
       <ConceptSection
@@ -77,7 +78,7 @@ function Analysis() {
               number="N.2"
               name="Wedge lemma"
               status="proved"
-              hypothesis="e = ab is a horizon edge of p; f₁ visible, f₂ not visible; none"
+              hypothesis="e = ab is a horizon edge of p; f₁ visible, f₂ not visible. No general position needed"
               proofTitle="Proof (2D cross-section)"
               proof={
                 <>
@@ -108,6 +109,19 @@ function Analysis() {
                     <Tex>{String.raw`o`}</Tex>, hence the angle lies on one side of it:{' '}
                     <Tex>{String.raw`W\subset h^{\pm}`}</Tex>. Orient <Tex>{String.raw`h`}</Tex> so that
                     this side is <Tex>{String.raw`h^-`}</Tex>. ∎
+                  </p>
+                  <p>
+                    <strong>Orientation.</strong> Take the cross-section with <Tex>{String.raw`c_2`}</Tex> (the
+                    third vertex of <Tex>{String.raw`f_2`}</Tex>) at angle 0 and <Tex>{String.raw`c_1`}</Tex> (that of{' '}
+                    <Tex>{String.raw`f_1`}</Tex>) at angle <Tex>{String.raw`\theta\in(0,\pi)`}</Tex>. With outward
+                    orientation <Tex>{String.raw`f_1`}</Tex> has the half-edge <Tex>{String.raw`a\to b`}</Tex>,{' '}
+                    <Tex>{String.raw`f_2`}</Tex> has <Tex>{String.raw`b\to a`}</Tex>, and the new triangle{' '}
+                    <Tex>{String.raw`(a,b,p)`}</Tex> has <Tex>{String.raw`a\to b`}</Tex>. The conditions read{' '}
+                    <Tex>{String.raw`W=\{0\le\arg x\le\theta\}`}</Tex> and{' '}
+                    <Tex>{String.raw`\arg p\in(\theta,\pi]`}</Tex>. The outer normal of <Tex>{String.raw`(a,b,p)`}</Tex>{' '}
+                    is the +90° rotation of <Tex>{String.raw`p`}</Tex>, so its inner side is{' '}
+                    <Tex>{String.raw`\arg x\in[\arg p-\pi,\arg p]`}</Tex>, which contains{' '}
+                    <Tex>{String.raw`[0,\theta]`}</Tex>. ∎
                   </p>
                 </>
               }
@@ -192,6 +206,110 @@ function Analysis() {
           </>
         }
       />
+      <ConceptSection
+        id="worst-case"
+        number="02"
+        title="Cost per operation and worst case"
+        description="What one stage costs, and why no permutation can push the total beyond cubic."
+        status="exercise"
+        why={
+          <>
+            The upper bound holds for every input and every permutation, so randomization
+            is not needed for it. The point of randomizing is the expected bound of the
+            next sections, not this one.
+          </>
+        }
+        wide={
+          <>
+            <div className="results-table-wrap">
+              <table className="results-table">
+                <caption className="results-caption">
+                  Cost of stage r (book algorithm) and of this implementation
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Operation</th>
+                    <th scope="col">Book</th>
+                    <th scope="col">This code</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Find the visible faces</th>
+                    <td><Tex>{String.raw`O(|F_{conflict}(p_r)|)`}</Tex></td>
+                    <td><Tex>{String.raw`O(\#\text{faces})`}</Tex>: scans every face</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Horizon walk and new faces</th>
+                    <td colSpan={2}><Tex>{String.raw`O(|F_{conflict}(p_r)|+\#\text{horizon edges})`}</Tex></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Conflict lists of new faces</th>
+                    <td colSpan={2}><Tex>{String.raw`O\big(\sum_{e}|P(e)|\big)`}</Tex> (lines 17–19)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Delete nodes and arcs</th>
+                    <td colSpan={2}>linear in the arcs removed; each arc is removed once, so it is charged to its creation</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <Theorem
+              number="N.4"
+              name="Worst case, upper bound"
+              status="exercise"
+              hypothesis="none: every input, every permutation. Unit-cost exact predicates and set operations"
+              source={{ id: 'deBerg2008', locator: 'Exercise 11.2' }}
+              proofTitle="Proof"
+              proof={
+                <>
+                  <p>
+                    Fix a stage <Tex>{String.raw`r\ge5`}</Tex>. <Tex>{String.raw`C_{r-1}`}</Tex> has at most{' '}
+                    <Tex>{String.raw`r-1`}</Tex> vertices and only triangular faces, so it has at most{' '}
+                    <Tex>{String.raw`2r-6`}</Tex> faces and <Tex>{String.raw`3r-9`}</Tex> edges
+                    (Theorem 11.1 with <Tex>{String.raw`3F=2E`}</Tex>). The pending points are{' '}
+                    <Tex>{String.raw`p_r,\dots,p_n`}</Tex>: at most <Tex>{String.raw`n-r+1\le n`}</Tex>.
+                  </p>
+                  <p>
+                    The graph has at most <Tex>{String.raw`(2r-6)\,n`}</Tex> arcs. Reading{' '}
+                    <Tex>{String.raw`F_{conflict}(p_r)`}</Tex> and walking the horizon cost{' '}
+                    <Tex>{String.raw`O(r)`}</Tex>. The horizon consists of hull edges, so it has at most{' '}
+                    <Tex>{String.raw`3r`}</Tex> edges, and each <Tex>{String.raw`|P(e)|\le 2n`}</Tex>;
+                    lines 17–19 cost <Tex>{String.raw`O(rn)`}</Tex>. Deleting arcs costs at most the
+                    number of arcs, <Tex>{String.raw`O(rn)`}</Tex>. So stage <Tex>{String.raw`r`}</Tex> costs{' '}
+                    <Tex>{String.raw`O(rn)`}</Tex>.
+                  </p>
+                  <p>
+                    Summing, <Tex>{String.raw`\sum_{r=5}^{n}O(rn)=O(n^3)`}</Tex>. The preliminaries (finding the
+                    tetrahedron, the permutation, the initial graph) cost <Tex>{String.raw`O(n)`}</Tex>. ∎
+                  </p>
+                  <p>
+                    This implementation scans all faces per point, which adds at most{' '}
+                    <Tex>{String.raw`n(2n-4)`}</Tex> face tests, so the total stays{' '}
+                    <Tex>{String.raw`O(n^3)`}</Tex>.
+                  </p>
+                </>
+              }
+            >
+              <p>
+                For every set of <Tex>{String.raw`n`}</Tex> points and every insertion order, algorithm
+                CONVEXHULL runs in <Tex>{String.raw`O(n^3)`}</Tex> time. The matching lower bound
+                (an input and an order that force <Tex>{String.raw`\Omega(n^3)`}</Tex>) is the other half
+                of the exercise and is added once it has been measured.
+              </p>
+            </Theorem>
+          </>
+        }
+      >
+        <p>
+          The cost of a stage is dominated by the conflict lists of the new faces. The
+          implementation differs from the book in how it finds the visible faces: it scans
+          every face instead of reading the list <Tex>{String.raw`F_{conflict}(p_r)`}</Tex>, so the
+          graph is maintained and checked but not consulted for that search. Counters
+          based on <code>visibilityTests</code> therefore measure the scan, not the book's cost.
+        </p>
+      </ConceptSection>
     </article>
   )
 }
