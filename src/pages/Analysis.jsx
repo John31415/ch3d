@@ -14,6 +14,8 @@ import InvariantsFigure from "../features/analysis/components/InvariantsFigure.j
 import WorstCaseFigure from "../features/analysis/components/WorstCaseFigure.jsx"
 import ExpectedFacesFigure from '../features/analysis/components/ExpectedFacesFigure.jsx'
 import ConflictCostSection from '../features/analysis/components/ConflictCostSection.jsx'
+import AssemblySection from '../features/analysis/components/AssemblySection.jsx'
+import LowerBoundSection from '../features/analysis/components/LowerBoundSection.jsx'
 
 
 // `foundations-page` is reused for the numbered-section layout and the index
@@ -36,6 +38,8 @@ function Analysis() {
         <Link to={sectionPath('/analysis', 'worst-case')}>02. Cost and worst case</Link>
         <Link to={sectionPath('/analysis', 'expected-structure')}>03. Expected structural change</Link>
         <Link to={sectionPath('/analysis', 'conflict-cost')}>04. Cost of conflicts</Link>
+        <Link to={sectionPath('/analysis', 'assembly')}>05. Putting it together</Link>
+        <Link to={sectionPath('/analysis', 'lower-bound')}>06. Lower bound</Link>
       </nav>
 
       <ConceptSection
@@ -488,6 +492,8 @@ function Analysis() {
         </p>
       </ConceptSection>
       <ConflictCostSection />
+      <AssemblySection />
+      <LowerBoundSection />
     </article>
   )
 }

@@ -42,3 +42,25 @@
     font-family: var(--font-mono);
     font-size: var(--font-size-xs);
 }
+.sort-figure { display: block; width: 100%; max-width: 40rem; margin: 0 auto; }
+.sort-face { fill: var(--color-geometry-interior); fill-opacity: 0.25; stroke: var(--color-border-strong); }
+.sort-walk { fill: none; stroke: var(--color-geometry-visible); stroke-width: 3; }
+.sort-vertex { fill: var(--color-text-primary); }
+.sort-vertex.is-min { fill: var(--color-geometry-hull); }
+.sort-label, .sort-title {
+    fill: var(--color-text-primary);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-anchor: middle;
+    dominant-baseline: middle;
+}
+.sort-title { fill: var(--color-text-muted); }
+.sort-field { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.sort-field input {
+    padding: var(--space-2) var(--space-3);
+    border: var(--border-width) solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-raised);
+    color: var(--color-text-primary);
+    font-family: var(--font-mono);
+}

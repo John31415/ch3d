@@ -109,6 +109,17 @@ export const references = {
         status: 'listed',
         provides: '',
     },
+    grigoriev1996: {
+        kind: 'article',
+        short: 'Grigoriev et al.',
+        authors: 'D. Grigoriev, M. Karpinski, F. Meyer auf der Heide, R. Smolensky',
+        title: 'A Lower Bound for Randomized Algebraic Decision Trees',
+        publisher: 'STOC 1996, pp. 612–619 (journal version: Computational Complexity 6, 1997)',
+        year: 1996,
+        url: 'https://theory.informatik.uni-bonn.de/marek/publications/stoc96.pdf',
+        status: 'read',
+        provides: 'Ω(n log n) randomized lower bound for Element Distinctness.',
+    },
 }
 
 // "de Berg et al., ch. 11". Throws on an unknown key so that a typo in a

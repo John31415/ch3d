@@ -61,3 +61,14 @@ export const expectedStrings = {
     stale: 'Press the button to sample insertion orders for these values.',
     tableLabel: 'Faces created per stage, over all sampled orders',
 }
+export const sortingStrings = {
+    label: 'Figure A.1. Sorting with a convex hull',
+    caption: 'Each x becomes the point (x, x², x³). The faces of the hull split into two fans ' +
+        'over the same polygon; walking its boundary from the minimum lists the input in order.',
+    input: 'Integers (4 to 9)',
+    run: 'Build hull',
+    invalid: 'Enter 4 to 9 integers between −999 and 999.',
+    rejected: 'No strictly increasing list can be read: the values are not all distinct.',
+    fanMin: 'faces {min, k, k+1}',
+    fanMax: 'faces {k, k+1, max}',
+}
