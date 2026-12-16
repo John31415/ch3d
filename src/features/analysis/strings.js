@@ -65,7 +65,11 @@ export const sortingStrings = {
     label: 'Figure 6.1. Sorting with a convex hull',
     caption: 'Each x becomes the point (x, x², x³). The faces of the hull split into two fans ' +
         'over the same polygon; walking its boundary from the minimum lists the input in order.',
-    input: 'Integers (4 to 9)',
+    input: 'Your list (at least 4 and at most 9 integers, each from −999 to 999)',
+    random: 'Random',
+    stepInput: 'Your numbers:',
+    stepLift: 'Turned into 3D points (x, x², x³):',
+    stepRead: 'Read off the hull, already sorted:',
     run: 'Build hull',
     invalid: 'Enter 4 to 9 integers between −999 and 999.',
     rejected: 'No strictly increasing list can be read: the values are not all distinct.',

@@ -49,6 +49,16 @@ function SortingFigure() {
         if (values) setShown({ values, result: sortByHull(values) })
     }
 
+    const random = () => {
+        const size = 5 + Math.floor(Math.random() * 4)
+        const set = new Set()
+        while (set.size < size) set.add(Math.floor(Math.random() * 120) - 20)
+        const values = [...set]
+        setText(values.join(', '))
+        setError(false)
+        setShown({ values, result: sortByHull(values) })
+    }
+
     const { values, result } = shown
     const rank = new Map((result.order ?? []).map((index, r) => [index, r]))
     const ranked = (result.faces ?? []).map((f) => f.map((i) => rank.get(i)).sort((a, b) => a - b))
@@ -75,10 +85,16 @@ function SortingFigure() {
                             onKeyDown={(e) => e.key === 'Enter' && run()} />
                     </label>
                     <button type="button" className="figure-button" onClick={run}>{s.run}</button>
+                    <button type="button" className="figure-button" onClick={random}>{s.random}</button>
                 </div>
             }
         >
             {error && <p className="fig-vis-note" role="alert">{s.invalid}</p>}
+            <ol className="sort-steps">
+                <li>{s.stepInput} <code>{values.join(', ')}</code></li>
+                <li>{s.stepLift} <code>{values.map((x) => `(${x}, ${x * x}, ${x * x * x})`).join(' ')}</code></li>
+                <li>{s.stepRead} <code>{list}</code></li>
+            </ol>
             {result.distinct ? (
                 <svg className="sort-figure" viewBox="0 0 440 228" role="img"
                     aria-label={`Hull faces as two fans; sorted order: ${list}`}>
