@@ -2,7 +2,7 @@ import { DISTRIBUTIONS } from '../../../algorithms/geometry/distributions.js'
 import { estimateSeconds, LIMITS } from '../config.js'
 import { STRINGS } from '../strings.js'
 
-const LABELS = { cube: 'Uniform in a cube', ball: 'Uniform in a ball', sphere: 'Uniform on a sphere' }
+const LABELS = { cube: 'Cube (uniform)', ball: 'Ball (uniform)', sphere: 'Sphere (surface)' }
 
 function ExperimentForm({ value, onChange, onSubmit, onCancel, running }) {
     const field = name => ({
@@ -14,31 +14,28 @@ function ExperimentForm({ value, onChange, onSubmit, onCancel, running }) {
     const seconds = estimateSeconds(value)
 
     return (
-        <form noValidate onSubmit={event => { event.preventDefault(); onSubmit() }}>
-            <div>
-                <label htmlFor="experiment-distribution">Distribution</label>
+        <form className="exp-form" noValidate onSubmit={event => { event.preventDefault(); onSubmit() }}>
+            <label>Distribution
                 <select {...field('distribution')}>
                     {DISTRIBUTIONS.map(d => <option key={d} value={d}>{LABELS[d]}</option>)}
                 </select>
-            </div>
-            <div>
-                <label htmlFor="experiment-pointCounts">Point counts</label>
+            </label>
+            <label>Point counts
                 <input type="text" {...field('pointCounts')} />
-                <small>
-                    Comma-separated, {LIMITS.minPoints} to {LIMITS.maxPoints}, at most {LIMITS.maxSizes} values.
-                </small>
-            </div>
-            <div>
-                <label htmlFor="experiment-repetitions">Repetitions per input size</label>
+            </label>
+            <label>Repetitions
                 <input type="number" min="1" max={LIMITS.maxRepetitions} {...field('repetitions')} />
-            </div>
-            <div>
-                <label htmlFor="experiment-baseSeed">Base seed</label>
+            </label>
+            <label>Base seed
                 <input type="number" min="0" {...field('baseSeed')} />
-            </div>
-            {seconds !== null && <p>{STRINGS.estimate(seconds)}</p>}
-            <button type="submit" disabled={running}>Run experiments</button>
-            {running && <button type="button" onClick={onCancel}>Cancel</button>}
+            </label>
+            {running
+                ? <button type="button" className="exp-button" onClick={onCancel}>Cancel</button>
+                : <button type="submit" className="exp-button is-primary">Run experiments</button>}
+            <p className="exp-hint">
+                Up to {LIMITS.maxSizes} sizes from {LIMITS.minPoints} to {LIMITS.maxPoints}, comma-separated.{' '}
+                {seconds !== null && STRINGS.estimate(seconds)}
+            </p>
         </form>
     )
 }
