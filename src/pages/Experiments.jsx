@@ -1,14 +1,11 @@
 import { useState } from 'react'
-import { runHullBatch } from '../algorithms/experiments/batchExperiment.js'
+import ExperimentForm from '../features/experiments/components/ExperimentForm.jsx'
+import RunStatus from '../features/experiments/components/RunStatus.jsx'
+import { INITIAL_CONFIG, parseConfig } from '../features/experiments/config.js'
+import { useExperimentRunner } from '../features/experiments/useExperimentRunner.js'
 import { downloadExperimentCsv } from '../algorithms/experiments/exportExperiments.js'
 import MetricChart from '../components/experiments/MetricChart.jsx'
 import { analyzeScaling } from '../algorithms/experiments/analyzeScaling.js'
-
-const INITIAL_CONFIG = {
-  pointCounts: '50, 100, 200, 400',
-  repetitions: 3,
-  baseSeed: 42,
-}
 
 const METRIC_LABELS = {
   elapsedMs: 'Execution time (ms)',
@@ -64,47 +61,13 @@ function MetricSummary({ summary }) {
 
 function Experiments() {
   const [config, setConfig] = useState(INITIAL_CONFIG)
-  const [results, setResults] = useState(null)
-  const [running, setRunning] = useState(false)
-  const [error, setError] = useState('')
+  const runner = useExperimentRunner()
+  const results = runner.batch
 
-  function updateConfig(field, value) {
-    setConfig(previous => ({
-      ...previous,
-      [field]: value,
-    }))
-  }
-
-  async function handleRun(event) {
-    event.preventDefault()
-
-    setRunning(true)
-    setError('')
-    setResults(null)
-
-    // Allow React to render the running state before computation.
-    await new Promise(resolve => setTimeout(resolve, 0))
-
-    try {
-      const pointCounts = config.pointCounts
-        .split(',')
-        .map(value => value.trim())
-        .filter(Boolean)
-        .map(Number)
-
-      const batch = runHullBatch({
-        pointCounts,
-        repetitions: Number(config.repetitions),
-        baseSeed: Number(config.baseSeed),
-      })
-
-      setResults(batch)
-
-    } catch (err) {
-      setError(err.message || 'An unexpected error occurred.')
-    } finally {
-      setRunning(false)
-    }
+  function handleRun() {
+    const parsed = parseConfig(config)
+    if (parsed.error) runner.fail(parsed.error)
+    else runner.run(parsed.config)
   }
 
   const scalingAnalysis =
@@ -129,67 +92,16 @@ function Experiments() {
       <section>
         <h2>Experiment configuration</h2>
 
-        <form onSubmit={handleRun}>
-          <div>
-            <label htmlFor="point-counts">
-              Point counts
-            </label>
-            <input
-              id="point-counts"
-              type="text"
-              value={config.pointCounts}
-              onChange={event =>
-                updateConfig('pointCounts', event.target.value)
-              }
-              placeholder="50, 100, 200, 400"
-            />
-            <small>Comma-separated list of point counts.</small>
-          </div>
-
-          <div>
-            <label htmlFor="repetitions">
-              Repetitions per input size
-            </label>
-            <input
-              id="repetitions"
-              type="number"
-              min="1"
-              step="1"
-              value={config.repetitions}
-              onChange={event =>
-                updateConfig('repetitions', event.target.value)
-              }
-            />
-          </div>
-
-          <div>
-            <label htmlFor="base-seed">
-              Base seed
-            </label>
-            <input
-              id="base-seed"
-              type="number"
-              min="0"
-              step="1"
-              value={config.baseSeed}
-              onChange={event =>
-                updateConfig('baseSeed', event.target.value)
-              }
-            />
-          </div>
-
-          <button type="submit" disabled={running}>
-            {running ? 'Running experiments...' : 'Run experiments'}
-          </button>
-        </form>
+        <ExperimentForm
+          value={config}
+          onChange={setConfig}
+          onSubmit={handleRun}
+          onCancel={runner.cancel}
+          running={runner.status === 'running'}
+        />
       </section>
 
-      {error && (
-        <section role="alert">
-          <h2>Experiment failed</h2>
-          <p>{error}</p>
-        </section>
-      )}
+      <RunStatus {...runner} />
 
       {results && (
         <>
@@ -208,6 +120,8 @@ function Experiments() {
             <p>
               Base seed: {results.configuration.baseSeed}
             </p>
+
+            <p>Distribution: {results.configuration.distribution}</p>
 
             <button
               type="button"
