@@ -56,6 +56,20 @@ describe('experiment metrics', () => {
         }
     })
 
+    it.each(DISTRIBUTIONS)('matches the recorded run without snapshots (%s)', distribution => {
+        const points = generateDistribution(distribution, 40, { random: createSeededRandom(5) })
+        const recorded = computeConvexHull3D(points, {
+            random: createSeededRandom((5 + 2654435769) >>> 0),
+        })
+        const run = runHullExperiment({ pointCount: 40, seed: 5, distribution })
+        const last = recorded.snapshots.at(-1)
+
+        expect([run.hullVertices, run.hullEdges, run.hullFaces])
+            .toEqual([last.vertices.length, last.edges.length, last.faces.length])
+        expect(run.maxActiveFaces)
+            .toBe(Math.max(...recorded.snapshots.map(s => s.faces.length)))
+    })
+
     it('keeps the runs of a size when other sizes are added', () => {
         const alone = runHullBatch({ pointCounts: [30], repetitions: 2 })
         const mixed = runHullBatch({ pointCounts: [20, 30], repetitions: 2 })

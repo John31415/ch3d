@@ -25,16 +25,20 @@ export function runHullExperiment({
 
     const stats = createOperationStats()
 
+    let maxActiveFaces = 0
+
     const start = performance.now()
 
     const result = computeConvexHull3D(points, {
         random: createSeededRandom(shuffleSeed),
         stats,
+        recordSnapshots: false,
+        onStep: ({ hull }) => {
+            maxActiveFaces = Math.max(maxActiveFaces, hull.faces.length)
+        },
     })
 
     const elapsedMs = performance.now() - start
-
-    const finalSnapshot = result.snapshots.at(-1)
 
     const externalInsertions = result.steps.filter(
         step => step.inserted
@@ -50,11 +54,6 @@ export function runHullExperiment({
         0
     )
 
-    const maxActiveFaces = result.snapshots.reduce(
-        (maximum, snapshot) => Math.max(maximum, snapshot.faces.length),
-        0
-    )
-
     const counts = stats.snapshot()
 
     return {
@@ -63,9 +62,10 @@ export function runHullExperiment({
         seed,
         elapsedMs,
 
-        hullVertices: finalSnapshot.vertices.length,
-        hullEdges: finalSnapshot.edges.length,
-        hullFaces: finalSnapshot.faces.length,
+        hullVertices: result.hull.vertices.length,
+        // Closed triangulated surface: every edge is shared by two faces.
+        hullEdges: 3 * result.hull.faces.length / 2,
+        hullFaces: result.hull.faces.length,
 
         processedPoints: result.steps.length,
         externalInsertions,

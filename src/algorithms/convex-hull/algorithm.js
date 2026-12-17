@@ -70,7 +70,7 @@ function findInitialTetrahedron(points, stats = null) {
 
 export function computeConvexHull3D(
     points,
-    { random = Math.random, stats = null, onStep = null } = {}
+    { random = Math.random, stats = null, onStep = null, recordSnapshots = true } = {}
 ) {
     if (!Array.isArray(points)) {
         throw new TypeError('Points must be an array')
@@ -109,10 +109,12 @@ export function computeConvexHull3D(
     const steps = []
     const snapshots = []
     const processedPoints = []
+    // Snapshots only feed the players; experiments turn them off.
+    const takeSnapshot = state => recordSnapshots ? createHullSnapshot(state) : {}
 
     // Initial state: all points are available, no hull exists yet.
     snapshots.push(
-        createHullSnapshot({
+        takeSnapshot({
             remainingPoints: permutation,
             step: 0,
         })
@@ -147,7 +149,7 @@ export function computeConvexHull3D(
         processedPoints.push(point)
 
         snapshots.push(
-            createHullSnapshot({
+            takeSnapshot({
                 remainingPoints: permutation.filter(
                     candidate => !processedPoints.includes(candidate),
                 ),
@@ -168,7 +170,7 @@ export function computeConvexHull3D(
     let hull = createTetrahedron(initialPoints)
 
     snapshots.push(
-        createHullSnapshot({
+        takeSnapshot({
             hull,
             remainingPoints,
             processedPoints,
@@ -190,7 +192,7 @@ export function computeConvexHull3D(
     )
 
     snapshots.push(
-        createHullSnapshot({
+        takeSnapshot({
             hull,
             graph,
             remainingPoints,
@@ -234,6 +236,7 @@ export function computeConvexHull3D(
         const conflictGraphStages = {}
 
         const onGraphStage = stage => {
+            if (!recordSnapshots) return
             conflictGraphStages[stage] =
                 serializeConflictGraph(graph)
         }
@@ -271,7 +274,7 @@ export function computeConvexHull3D(
 
         steps.push(step)
 
-        const snapshot = createHullSnapshot({
+        const snapshot = takeSnapshot({
             hull,
             graph,
             remainingPoints: remainingPoints.slice(i + 1),
@@ -305,6 +308,6 @@ export function computeConvexHull3D(
         initialTetrahedronIds: initialPoints.map(point => point.id),
         insertionOrder: remainingPoints.map(point => point.id),
         steps,
-        snapshots,
+        snapshots: recordSnapshots ? snapshots : [],
     }
 }
