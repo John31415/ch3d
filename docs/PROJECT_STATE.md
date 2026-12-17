@@ -188,3 +188,17 @@ Q1 idioma de la UI · Q2 alcance de edición de puntos · Q3 profundidad de la d
 - [Experimental] Σ|P(e)|/(n ln n), 10 semillas, n=25..400: bola 5.20→8.00; esfera 6.38→12.89, aún creciendo.
 - Pendiente: (a) revisión visual, incluido n=400 en la figura 7.1; (b) embebidez de C_r sin demostrar y Lemma A.1 solo citado; (c) cota del filtro de orient3d sin contrastar (shewchuk1997 sigue listed); (d) revisar docs/audit/algorithm.md sobre los tests del tetraedro; (e) el texto de la sección 07 fija cifras medidas; (f) F8: colSpan.
 - Historial: F4b | Hecha | 2026-12-16 | Teorema 9.15, Lemma 11.6, Thm 11.7, cota inferior, teoría vs. experimento.
+
+## Cierre de F5 (2026-12-16)
+
+- Estado: F5 hecha (F5a métricas, F5b worker, F5c figuras).
+- Tests: 112 archivos, 721 tests en verde. ESLint limpio. Build OK.
+- Nuevo: algorithms/geometry/distributions.js; features/experiments/{config,figures,strings,useExperimentRunner,experiment.worker}.js y components/{ExperimentForm,RunStatus,SeriesChart,FigurePanel,ResultsTable}; styles/experiments.css.
+- Eliminado: components/experiments/MetricChart.jsx, algorithms/experiments/analyzeScaling.js (y su test).
+- computeConvexHull3D admite `recordSnapshots` (por defecto true).
+- Métricas: totalCreatedFaces = 4 + createdFaces; conflictSum = Σ|P(e)| = conflictChecks − 4(n−4) + createdFaces (test contra la definición).
+- Semilla: baseSeed + 1000·n + repetición. Cada repetición cambia nube y orden.
+- Límites: n 4..1600, 8 tamaños, 30 repeticiones. Esfera n=800: 3,0 s y 149 MB (antes 11,3 s y 852 MB).
+- [Experimental] La implementación es cuadrática en la esfera (escanea todas las caras). h/n no permite afirmar el O(n) del Ejercicio 11.4.
+- Pendiente: (a) revisar ambos temas y tres anchos; (b) el enlace del panel Σ|P(e)| va a /analysis sin ?s=; (c) exp-* usa estilos propios de botón y tabla (unificar en F8).
+- Historial: F5 | Hecha | 2026-12-16 | Distribuciones, worker, métricas validadas, figuras normalizadas.
