@@ -62,15 +62,15 @@ describe('createExperimentCsv', () => {
         ])
 
         expect(lines[5]).toBe(
-            'pointCount,repetition,seed,elapsedMs,hullVertices,hullEdges,hullFaces,processedPoints,externalInsertions,interiorPoints,totalVisibleFaces,totalHorizonEdges,maxActiveFaces,finalConflictCount',
+            'pointCount,repetition,seed,elapsedMs,hullVertices,hullEdges,hullFaces,processedPoints,externalInsertions,interiorPoints,totalVisibleFaces,totalHorizonEdges,maxActiveFaces,finalConflictCount,distribution,createdFaces,totalCreatedFaces,conflictChecks,conflictSum,visibilityTests,orientationTests',
         )
 
         expect(lines[6]).toBe(
-            '20,1,42,1.5,8,18,12,20,7,13,15,21,12,0',
+            '20,1,42,1.5,8,18,12,20,7,13,15,21,12,0,,,,,,,',
         )
 
         expect(lines[7]).toBe(
-            '30,2,43,2.5,10,24,16,30,9,21,20,28,16,0',
+            '30,2,43,2.5,10,24,16,30,9,21,20,28,16,0,,,,,,,',
         )
     })
 
@@ -93,6 +93,13 @@ describe('createExperimentCsv', () => {
             'totalHorizonEdges',
             'maxActiveFaces',
             'finalConflictCount',
+            'distribution',
+            'createdFaces',
+            'totalCreatedFaces',
+            'conflictChecks',
+            'conflictSum',
+            'visibilityTests',
+            'orientationTests',
         ])
     })
 
@@ -103,7 +110,7 @@ describe('createExperimentCsv', () => {
         })
 
         expect(csv.split('\n')).toHaveLength(6)
-        expect(csv.endsWith('finalConflictCount')).toBe(true)
+        expect(csv.endsWith('orientationTests')).toBe(true)
     })
 
     it('converts null and undefined values to empty fields', () => {
@@ -120,7 +127,7 @@ describe('createExperimentCsv', () => {
 
         const lines = createExperimentCsv(batch).split('\n')
 
-        expect(lines[6]).toBe('10,1,42,,,,,,,,,,,')
+        expect(lines[6]).toBe('10,1,42,,,,,,,,,,,,,,,,,,')
     })
 
     it('escapes commas, quotes and line breaks in field values', () => {

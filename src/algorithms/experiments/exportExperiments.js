@@ -14,6 +14,13 @@ const COLUMNS = [
     'totalHorizonEdges',
     'maxActiveFaces',
     'finalConflictCount',
+    'distribution',
+    'createdFaces',
+    'totalCreatedFaces',
+    'conflictChecks',
+    'conflictSum',
+    'visibilityTests',
+    'orientationTests',
 ]
 
 function escapeCsvValue(value) {
