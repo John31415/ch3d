@@ -89,3 +89,14 @@ describe('experiment metrics', () => {
         expect(batch.summaries[0].metrics.conflictSum.sd).toBeCloseTo(Math.abs(a - b) / Math.SQRT2, 8)
     })
 })
+
+describe('bounds on fixed seeds', () => {
+    // The bounds hold in expectation; with these seeds the sample means respect them.
+    it.each(DISTRIBUTIONS)('keeps the means below Lemmas 11.3 and 11.6 (%s)', distribution => {
+        const n = 100
+        const { metrics } = runHullBatch({ pointCounts: [n], repetitions: 10, distribution }).summaries[0]
+
+        expect(metrics.totalCreatedFaces.mean).toBeLessThanOrEqual(6 * n - 20)
+        expect(metrics.conflictSum.mean).toBeLessThanOrEqual(48 * n * Math.log(n))
+    })
+})
