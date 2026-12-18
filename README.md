@@ -28,6 +28,8 @@ Que el usuario pueda *estudiar* el algoritmo, no solo verlo ejecutarse: fundamen
 
 Requisitos: Node 26 (fijado en `.nvmrc`; el CI lo lee de ahí) y npm.
 
+Para usar la aplicación hace falta un navegador moderno con **WebGL**: la escena 3D del Laboratory y el reproductor de Algorithm lo necesitan. Sin WebGL la escena se oculta con un aviso (ver «Limitaciones conocidas»).
+
 ```bash
 git clone https://github.com/John31415/ch3d.git
 cd ch3d

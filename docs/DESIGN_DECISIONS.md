@@ -19,5 +19,6 @@
 | D15 | `--color-text-muted` ajustado por tema para ≥ 4,5:1 sobre background, surface y surface-raised; sobre surface-secondary en Mineral se usa `text-secondary` | Contraste medido con script; `surface-hover` solo aparece bajo texto `primary` |
 | D16 | Token `--color-text-on-primary` (#F0E6D2 en ambos temas) | `text-inverse` cambia con el tema y `primary` no; 4,60:1 |
 | D17 | El reproductor se monta al acercarse al viewport (`MountWhenNear`) | `/algorithm` ya no descarga three.js al abrirse |
+| D18 | Sin visor 2D de respaldo; WebGL es requisito del navegador | Alcance: WebGL está disponible en los navegadores modernos y el resto de paneles sigue funcionando sin la escena; documentado en el README |
 
 Las decisiones abiertas y resueltas completas están en `docs/ROADMAP.md` §4 y "Decisiones resueltas".
