@@ -4,6 +4,7 @@ import { Menu, X } from 'lucide-react'
 import ThemeToggle from './ThemeToggle'
 import usePageTitle from '../../hooks/usePageTitle'
 import { routes } from '../../routes'
+import RouteErrorBoundary from './RouteErrorBoundary'
 
 function AppLayout() {
     const { pathname } = useLocation()
@@ -80,15 +81,15 @@ function AppLayout() {
                 </header>
 
                 <main className="page-content">
-                    <Suspense
-                        fallback={
+                    <RouteErrorBoundary key={pathname}>
+                        <Suspense fallback={
                             <div className="route-fallback" role="status">
                                 Loading…
                             </div>
-                        }
-                    >
-                        <Outlet />
-                    </Suspense>
+                        }>
+                            <Outlet />
+                        </Suspense>
+                    </RouteErrorBoundary>
                 </main>
             </div>
         </div>
