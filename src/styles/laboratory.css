@@ -1375,3 +1375,8 @@
     border-left: 3px solid var(--color-warning);
     border-radius: var(--radius-md);
 }
+
+/* text-muted does not reach 4.5:1 on surface-secondary in Mineral. */
+:root[data-theme='mineral'] .playback-phase-counter {
+    color: var(--color-text-secondary);
+}
