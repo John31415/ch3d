@@ -40,14 +40,14 @@
     --color-info: #88A6BE;
 
     /* Geometry semantics */
-    --color-geometry-hull: #B83A32;
+    --color-geometry-hull: #cb463e;
     --color-geometry-visible: #D7A83E;
     --color-geometry-horizon: #A86A4B;
     --color-geometry-inserted: #91A681;
-    --color-geometry-interior: #354E68;
+    --color-geometry-interior: #51779e;
     --color-geometry-pending: #A9A397;
     --color-geometry-selected: #E7BD5D;
-    --color-geometry-inactive: #66717B;
+    --color-geometry-inactive: #69757f;
 
     /* Focus */
     --color-focus-ring: rgba(215, 168, 62, 0.65);
@@ -101,11 +101,11 @@
     --color-geometry-hull: #B83A32;
     --color-geometry-visible: #354E68;
     --color-geometry-horizon: #A65E43;
-    --color-geometry-inserted: #788D68;
-    --color-geometry-interior: #D7A83E;
-    --color-geometry-pending: #A69A83;
+    --color-geometry-inserted: #748965;
+    --color-geometry-interior: #a47c22;
+    --color-geometry-pending: #8f8167;
     --color-geometry-selected: #982E29;
-    --color-geometry-inactive: #B8AD99;
+    --color-geometry-inactive: #918165;
 
     /* Focus */
     --color-focus-ring: rgba(184, 58, 50, 0.48);
