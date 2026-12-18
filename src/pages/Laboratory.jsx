@@ -1,4 +1,3 @@
-import { useMemo, useState } from 'react'
 import { computeConvexHull3D } from '../algorithms/convex-hull/algorithm.js'
 import {
   createSeededRandom,
@@ -18,6 +17,7 @@ import PresetPanel from '../features/laboratory/PresetPanel.jsx'
 import { presetStrings } from '../features/laboratory/strings.js'
 import SceneErrorBoundary from '../components/visualization/SceneErrorBoundary.jsx'
 import { hasWebGL } from '../features/algorithm/webgl.js'
+import { useCallback, useMemo, useState } from 'react'
 
 // A preset uses the seed directly as the insertion-order seed (the convention
 // of the 300-order measurements); the random cloud keeps its own derivation.
@@ -50,7 +50,13 @@ function SceneUnavailable() {
 }
 
 function LabRun({ result, inputCount, seed, seedLabel }) {
-  const [selectedElement, setSelectedElement] = useState(null)
+  // The selection belongs to one run: another seed or size yields new ids.
+  const [selection, setSelection] = useState({ result, element: null })
+  const selectedElement = selection.result === result ? selection.element : null
+  const setSelectedElement = useCallback(
+    (element) => setSelection({ result, element }),
+    [result],
+  )
   const webgl = useMemo(() => hasWebGL(), [])
   const playback = useHullPlayback(result.snapshots, 1000)
 
