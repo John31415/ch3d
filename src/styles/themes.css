@@ -13,8 +13,9 @@
     /* Text */
     --color-text-primary: #F0E6D2;
     --color-text-secondary: #D8CEBB;
-    --color-text-muted: #A9A397;
+    --color-text-muted: #b6b1a6;
     --color-text-inverse: #252A30;
+    --color-text-on-primary: #F0E6D2;
 
     /* Borders and separators */
     --color-border: rgba(215, 168, 62, 0.16);
@@ -70,8 +71,9 @@
     /* Text */
     --color-text-primary: #37332F;
     --color-text-secondary: #514D48;
-    --color-text-muted: #827B70;
+    --color-text-muted: #645e56;
     --color-text-inverse: #F0E6D2;
+    --color-text-on-primary: #F0E6D2;
 
     /* Borders and separators */
     --color-border: rgba(53, 78, 104, 0.18);
