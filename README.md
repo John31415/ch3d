@@ -26,7 +26,7 @@ Que el usuario pueda *estudiar* el algoritmo, no solo verlo ejecutarse: fundamen
 
 ## Ejecutar
 
-Requisitos: Node 26 (el de CI; no hay `.nvmrc` todavía) y npm.
+Requisitos: Node 26 (fijado en `.nvmrc`; el CI lo lee de ahí) y npm.
 
 ```bash
 git clone https://github.com/John31415/ch3d.git

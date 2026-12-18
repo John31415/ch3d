@@ -4,7 +4,7 @@
 
 `.github/workflows/deploy.yml`, en cada push a `main` (o manual con `workflow_dispatch`):
 
-1. **verify:** checkout → Node 26 → `npm ci` → `npm run lint` → `npm run test:ci` → `npm run build` → sube `./dist` como artefacto de Pages.
+1. **verify:** checkout → Node (versión de `.nvmrc`) → `npm ci` → `npm run lint` → `npm run test:ci` → `npm run build` → sube `./dist` como artefacto de Pages.
 2. **deploy** (`needs: verify`): publica en GitHub Pages. Si lint o tests fallan, no se despliega.
 
 URL: https://john31415.github.io/ch3d/
@@ -24,5 +24,5 @@ npm run build && npm run preview     # revisar bajo /ch3d/ todas las rutas y rec
 
 ## Limitaciones conocidas
 
-- Node solo está fijado en CI (sin `.nvmrc` ni `engines`): pendiente en F8.
+- Node se fija en `.nvmrc` (26) y en `engines` de `package.json` (`>=26`); el CI usa `node-version-file: .nvmrc`.
 - Un chunk obsoleto tras un despliegue puede fallar al navegar a una ruta lazy: pendiente un error boundary (F8).
