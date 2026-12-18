@@ -215,3 +215,14 @@ Q1 idioma de la UI · Q2 alcance de edición de puntos · Q3 profundidad de la d
 - Convención: bibliographyData.js (usage) debe coincidir con los <Cite> renderizados (lo verifica un test); la página usa las claves de references.js como ids de entrada.
 - Pendiente: (a) revisión visual de /bibliography; (b) verificar clarksonShor1989, mulmuley1994 y shewchuk1997 con el texto; (c) LICENSE si el curso lo exige; (d) Cite en la insignia de Home; (e) deuda F8 anterior.
 - Historial: F6 | Hecha | 2026-12-17 | Bibliography, referencias verificadas, README y docs/.
+
+## Cierre de F8 (2026-12-18)
+
+- Estado: F8 hecha salvo la verificación en vivo y la revisión táctil (manuales, pendientes de confirmar tras el push).
+- Tests: 116 archivos, 734 tests en verde. ESLint limpio. Build OK (JS inicial 299,6 kB; chunk de three.js 989 kB, solo al acercarse al reproductor o en Laboratory).
+- Nuevo: .nvmrc (26) y engines; RouteErrorBoundary; MountWhenNear; listener vite:preloadError; token --color-text-on-primary; test useHullPlayback.roundtrip; D14–D18 en DESIGN_DECISIONS.
+- Cambios visibles: vértices de la envolvente octaédricos; text-muted y colores geometry-* ajustados (contraste medido con script, proxy del render real); botón Run experiments con .secondary-button.is-primary.
+- Corregido: selección del Laboratory ligada a su ejecución; ids SVG únicos; enlace Σ|P(e)| con ?s=; scope=colgroup en Home; mensaje del grafo vacío (los snapshots de inicialización previos a "initialize conflict graph" no llevan grafo).
+- Decisión: sin visor 2D; WebGL requisito del navegador (README, D18).
+- Pendiente: verificación en vivo y táctil; cota del filtro de orient3d y claves listed sin contrastar con las fuentes; foundations-page sin renombrar; h3 embebidos; peso del chunk Foundations.
+- Historial: F8 | Hecha | 2026-12-18 | Accesibilidad, error handling de chunks, rendimiento del reproductor, docs.
