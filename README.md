@@ -91,4 +91,5 @@ docs/           documentación académica y de proyecto
 - **Posición general.** Los resultados probabilísticos (Lema 11.3, Lema 11.6, Teorema 11.7) se demuestran bajo posición general. El código acepta degeneraciones locales exactas, pero no fusiona caras coplanares: la salida es una triangulación de la frontera. Ver `docs/ROBUSTNESS.md`.
 - **Coste real.** La implementación escanea todas las caras para hallar las visibles, así que su tiempo no refleja la cota O(n log n) del algoritmo del libro [Experimental]. Los contadores de conflictos sí se contrastan con la teoría.
 - **Fuentes `Listed`.** Clarkson–Shor, Mulmuley y Shewchuk están verificadas solo bibliográficamente; ninguna afirmación del sitio se apoya en ellas.
+- **WebGL es obligatorio.** Sin WebGL, la escena 3D (Laboratory y el reproductor de Algorithm) se oculta con un aviso; el grafo de conflictos, el inspector y los controles de reproducción siguen funcionando, pero no hay visor 2D de respaldo (D18).
 - **Material con copyright.** Los PDF del libro y de las diapositivas no están en el repositorio.
