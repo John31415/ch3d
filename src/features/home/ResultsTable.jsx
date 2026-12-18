@@ -15,7 +15,7 @@ function ResultsTable({ rows, seed = HOME_SEED }) {
                 <caption>{s.tableCaption(seed)}</caption>
                 <thead>
                     <tr>
-                        <th scope="col" colSpan={2}>Input</th>
+                        <th scope="colgroup" colSpan={2}>Input</th>
                         <th scope="colgroup" colSpan={3}>
                             <span className="home-badge is-measured">{s.experimental}</span>
                         </th>
