@@ -12,6 +12,7 @@ import { lazy, Suspense } from 'react'
 const ExecutionPlayer = lazy(
   () => import('../features/algorithm/components/ExecutionPlayer.jsx'),
 )
+import MountWhenNear from '../features/algorithm/components/MountWhenNear.jsx'
 
 // `foundations-page` is reused on purpose: it carries the layout of numbered
 // sections and the sticky index (to be renamed to a shared class in F8).
@@ -220,9 +221,11 @@ function Algorithm() {
         title="Pseudocode and execution"
         description="The book’s numbering, in our own wording. Run it on a real input: the highlighted lines follow the phase."
         wide={
-          <Suspense fallback={<PseudocodeBlock />}>
-            <ExecutionPlayer n={30} seed={42} />
-          </Suspense>
+          <MountWhenNear fallback={<PseudocodeBlock />}>
+            <Suspense fallback={<PseudocodeBlock />}>
+              <ExecutionPlayer n={30} seed={42} />
+            </Suspense>
+          </MountWhenNear>
         }
       >
         <p>
