@@ -1,10 +1,14 @@
 import { exactOrientSign } from './exactOrientation.js'
 
-// Static error filter for the floating-point determinant below. The
-// computation has the same structure as Shewchuk's orient3dfast (three
-// difference vectors, 2x2 minors, left-to-right sum), whose bound is
-// (7 + 56e)e ~ 7.8e-16 with e = 2^-53. We use 2^-49 (~1.8e-15) for margin.
-// [Cited, not yet verified against the paper; checked empirically in tests.]
+// Static error filter for the floating-point determinant below. Same
+// rounding structure as the first stage of Shewchuk's orient3d (every entry
+// is one rounded difference; three 2x2 minors; left-to-right sum of three
+// terms), expanded along w instead of along the z column: the matrix is the
+// transpose, which does not change the error analysis. His bound for that
+// stage is (7 + 56e)e ~ 7.8e-16 with e = 2^-53; we use 2^-49 (~1.8e-15)
+// for margin. It assumes no underflow, hence MIN_PERMANENT below.
+// [Checked against the author's public code (predicates.c), not against the
+// paper: the bound is still not verified there.]
 const ERROR_BOUND = 2 ** -49
 // Below this permanent, intermediate products may underflow: skip the filter.
 const MIN_PERMANENT = 2 ** -900
