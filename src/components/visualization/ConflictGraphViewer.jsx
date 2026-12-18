@@ -209,7 +209,7 @@ export default function ConflictGraphViewer({
         return (
             <section className="conflict-graph-panel">
                 <div className="conflict-graph-empty">
-                    Conflict graph data is not available for this snapshot.
+                    The conflict graph is created once the initial tetrahedron exists.
                 </div>
             </section>
         )
