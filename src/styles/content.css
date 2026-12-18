@@ -305,3 +305,8 @@
     color: var(--color-text-muted);
     font-size: var(--font-size-sm);
 }
+
+/* text-muted does not reach 4.5:1 on surface-secondary in Mineral. */
+:root[data-theme='mineral'] .figure-readout dt {
+    color: var(--color-text-secondary);
+}
