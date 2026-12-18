@@ -15,5 +15,9 @@
 | D11 | Experimentos en un Web Worker, sin snapshots en lotes (`recordSnapshots: false`) | No bloquear la interfaz; esfera n = 800: de 11,3 s y 852 MB a 3,0 s y 149 MB |
 | D12 | Semilla de experimento = baseSeed + 1000·n + repetición | Reproducibilidad con nube y orden distintos por repetición |
 | D13 | Code splitting por ruta; three.js solo en el chunk del Laboratory/reproductor | JS inicial pequeño |
+| D14 | Los estados de la escena no dependen solo del color: vértices de la envolvente como octaedros, puntos como esferas | Accesibilidad (no depender solo del color); medido: ambos eran esferas de igual tamaño |
+| D15 | `--color-text-muted` ajustado por tema para ≥ 4,5:1 sobre background, surface y surface-raised; sobre surface-secondary en Mineral se usa `text-secondary` | Contraste medido con script; `surface-hover` solo aparece bajo texto `primary` |
+| D16 | Token `--color-text-on-primary` (#F0E6D2 en ambos temas) | `text-inverse` cambia con el tema y `primary` no; 4,60:1 |
+| D17 | El reproductor se monta al acercarse al viewport (`MountWhenNear`) | `/algorithm` ya no descarga three.js al abrirse |
 
 Las decisiones abiertas y resueltas completas están en `docs/ROADMAP.md` §4 y "Decisiones resueltas".
