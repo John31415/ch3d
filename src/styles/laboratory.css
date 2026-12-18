@@ -1380,3 +1380,8 @@
 :root[data-theme='mineral'] .playback-phase-counter {
     color: var(--color-text-secondary);
 }
+
+:root[data-theme='mineral'] .playback-phase-counter,
+:root[data-theme='mineral'] .horizon-list li>p.inspector-coordinates {
+    color: var(--color-text-secondary);
+}
