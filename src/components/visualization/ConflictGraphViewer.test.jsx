@@ -27,7 +27,7 @@ describe('ConflictGraphViewer', () => {
 
         assert.ok(
             screen.getByText(
-                'Conflict graph data is not available for this snapshot.',
+                'The conflict graph is created once the initial tetrahedron exists.',
             ),
         )
 
