@@ -30,7 +30,7 @@ function ExperimentForm({ value, onChange, onSubmit, onCancel, running }) {
                 <input type="number" min="0" {...field('baseSeed')} />
             </label>
             {running
-                ? <button type="button" className="exp-button" onClick={onCancel}>Cancel</button>
+                ? <button type="button" className="secondary-button" onClick={onCancel}>Cancel</button>
                 : <button type="submit" className="exp-button is-primary">Run experiments</button>}
             <p className="exp-hint">
                 Up to {LIMITS.maxSizes} sizes from {LIMITS.minPoints} to {LIMITS.maxPoints}, comma-separated.{' '}

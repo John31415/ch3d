@@ -224,6 +224,18 @@
     color: var(--color-text-primary);
 }
 
+.secondary-button.is-primary {
+    border-color: transparent;
+    background: var(--color-interactive);
+    color: var(--color-text-inverse);
+}
+
+.secondary-button.is-primary:hover {
+    border-color: transparent;
+    background: var(--color-interactive-hover);
+    color: var(--color-text-inverse);
+}
+
 /* ---------- Point cloud: title | points | seed | generate ---------- */
 
 .point-cloud-controls {

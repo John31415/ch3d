@@ -62,7 +62,7 @@ function Experiments() {
                   {{ cube: '■', ball: '●', sphere: '▲' }[name]}
                 </span>
                 {name}
-                <button type="button" className="exp-button" onClick={() => downloadExperimentCsv(history.batches[name])}>
+                <button type="button" className="secondary-button" onClick={() => downloadExperimentCsv(history.batches[name])}>
                   CSV
                 </button>
               </li>
