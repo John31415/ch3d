@@ -202,3 +202,16 @@ Q1 idioma de la UI · Q2 alcance de edición de puntos · Q3 profundidad de la d
 - [Experimental] La implementación es cuadrática en la esfera (escanea todas las caras). h/n no permite afirmar el O(n) del Ejercicio 11.4.
 - Pendiente: (a) revisar ambos temas y tres anchos; (b) el enlace del panel Σ|P(e)| va a /analysis sin ?s=; (c) exp-* usa estilos propios de botón y tabla (unificar en F8).
 - Historial: F5 | Hecha | 2026-12-16 | Distribuciones, worker, métricas validadas, figuras normalizadas.
+
+## Cierre de F6 (2026-12-17)
+
+- Estado: F6 hecha. Revisión visual de /bibliography pendiente de confirmar.
+- Tests: bibliography y references en verde (9). Suite completa y build pendientes de confirmar tras el cierre. 113 archivos de test.
+- Nuevo: pages/Bibliography.jsx, features/bibliography/{ReferenceEntry,bibliographyData,bibtex,strings}, styles/bibliography.css; README formal; docs/{ALGORITHM,CORRECTNESS,COMPLEXITY,DESIGN_DECISIONS,DEPLOYMENT,ARCHITECTURE,TESTING}.md; ROBUSTNESS.md actualizado.
+- Referencias: read = deBerg2008, sacks, grigoriev1996, mulzerRandinc3d, mulzerRic3d, cvutConvexHull3d, cgalConvexHull3. listed = clarksonShor1989, mulmuley1994, shewchuk1997 (solo datos bibliográficos; de shewchuk1997 solo se consultó el código público de predicados).
+- Hallazgos de fuentes: Mulzer usa un único puntero de conflicto por punto (otra variante); CGAL usa quickhull; ric3d.pdf da un análisis alternativo (Clarkson). Autor de las diapositivas CTU: P. Felkel (2019).
+- Filtro de orient3d: misma estructura que la etapa A de orient3d de Shewchuk (expansión transpuesta); su cota (7+56ε)ε < 2⁻⁴⁹. Razonado a partir de predicates.c, NO contrastado con el artículo.
+- Decisión: las demostraciones viven solo en la app; docs/ recoge enunciados, hipótesis e ids de resultsMap.js.
+- Convención: bibliographyData.js (usage) debe coincidir con los <Cite> renderizados (lo verifica un test); la página usa las claves de references.js como ids de entrada.
+- Pendiente: (a) revisión visual de /bibliography; (b) verificar clarksonShor1989, mulmuley1994 y shewchuk1997 con el texto; (c) LICENSE si el curso lo exige; (d) Cite en la insignia de Home; (e) deuda F8 anterior.
+- Historial: F6 | Hecha | 2026-12-17 | Bibliography, referencias verificadas, README y docs/.
