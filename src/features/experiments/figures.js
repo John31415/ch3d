@@ -9,7 +9,7 @@ export const FIGURES = [
         metric: 'totalCreatedFaces', scale: n => n, bound: n => 6 - 20 / n, boundLabel: '6 − 20/n',
     },
     {
-        id: 'conflicts', title: 'Σ|P(e)| / (n ln n)', status: 'Proved, general position', link: '/analysis',
+        id: 'conflicts', title: 'Σ|P(e)| / (n ln n)', status: 'Proved, general position', link: '/analysis?s=conflict-cost',
         teaches: 'The conflict work actually done, and how it depends on the input (Lemma 11.6).',
         metric: 'conflictSum', scale: nLnN, note: 'Bound: 48 (book: 96), far above this scale.',
     },
