@@ -14,8 +14,8 @@ export function HullVertex({
                 onSelect?.({ type: 'vertex', id: vertex.id })
             }}
         >
-            <sphereGeometry
-                args={[selected ? 0.045 : 0.025, 16, 16]}
+            <octahedronGeometry
+                args={[selected ? 0.05 : 0.03, 0]}
             />
             <meshStandardMaterial
                 color={selected ? colors.selected : colors.hull}

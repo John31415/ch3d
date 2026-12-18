@@ -46,21 +46,20 @@ describe('HullVertex', () => {
         assert.deepEqual(mesh.instance.position.toArray(), [1.5, -2, 3.25])
     })
 
-    it('uses the default sphere radius when not selected', async () => {
+    it('uses the default octahedron radius when not selected', async () => {
         const result = await renderHullVertex()
-        const geometry = result.scene.findByType('SphereGeometry').instance
+        const geometry = result.scene.findByType('OctahedronGeometry').instance
 
-        assert.ok(geometry instanceof THREE.SphereGeometry)
-        assert.equal(geometry.parameters.radius, 0.025)
-        assert.equal(geometry.parameters.widthSegments, 16)
-        assert.equal(geometry.parameters.heightSegments, 16)
+        assert.ok(geometry instanceof THREE.OctahedronGeometry)
+        assert.equal(geometry.parameters.radius, 0.03)
+        assert.equal(geometry.parameters.detail, 0)
     })
 
-    it('increases the sphere radius when selected', async () => {
+    it('increases the octahedron radius when selected', async () => {
         const result = await renderHullVertex({ selected: true })
-        const geometry = result.scene.findByType('SphereGeometry').instance
+        const geometry = result.scene.findByType('OctahedronGeometry').instance
 
-        assert.equal(geometry.parameters.radius, 0.045)
+        assert.equal(geometry.parameters.radius, 0.05)
     })
 
     it('uses hull color and emissive intensity when not selected', async () => {
