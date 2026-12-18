@@ -1,4 +1,4 @@
-import { useDeferredValue, useMemo, useState } from 'react'
+import { useDeferredValue, useMemo, useState, useId } from 'react'
 import Figure from '../../../components/ui/Figure.jsx'
 import FigureSlider from './FigureSlider.jsx'
 import { boundsRow, boundsSeries } from '../boundsData.js'
@@ -18,6 +18,8 @@ const XMAX = 200
 const cx = (n) => ML + (n / XMAX) * (CW - ML - MR)
 
 function BoundsFigure() {
+    const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+    const clipId = `fig-7-clip-${uid}`
     const [n, setN] = useState(30)
     const [seed, setSeed] = useState(42)
     const dn = useDeferredValue(n)
@@ -111,7 +113,7 @@ function BoundsFigure() {
                         <svg className="fig-ring" viewBox={`0 0 ${CW} ${CH}`} role="img"
                             aria-label={s.chartLabel(series.seed)}>
                             <defs>
-                                <clipPath id="fig-7-clip">
+                                <clipPath id={clipId}>
                                     <rect x={ML} y={MT} width={CW - ML - MR} height={CH - MT - MB} />
                                 </clipPath>
                             </defs>
@@ -127,7 +129,7 @@ function BoundsFigure() {
                             {[0, 50, 100, 150, 200].map((v) => (
                                 <text key={v} className="fig-vis-note" x={cx(v)} y={CH - 10} textAnchor="middle">{v}</text>
                             ))}
-                            <g clipPath="url(#fig-7-clip)">
+                            <g clipPath={`url(#${clipId})`}>
                                 <line className="fig-bd-ref is-dotted" x1={cx(4)} y1={cy(6)} x2={cx(200)} y2={cy(594)} />
                                 <line className="fig-bd-ref is-dashed" x1={cx(4)} y1={cy(4)} x2={cx(200)} y2={cy(396)} />
                                 <polyline className="fig-bd-series is-e" points={line(series.rows, 'edges')} />

@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useMemo, useRef, useState, useId } from 'react'
 import Figure from '../../../components/ui/Figure.jsx'
 import { orbitView, fitScale, hullRadius } from '../visibility3d.js'
 import { buildMesh, destination, faceCycle, outgoing } from '../halfEdgeMesh.js'
@@ -12,8 +12,6 @@ const CX = 180
 const CY = 165
 const FACE_R = 72
 const FAN_R = 115
-const ARROW = 'fig-6-arrow'
-const ARROW_ON = 'fig-6-arrow-on'
 const INITIAL_CAM = { az: 20, el: 25 }
 
 const wrap = (a) => ((a % 360) + 360) % 360
@@ -31,6 +29,9 @@ function tagAt(arrow, from, to) {
 }
 
 function HalfEdgeFigure() {
+    const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+    const ARROW = `fig-6-arrow-${uid}`
+    const ARROW_ON = `fig-6-arrow-on-${uid}`
     const mesh = useMemo(() => buildMesh(), [])
     const hull = mesh.hull
     const SCALE = useMemo(() => fitScale(hullRadius(hull), 148), [hull])

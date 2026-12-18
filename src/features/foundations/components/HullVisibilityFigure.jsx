@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useMemo, useRef, useState, useId } from 'react'
 import Figure from '../../../components/ui/Figure.jsx'
 import FigureSlider from './FigureSlider.jsx'
 import {
@@ -24,8 +24,6 @@ const RCX = 180
 const RCY = 125
 const RING_R = 92
 const NODE_R = 13
-const ARROW = 'fig-5-arrow'
-const ARROW_ON = 'fig-5-arrow-on'
 
 function shorten(a, b, d) {
     const dx = b.x - a.x
@@ -44,6 +42,9 @@ const poly = (list, cx, cy, k) => list.map((p) => `${cx + k * p.x},${cy + k * p.
 
 // `showHorizon` is off in section 04 and on in section 05 (same figure).
 function HullVisibilityFigure({ showHorizon = false }) {
+    const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+    const ARROW = `fig-5-arrow-${uid}`
+    const ARROW_ON = `fig-5-arrow-on-${uid}`
     const hull = useMemo(() => buildHull(), [])
     const [qs, setQs] = useState(INITIAL_Q)
     const radius = useMemo(() => hullRadius(hull), [hull])
