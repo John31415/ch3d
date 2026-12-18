@@ -1,0 +1,21 @@
+export const strings = {
+    title: 'Bibliography',
+    lead: '“Read” means the text itself was consulted. “Listed” means only its bibliographic data was checked, so no claim on this site rests on it.',
+    cited: 'Cited on this site',
+    further: 'Further reading',
+    furtherLead: 'Not cited as support for any statement.',
+    groups: {
+        book: 'Books',
+        article: 'Articles',
+        notes: 'Lecture notes',
+        slides: 'Slides',
+        documentation: 'Documentation',
+    },
+    status: { read: 'Read', listed: 'Listed' },
+    usedIn: 'Used in',
+    open: 'Open source',
+    bibtex: 'BibTeX',
+    copy: 'Copy',
+    copied: 'Copied',
+    copyFailed: 'Select and copy manually',
+}
